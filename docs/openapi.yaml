@@ -1071,6 +1071,11 @@
                   "asset": {
                     "type": "string",
                     "description": "Media path or empty string"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Optional current version for atomic optimistic concurrency; stale versions return 409."
                   }
                 },
                 "minProperties": 1

@@ -300,7 +300,13 @@ class Validator:
             else:
                 raise Invalid(field, "Uploaded media does not exist.")
         elif self.publishing and val:
-            raise Conflict("Legacy media must be imported and verified before publication.", field)
+            # QA previews can display only the pre-approved, already bundled
+            # frontend assets. This never approves a new upload or arbitrary
+            # legacy path, and production cannot opt into QA.
+            from django.conf import settings
+            from .qa_seed import QA_STATIC_ASSETS
+            if not (getattr(settings,"QA_MODE",False) and not settings.PRODUCTION and val in QA_STATIC_ASSETS):
+                raise Conflict("Legacy media must be imported and verified before publication.", field)
         return val
 
     def route(self, value, field, *, blank=True):

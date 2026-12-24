@@ -129,6 +129,11 @@ def create_entry(data,actor=None,*,trusted_media=False,entry_id=None):
 def update_entry(pk,data,actor=None):
     _mutation_lock()
     entry=_entry(pk)
+    # Optional optimistic version for older Studio clients; compare inside
+    # the same row/global mutation lock before changing any draft data.
+    if isinstance(data, dict) and "version" in data:
+        data = data.copy()
+        _check_version(entry, data.pop("version"))
     data=_shape(data,creating=False)
     if entry.module=="Media":
         if "asset" in data and data["asset"]!=entry.asset:
@@ -224,6 +229,12 @@ def _published_requirements(entry,val,snaps):
 
     def missing(field,msg="Complete and verify this field before publication."):
         raise Conflict(msg,"fields."+field)
+    if getattr(settings,"QA_MODE",False):
+        from .qa_seed import QA_BLOCKED_SECTION_PATHS
+        if module in {"Specifications","Certificates","Catalogs","Media"} or (module=="Sections" and val.path in QA_BLOCKED_SECTION_PATHS):
+            raise Conflict("Unverified product documents, media uploads and legal content stay drafts in synthetic QA.")
+        if module=="Settings" and any(f.get(k) for k in ("contacts","social","links")):
+            raise Conflict("Real contact channels may not be published in synthetic QA.")
     if module=="Media":
         _verify_media(entry,val)
     if module=="Products":

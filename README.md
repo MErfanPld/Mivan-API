@@ -40,3 +40,11 @@ python manage.py test
 ```
 
 CI runs against PostgreSQL. The repository is a backend implementation; no frontend deployment or integration is performed by these commands.
+
+## Free test environment (never production)
+
+See [synthetic QA on Render](docs/QA-RENDER.md). Explicit `MIVAN_QA_MODE=1`
+uses a dedicated database, HTTPS and a single-worker free preview. The API
+advertises QA, disallows indexing, accepts only the documented synthetic
+inquiry and test account data, disables emails and media uploads, and never
+reuses a QA database in production. It is not a permanent hosting solution.

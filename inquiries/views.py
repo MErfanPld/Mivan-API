@@ -43,7 +43,7 @@ class SubmitInquiry(NoStoreView):
         inquiry = serializer.save()
         # A committed receipt is never rolled back just because mail is unavailable.
         # The outbox contains only the receipt FK, not a second copy of personal data.
-        if getattr(settings, "MIVAN_INQUIRY_RECIPIENTS", None):
+        if not getattr(settings,"QA_MODE",False) and getattr(settings, "MIVAN_INQUIRY_RECIPIENTS", None):
             InquiryNotice.objects.create(inquiry=inquiry)
         return Response({"id": str(inquiry.pk)}, status=status.HTTP_201_CREATED)
 

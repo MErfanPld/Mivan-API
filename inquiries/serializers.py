@@ -1,4 +1,5 @@
 import unicodedata
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from accounts.permissions import has_grant
@@ -45,12 +46,20 @@ class PublicInquirySerializer(StrictSerializerMixin, serializers.ModelSerializer
         return super().to_internal_value(data)
 
     def validate_name(self, value):
+        if getattr(settings,"QA_MODE",False) and value not in {"MIVAN QA","اختبار ميوان"}:
+            raise serializers.ValidationError("Synthetic QA only: use MIVAN QA or اختبار ميوان.")
         return safe_text(value)
 
     def validate_email(self, value):
+        if getattr(settings,"QA_MODE",False):
+            if value.casefold()!="qa@example.test":
+                raise serializers.ValidationError("Synthetic QA only: use qa@example.test.")
+            value="qa@example.test"
         return safe_text(value)
 
     def validate_message(self, value):
+        if getattr(settings,"QA_MODE",False) and value not in {"QA test inquiry","استفسار تجريبي"}:
+            raise serializers.ValidationError("Synthetic QA only: use QA test inquiry or استفسار تجريبي.")
         return safe_text(value, multiline=True)
 
 
@@ -71,6 +80,8 @@ class AdminInquirySerializer(PublicInquirySerializer):
         ]
 
     def validate_notes(self, value):
+        if getattr(settings,"QA_MODE",False) and value not in {"","QA note","ملاحظة تجريبية"}:
+            raise serializers.ValidationError("Synthetic QA only: use QA note or ملاحظة تجريبية.")
         return safe_text(value, multiline=True)
 
     def validate_assignee(self, value):

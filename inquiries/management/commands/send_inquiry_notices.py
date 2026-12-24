@@ -17,6 +17,9 @@ class Command(BaseCommand):
         limit = options["limit"]
         if not 1 <= limit <= 1000:
             raise CommandError("--limit must be between 1 and 1000.")
+        if getattr(settings,"QA_MODE",False):
+            self.stdout.write("Email disabled in synthetic QA.")
+            return
         recipients = list(getattr(settings, "MIVAN_INQUIRY_RECIPIENTS", []))
         if not recipients:
             self.stdout.write("No notification recipients configured; queued notices remain pending.")

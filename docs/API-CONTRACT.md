@@ -14,7 +14,7 @@ Viewer can read editorial modules. Editor can also create, update and delete edi
 |---|---|---|
 | Public layouts, static params, sitemap and metadata | GET /content/ | Query by module, language, path, slug or group. Default language en. Only verified published revisions. |
 | Dashboard and overview | GET /admin/entries/ | Use count for module totals. Search both translations. |
-| Editor | POST /admin/entries/ then GET, PATCH or DELETE /admin/entries/{id}/ | Create a draft. Reject changed IDs, module or direct status updates. |
+| Editor | POST /admin/entries/ then GET, PATCH or DELETE /admin/entries/{id}/ | Create a draft. Reject changed IDs, module or direct status updates. PATCH optionally accepts the current positive integer version and atomically returns 409 if stale; omission remains backward-compatible. |
 | State selector | POST /admin/entries/{id}/publish/ or /unpublish/ | Supply the current version. Return 409 on stale version or missing published dependencies. |
 | Media preview and picker | POST /admin/uploads/ | Multipart file with English and Arabic alternatives. Return a Media entry with a URL in asset. |
 | Contact and trade | POST /inquiries/ | No public readback. Return only a receipt ID. |

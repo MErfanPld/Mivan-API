@@ -1,4 +1,5 @@
 from django.db import connection
+from django.conf import settings
 from django.core.cache import cache
 from django.http import JsonResponse
 from django.views.decorators.http import require_safe
@@ -18,6 +19,10 @@ def health(request):
     except Exception:
         response=JsonResponse({"status":"unavailable"},status=503)
     else:
-        response=JsonResponse({"status":"ok"})
+        data={"status":"ok"}
+        if getattr(settings,"QA_MODE",False):
+            data.update(environment="qa",storage=settings.QA_STORAGE_KIND,uploads=False,
+                        inquiries="synthetic-only",indexable=False)
+        response=JsonResponse(data)
     response["Cache-Control"]="no-store"
     return response

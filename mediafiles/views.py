@@ -64,6 +64,8 @@ class UploadView(NoStoreView):
     http_method_names = ["post", "options"]
 
     def post(self, request):
+        if getattr(settings,"QA_MODE",False):
+            return Response({"detail":"Uploads are disabled in this synthetic QA environment; persistent scanned storage is required."},status=503)
         serializer = UploadInput(data=request.data)
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data

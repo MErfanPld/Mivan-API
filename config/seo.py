@@ -28,7 +28,8 @@ def manifest():
     from content.services import public_generation
     generation=public_generation()
     sitekey=sha256(settings.SITE_URL.encode()).hexdigest()[:10]
-    key=f"seo-manifest:{generation}:{sitekey}"
+    qa=getattr(settings,"QA_MODE",False)
+    key=f"seo-manifest:{generation}:{sitekey}:{int(qa)}"
     result=cache.get(key)
     if result is not None:
         return result
@@ -41,7 +42,7 @@ def manifest():
         s=meta.get(path)
         fields=s.fields if s else {}
         pf=p.fields
-        indexable=path!="trade/thank-you" and pf.get("indexable",True) is not False and fields.get("indexable",True) is not False and fields.get("robots",{}).get("index", True) is not False
+        indexable=not qa and path!="trade/thank-you" and pf.get("indexable",True) is not False and fields.get("indexable",True) is not False and fields.get("robots",{}).get("index", True) is not False
         canonical=fields.get("canonicalPath",fields.get("canonical",path))
         canonical=canonical if isinstance(canonical,str) and canonical in pages else path
         # A noncanonical alias is not itself a sitemap entry.
@@ -60,7 +61,7 @@ def manifest():
                 "description":description,"socialImage":image}
         result.append({"path":path,"indexable":indexable,"lastModified":modified,
             "alternates":{"en":route("en",canonical),"ar":route("ar",canonical),"x-default":route("en",canonical)},
-            "robots":{"index":indexable,"follow":fields.get("robots",{}).get("follow",True)},"languages":entries})
+            "robots":{"index":indexable,"follow":not qa and fields.get("robots",{}).get("follow",True)},"languages":entries})
     value={"site":settings.SITE_URL,"generation":generation,"pages":result}
     cache.set(key,value,900)
     return value
@@ -100,7 +101,7 @@ def seo_sitemap(request):
 @require_safe
 def frontend_robots(request):
     # Feed to be used by the frontend. Does not publish the site by itself.
-    if not any(p["indexable"] for p in manifest()["pages"]):
+    if getattr(settings,"QA_MODE",False) or not any(p["indexable"] for p in manifest()["pages"]):
         return cached_response(request,"User-agent: *\nDisallow: /\n","text/plain; charset=utf-8")
     text="User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /admin/\nDisallow: /api/\nSitemap: "+settings.SITE_URL+"/sitemap.xml\n"
     return cached_response(request,text,"text/plain; charset=utf-8")

@@ -94,3 +94,9 @@ class ContentGeneration(models.Model):
     """One transactional, shared invalidation counter for ETags and cached public lists."""
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     version = models.PositiveBigIntegerField(default=1)
+
+
+class QAEnvironment(models.Model):
+    """Singleton marker preventing accidental reuse of test-only database in production."""
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)

@@ -5,6 +5,7 @@ from django.contrib.auth.models import PermissionsMixin
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
+from django.conf import settings
 from django.db.models.functions import Lower
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
@@ -147,11 +148,15 @@ class Account(AbstractBaseUser, PermissionsMixin):
     def clean(self):
         super().clean()
         self.email = normalize_email(self.email)
+        if getattr(settings,"QA_MODE",False) and not self.email.endswith("@example.test"):
+            raise ValidationError({"email":"Synthetic QA accounts must use @example.test."})
         self.name_en = (self.name_en or "").strip()
         self.name_ar = (self.name_ar or "").strip()
 
     def save(self, *args, **kwargs):
         self.email = normalize_email(self.email)
+        if getattr(settings,"QA_MODE",False) and not self.email.endswith("@example.test"):
+            raise ValidationError({"email":"Synthetic QA accounts must use @example.test."})
         self.name_en = (self.name_en or "").strip()
         self.name_ar = (self.name_ar or "").strip()
         return super().save(*args, **kwargs)
