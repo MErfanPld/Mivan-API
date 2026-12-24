@@ -1,0 +1,247 @@
+"""Stable contract projections with permission checks, pagination and conditional GETs."""
+import hashlib
+import json
+import uuid
+import re
+from django.core.cache import cache
+from django.db.models import Q, Exists, OuterRef
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import AllowAny
+from rest_framework.exceptions import PermissionDenied,NotFound
+from accounts.permissions import has_grant
+from .models import Entry, PublishedEntry, PUBLIC_MODULES
+from .services import create_entry,update_entry,delete_entry,publish_entry,unpublish_entry,project,public_generation
+from .validation import Invalid,path_value,slug
+
+
+ACCOUNT_MODULES={"Users","Roles"}
+PATH_MODULES={"Pages","Sections","Banners","Sliders","Videos","Categories","Products","Factory","Production","Articles","SEO"}
+def require(request,grant):
+    if not request.user or not request.user.is_authenticated:
+        return Response({"detail":"Sign in required."},status=401,headers={"Cache-Control":"no-store"})
+    if not has_grant(request.user,grant):
+        raise PermissionDenied("Permission denied.")
+    return None
+
+def protect_admin(request):
+    if not request.user or not request.user.is_authenticated:
+        return Response({"detail":"Sign in required."},status=401,headers={"Cache-Control":"no-store"})
+    return None
+
+
+def query(request,*,public):
+    allowed={"page","page_size","search","ordering","module"} | ({"path","slug","group","language"} if public else {"status"})
+    params=request.query_params
+    if unknown:=set(params)-allowed:
+        raise Invalid(sorted(unknown)[0],"Unsupported query parameter.")
+    if any(len(params.getlist(k)) != 1 for k in params):
+        raise Invalid("query","Repeated parameters are not supported.")
+    def integer(name,default,maximum=None):
+        value=params.get(name,str(default))
+        try:
+            if not value.isascii() or not value.isdigit() or len(value)>12:raise ValueError()
+            value=int(value)
+            if value<1 or (maximum and value>maximum):raise ValueError()
+        except ValueError:
+            raise Invalid(name,"Out-of-range page or page size.") from None
+        return value
+    q={"page":integer("page",1),"page_size":integer("page_size",8,100),"ordering":params.get("ordering","-updatedAt")}
+    if q["ordering"] not in ("en","-en","-updatedAt"):
+        raise Invalid("ordering","Expected en, -en or -updatedAt.")
+    if "module" in params:
+        q["module"]=params["module"]
+        if q["module"] not in set(PUBLIC_MODULES)|(set() if public else ACCOUNT_MODULES):
+            raise Invalid("module","Unsupported module.")
+    if "search" in params:
+        value=params["search"].strip()
+        if not value or len(value)>200 or re.search(r"[\x00-\x1f\x7f]",params["search"]):
+            raise Invalid("search","Search must contain 1–200 characters.")
+        q["search"]=value
+    if public:
+        q["language"]=params.get("language","en")
+        if q["language"] not in ("en","ar"):
+            raise Invalid("language","Expected en or ar.")
+        if "path" in params:q["path"]=path_value(params["path"],"path")
+        if "slug" in params:q["slug"]=slug(params["slug"],"slug")
+        if "group" in params:
+            val=params["group"]
+            try:q["group"]=str(uuid.UUID(val))
+            except (ValueError,TypeError):q["group"]=slug(val,"group")
+    elif "status" in params:
+        if params["status"] not in ("draft","published"):
+            raise Invalid("status","Expected draft or published.")
+        q["status"]=params["status"]
+    return q
+
+
+def result_list(q,*,public,include_settings=True):
+    qs=PublishedEntry.objects.filter(is_live=True) if public else Entry.objects.all()
+    if public:
+        # A Section can be staged before its owning Page, but it does not enter
+        # the public feed until the Page itself is explicitly published.
+        live_parent=PublishedEntry.objects.filter(is_live=True,module="Pages",path=OuterRef("path"))
+        qs=qs.alias(has_live_parent=Exists(live_parent)).filter(~Q(module="Sections")|Q(has_live_parent=True))
+    elif not include_settings:
+        qs=qs.exclude(module="Settings")
+    for k in ("module","path","slug","status"):
+        if k in q:qs=qs.filter(**{k:q[k]})
+    if public and "path" in q:
+        qs=qs.filter(module__in=PATH_MODULES)
+    if "group" in q:
+        group=q["group"]
+        try:
+            parsed=uuid.UUID(group)
+            group=PublishedEntry.objects.filter(is_live=True,module="Categories",entry_id=parsed).values_list("slug",flat=True).first()
+            if group is None:qs=qs.none()
+        except ValueError:
+            pass
+        qs=qs.filter(group=group) if group is not None else qs
+    if "search" in q:
+        value=q["search"]
+        qs=qs.filter(Q(en__icontains=value)|Q(ar__icontains=value))
+    order={"en":"en","-en":"-en","-updatedAt":"-updated_at"}[q["ordering"]]
+    qs=qs.order_by(order,"entry_id" if public else "id")
+    count=qs.count()
+    start=(q["page"]-1)*q["page_size"]
+    if start>=count:return {"count":count,"results":[]}
+    return {"count":count,"results":[project(row) for row in qs[start:start+q["page_size"]]]}
+
+
+class PublicContent(APIView):
+    permission_classes=[AllowAny]
+    authentication_classes=[]
+    def get(self,request):
+        q=query(request,public=True)
+        # Shared DB generation changes atomically with the live snapshot. Cached old
+        # generations cannot be used after publish/unpublish, even across workers.
+        generation=public_generation()
+        digest=hashlib.sha256(json.dumps(q,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        key=f"content-public-v1:{generation}:{digest}"
+        tag=f'"{generation}-{digest}"'
+        headers={"ETag":tag,"Cache-Control":"public, max-age=0, must-revalidate"}
+        validators=[x.strip().removeprefix("W/") for x in request.headers.get("If-None-Match","").split(",")]
+        if tag in validators or "*" in validators:
+            return Response(status=304,headers=headers)
+        result=cache.get(key)
+        if result is None:
+            result=result_list(q,public=True)
+            cache.set(key,result,timeout=300)
+        return Response(result,headers=headers)
+
+
+class AdminView(APIView):
+    # Explicit 401 response for anonymous, while SessionAuthentication continues
+    # to enforce CSRF for signed-in unsafe requests.
+    permission_classes=[AllowAny]
+    def finalize_response(self,request,response,*args,**kwargs):
+        response=super().finalize_response(request,response,*args,**kwargs)
+        response["Cache-Control"]="no-store"
+        return response
+
+    def initial(self,request,*args,**kwargs):
+        super().initial(request,*args,**kwargs)
+
+
+def account_api():
+    from accounts import entry_api
+    return entry_api
+
+
+class AdminEntries(AdminView):
+    def get(self,request):
+        denied=protect_admin(request)
+        if denied:return denied
+        q=query(request,public=False)
+        if q.get("module") in ACCOUNT_MODULES:
+            return account_api().list_entries(request)
+        denied=require(request,"content.read")
+        if denied:return denied
+        if q.get("module")=="Settings":
+            denied=require(request,"accounts.manage")
+            if denied:return denied
+        return Response(result_list(q,public=False,include_settings=has_grant(request.user,"accounts.manage")))
+
+    def post(self,request):
+        denied=protect_admin(request)
+        if denied:return denied
+        data=request.data
+        module=data.get("module") if isinstance(data,dict) else None
+        if isinstance(module,str) and module in ACCOUNT_MODULES:
+            return account_api().create_entry(request)
+        denied=require(request,"content.write")
+        if denied:return denied
+        if module=="Settings":
+            denied=require(request,"accounts.manage")
+            if denied:return denied
+        entry=create_entry(data,actor=request.user)
+        return Response(project(entry),status=201)
+
+
+class AdminEntryDetail(AdminView):
+    def entry(self,pk):
+        try:return Entry.objects.get(pk=pk)
+        except Entry.DoesNotExist:raise NotFound("Entry not found.") from None
+
+    def get(self,request,pk):
+        denied=protect_admin(request)
+        if denied:return denied
+        if account_api().account_entry_exists(pk):
+            return account_api().detail_entry(request,pk)
+        denied=require(request,"content.read")
+        if denied:return denied
+        entry=self.entry(pk)
+        if entry.module=="Settings":
+            denied=require(request,"accounts.manage")
+            if denied:return denied
+        return Response(project(entry))
+
+    def patch(self,request,pk):
+        denied=protect_admin(request)
+        if denied:return denied
+        if account_api().account_entry_exists(pk):
+            return account_api().detail_entry(request,pk)
+        denied=require(request,"content.write")
+        if denied:return denied
+        if self.entry(pk).module=="Settings":
+            denied=require(request,"accounts.manage")
+            if denied:return denied
+        return Response(project(update_entry(pk,request.data,actor=request.user)))
+
+    def delete(self,request,pk):
+        denied=protect_admin(request)
+        if denied:return denied
+        if account_api().account_entry_exists(pk):
+            return account_api().detail_entry(request,pk)
+        denied=require(request,"content.write")
+        if denied:return denied
+        if self.entry(pk).module=="Settings":
+            denied=require(request,"accounts.manage")
+            if denied:return denied
+        delete_entry(pk,actor=request.user)
+        return Response(status=204)
+
+
+class AdminEntryTransition(AdminView):
+    action=None
+    def post(self,request,pk):
+        denied=require(request,"content.publish")
+        if denied:return denied
+        if account_api().account_entry_exists(pk):
+            raise Invalid("id","Accounts and roles do not use content publication.")
+        try:entry=Entry.objects.get(pk=pk)
+        except Entry.DoesNotExist:raise NotFound("Entry not found.") from None
+        if entry.module=="Settings":
+            denied=require(request,"accounts.manage")
+            if denied:return denied
+        if not isinstance(request.data,dict) or set(request.data)!={"version"}:
+            raise Invalid("version","Exactly the current version is required.")
+        operation=publish_entry if self.action=="publish" else unpublish_entry
+        return Response(project(operation(pk,request.data["version"],actor=request.user)))
+
+
+class AdminPublish(AdminEntryTransition):
+    action="publish"
+
+class AdminUnpublish(AdminEntryTransition):
+    action="unpublish"

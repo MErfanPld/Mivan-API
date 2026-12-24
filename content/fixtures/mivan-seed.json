@@ -1,0 +1,2256 @@
+{
+  "format": 1,
+  "source": {
+    "repository": "MErfanPld/Mivan-Frontend",
+    "revision": "7ebbab67feec4df81d7bc589512502a999518bfe",
+    "tree": "18e648b589bb10b5bf012a79fb7b1faabf78c6de"
+  },
+  "entries": [
+    {
+      "key": "Pages:trade/distribution",
+      "module": "Pages",
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم",
+      "fields": {
+        "path": "trade/distribution",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:trade/export",
+      "module": "Pages",
+      "en": "Export inquiries",
+      "ar": "استفسارات التصدير",
+      "fields": {
+        "path": "trade/export",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:trade/thank-you",
+      "module": "Pages",
+      "en": "Thank you",
+      "ar": "شكراً لك",
+      "fields": {
+        "path": "trade/thank-you",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:experience",
+      "module": "Pages",
+      "en": "Find your flavour",
+      "ar": "اختر نكهتك",
+      "fields": {
+        "path": "experience",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:",
+      "module": "Pages",
+      "en": "Mivan",
+      "ar": "Mivan",
+      "fields": {
+        "path": "",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks",
+      "module": "Pages",
+      "en": "Drinks",
+      "ar": "المشروبات",
+      "fields": {
+        "path": "drinks",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/malt",
+      "module": "Pages",
+      "en": "Malt beverages",
+      "ar": "مشروبات الشعير",
+      "fields": {
+        "path": "drinks/malt",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/sparkling",
+      "module": "Pages",
+      "en": "Sparkling drinks",
+      "ar": "المشروبات الغازية",
+      "fields": {
+        "path": "drinks/sparkling",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/malt/original-malt",
+      "module": "Pages",
+      "en": "Original Malt",
+      "ar": "الشعير الأصلي",
+      "fields": {
+        "path": "drinks/malt/original-malt",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/sparkling/limona",
+      "module": "Pages",
+      "en": "Limona",
+      "ar": "ليمونا",
+      "fields": {
+        "path": "drinks/sparkling/limona",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/sparkling/menta",
+      "module": "Pages",
+      "en": "Menta",
+      "ar": "منتا",
+      "fields": {
+        "path": "drinks/sparkling/menta",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/sparkling/colamo",
+      "module": "Pages",
+      "en": "Colamo",
+      "ar": "كولامو",
+      "fields": {
+        "path": "drinks/sparkling/colamo",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:drinks/sparkling/vitavan",
+      "module": "Pages",
+      "en": "VitaVan",
+      "ar": "فيتافان",
+      "fields": {
+        "path": "drinks/sparkling/vitavan",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:articles",
+      "module": "Pages",
+      "en": "Articles",
+      "ar": "المقالات",
+      "fields": {
+        "path": "articles",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:articles/malt-and-sparkling-drinks",
+      "module": "Pages",
+      "en": "Malt or sparkling? A guide to the Mivan range",
+      "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+      "fields": {
+        "path": "articles/malt-and-sparkling-drinks",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:articles/serving-sparkling-drinks",
+      "module": "Pages",
+      "en": "How to serve sparkling drinks",
+      "ar": "كيف تقدّم المشروبات الغازية؟",
+      "fields": {
+        "path": "articles/serving-sparkling-drinks",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:articles/beverage-range-for-distributors",
+      "module": "Pages",
+      "en": "What to consider when choosing a beverage range",
+      "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+      "fields": {
+        "path": "articles/beverage-range-for-distributors",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:gallery",
+      "module": "Pages",
+      "en": "Gallery",
+      "ar": "معرض الصور",
+      "fields": {
+        "path": "gallery",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:quality",
+      "module": "Pages",
+      "en": "Quality & certificates",
+      "ar": "الجودة والشهادات",
+      "fields": {
+        "path": "quality",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:catalogs",
+      "module": "Pages",
+      "en": "Catalog downloads",
+      "ar": "تحميل الكتالوجات",
+      "fields": {
+        "path": "catalogs",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:story",
+      "module": "Pages",
+      "en": "Story",
+      "ar": "القصة",
+      "fields": {
+        "path": "story",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:production",
+      "module": "Pages",
+      "en": "Production",
+      "ar": "الإنتاج",
+      "fields": {
+        "path": "production",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:trade",
+      "module": "Pages",
+      "en": "Trade",
+      "ar": "التعاون التجاري",
+      "fields": {
+        "path": "trade",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:contact",
+      "module": "Pages",
+      "en": "Contact",
+      "ar": "التواصل",
+      "fields": {
+        "path": "contact",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:privacy",
+      "module": "Pages",
+      "en": "Privacy",
+      "ar": "الخصوصية",
+      "fields": {
+        "path": "privacy",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:terms",
+      "module": "Pages",
+      "en": "Terms",
+      "ar": "الشروط",
+      "fields": {
+        "path": "terms",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:cookies",
+      "module": "Pages",
+      "en": "Cookies",
+      "ar": "ملفات تعريف الارتباط",
+      "fields": {
+        "path": "cookies",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Pages:sitemap",
+      "module": "Pages",
+      "en": "Sitemap",
+      "ar": "خريطة الموقع",
+      "fields": {
+        "path": "sitemap",
+        "sections": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Categories:malt",
+      "module": "Categories",
+      "en": "Malt beverages",
+      "ar": "مشروبات الشعير",
+      "fields": {
+        "slug": "malt"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Categories:sparkling",
+      "module": "Categories",
+      "en": "Sparkling drinks",
+      "ar": "المشروبات الغازية",
+      "fields": {
+        "slug": "sparkling"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Products:original-malt",
+      "module": "Products",
+      "en": "Original Malt",
+      "ar": "الشعير الأصلي",
+      "fields": {
+        "slug": "original-malt",
+        "group": "malt",
+        "asset": "original",
+        "n": {
+          "en": "Original Malt",
+          "ar": "الشعير الأصلي"
+        },
+        "sub": {
+          "en": "Non-alcoholic malt",
+          "ar": "شراب شعير غير كحولي"
+        },
+        "desc": {
+          "en": "A non-alcoholic malt beverage in the original blue-and-gold Mivan packaging.",
+          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي."
+        },
+        "pack": {
+          "en": "Bottle and can",
+          "ar": "زجاجة وعلبة"
+        },
+        "color": "#d6c7ad",
+        "media": [
+          "/media/cut-original.webp"
+        ],
+        "i": 0
+      },
+      "asset": "/media/cut-original.webp"
+    },
+    {
+      "key": "Flavors:original-malt",
+      "module": "Flavors",
+      "en": "Non-alcoholic malt",
+      "ar": "شراب شعير غير كحولي",
+      "fields": {
+        "product": "original-malt"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Packaging:original-malt",
+      "module": "Packaging",
+      "en": "Bottle and can",
+      "ar": "زجاجة وعلبة",
+      "fields": {
+        "product": "original-malt"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Specifications:original-malt",
+      "module": "Specifications",
+      "en": "Original Malt",
+      "ar": "الشعير الأصلي",
+      "fields": {
+        "product": "original-malt",
+        "ingredients": null,
+        "nutrition": null
+      },
+      "asset": ""
+    },
+    {
+      "key": "Products:limona",
+      "module": "Products",
+      "en": "Limona",
+      "ar": "ليمونا",
+      "fields": {
+        "slug": "limona",
+        "group": "sparkling",
+        "asset": "limona",
+        "n": {
+          "en": "Limona",
+          "ar": "ليمونا"
+        },
+        "sub": {
+          "en": "Sparkling lemonade",
+          "ar": "ليمونادة غازية"
+        },
+        "desc": {
+          "en": "A sparkling lemon-flavoured drink in a glass bottle.",
+          "ar": "مشروب غازي بنكهة الليمون في زجاجة."
+        },
+        "pack": {
+          "en": "Glass bottle",
+          "ar": "زجاجة"
+        },
+        "color": "#dedaac",
+        "media": [
+          "/media/cut-limona.webp"
+        ],
+        "i": 1
+      },
+      "asset": "/media/cut-limona.webp"
+    },
+    {
+      "key": "Flavors:limona",
+      "module": "Flavors",
+      "en": "Sparkling lemonade",
+      "ar": "ليمونادة غازية",
+      "fields": {
+        "product": "limona"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Packaging:limona",
+      "module": "Packaging",
+      "en": "Glass bottle",
+      "ar": "زجاجة",
+      "fields": {
+        "product": "limona"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Specifications:limona",
+      "module": "Specifications",
+      "en": "Limona",
+      "ar": "ليمونا",
+      "fields": {
+        "product": "limona",
+        "ingredients": null,
+        "nutrition": null
+      },
+      "asset": ""
+    },
+    {
+      "key": "Products:menta",
+      "module": "Products",
+      "en": "Menta",
+      "ar": "منتا",
+      "fields": {
+        "slug": "menta",
+        "group": "sparkling",
+        "asset": "menta",
+        "n": {
+          "en": "Menta",
+          "ar": "منتا"
+        },
+        "sub": {
+          "en": "Non-alcoholic sparkling mojito",
+          "ar": "موهيتو غازي غير كحولي"
+        },
+        "desc": {
+          "en": "A sparkling mint and citrus drink inspired by a classic mojito.",
+          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي."
+        },
+        "pack": {
+          "en": "Glass bottle",
+          "ar": "زجاجة"
+        },
+        "color": "#bac8a7",
+        "media": [
+          "/media/cut-menta.webp"
+        ],
+        "i": 2
+      },
+      "asset": "/media/cut-menta.webp"
+    },
+    {
+      "key": "Flavors:menta",
+      "module": "Flavors",
+      "en": "Non-alcoholic sparkling mojito",
+      "ar": "موهيتو غازي غير كحولي",
+      "fields": {
+        "product": "menta"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Packaging:menta",
+      "module": "Packaging",
+      "en": "Glass bottle",
+      "ar": "زجاجة",
+      "fields": {
+        "product": "menta"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Specifications:menta",
+      "module": "Specifications",
+      "en": "Menta",
+      "ar": "منتا",
+      "fields": {
+        "product": "menta",
+        "ingredients": null,
+        "nutrition": null
+      },
+      "asset": ""
+    },
+    {
+      "key": "Products:colamo",
+      "module": "Products",
+      "en": "Colamo",
+      "ar": "كولامو",
+      "fields": {
+        "slug": "colamo",
+        "group": "sparkling",
+        "asset": "colamo",
+        "n": {
+          "en": "Colamo",
+          "ar": "كولامو"
+        },
+        "sub": {
+          "en": "Cola and lemon",
+          "ar": "كولا وليمون"
+        },
+        "desc": {
+          "en": "A sparkling cola with a lemon twist.",
+          "ar": "كولا غازية بلمسة من الليمون."
+        },
+        "pack": {
+          "en": "Glass bottle",
+          "ar": "زجاجة"
+        },
+        "color": "#d6a790",
+        "media": [
+          "/media/cut-colamo.webp"
+        ],
+        "i": 3
+      },
+      "asset": "/media/cut-colamo.webp"
+    },
+    {
+      "key": "Flavors:colamo",
+      "module": "Flavors",
+      "en": "Cola and lemon",
+      "ar": "كولا وليمون",
+      "fields": {
+        "product": "colamo"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Packaging:colamo",
+      "module": "Packaging",
+      "en": "Glass bottle",
+      "ar": "زجاجة",
+      "fields": {
+        "product": "colamo"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Specifications:colamo",
+      "module": "Specifications",
+      "en": "Colamo",
+      "ar": "كولامو",
+      "fields": {
+        "product": "colamo",
+        "ingredients": null,
+        "nutrition": null
+      },
+      "asset": ""
+    },
+    {
+      "key": "Products:vitavan",
+      "module": "Products",
+      "en": "VitaVan",
+      "ar": "فيتافان",
+      "fields": {
+        "slug": "vitavan",
+        "group": "sparkling",
+        "asset": "vitavan",
+        "n": {
+          "en": "VitaVan",
+          "ar": "فيتافان"
+        },
+        "sub": {
+          "en": "Multivitamin sparkling drink",
+          "ar": "مشروب غازي متعدد الفيتامينات"
+        },
+        "desc": {
+          "en": "The multivitamin sparkling beverage in the Mivan collection.",
+          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان."
+        },
+        "pack": {
+          "en": "Bottle",
+          "ar": "زجاجة"
+        },
+        "color": "#d1ad8c",
+        "media": [
+          "/media/cut-vitavan.webp"
+        ],
+        "i": 4
+      },
+      "asset": "/media/cut-vitavan.webp"
+    },
+    {
+      "key": "Flavors:vitavan",
+      "module": "Flavors",
+      "en": "Multivitamin sparkling drink",
+      "ar": "مشروب غازي متعدد الفيتامينات",
+      "fields": {
+        "product": "vitavan"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Packaging:vitavan",
+      "module": "Packaging",
+      "en": "Bottle",
+      "ar": "زجاجة",
+      "fields": {
+        "product": "vitavan"
+      },
+      "asset": ""
+    },
+    {
+      "key": "Specifications:vitavan",
+      "module": "Specifications",
+      "en": "VitaVan",
+      "ar": "فيتافان",
+      "fields": {
+        "product": "vitavan",
+        "ingredients": null,
+        "nutrition": null
+      },
+      "asset": ""
+    },
+    {
+      "key": "Videos:story",
+      "module": "Videos",
+      "en": "Drinks with character",
+      "ar": "مشروبات بطابع مميّز",
+      "fields": {
+        "id": "story",
+        "art": "story",
+        "en": [
+          "Mivan by Golden Wave",
+          "Drinks with character",
+          "Meet Golden Wave"
+        ],
+        "ar": [
+          "ميوان من الموج الذهبي",
+          "مشروبات بطابع مميّز",
+          "تعرّف على الشركة"
+        ],
+        "position": 1,
+        "mobile": "/media/film-story-mobile.mp4",
+        "poster": "/media/film-story.webp",
+        "mobilePoster": "/media/film-story-mobile.webp"
+      },
+      "asset": "/media/film-story.mp4"
+    },
+    {
+      "key": "Sections::1",
+      "module": "Sections",
+      "en": "Drinks with character",
+      "ar": "مشروبات بطابع مميّز",
+      "fields": {
+        "path": "",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Mivan by Golden Wave",
+          "ar": "ميوان من الموج الذهبي"
+        },
+        "ctaPath": "story",
+        "cta": {
+          "en": "Meet Golden Wave",
+          "ar": "تعرّف على الشركة"
+        }
+      },
+      "asset": "/media/film-story.webp"
+    },
+    {
+      "key": "Videos:collection",
+      "module": "Videos",
+      "en": "Explore the Mivan collection",
+      "ar": "اكتشف مجموعة ميوان",
+      "fields": {
+        "id": "drinks",
+        "art": "collection",
+        "en": [
+          "Our drinks",
+          "Explore the Mivan collection",
+          "Discover the drinks"
+        ],
+        "ar": [
+          "مشروباتنا",
+          "اكتشف مجموعة ميوان",
+          "عرض المشروبات"
+        ],
+        "position": 2,
+        "mobile": "/media/film-collection-mobile.mp4",
+        "poster": "/media/film-collection.webp",
+        "mobilePoster": "/media/film-collection-mobile.webp"
+      },
+      "asset": "/media/film-collection.mp4"
+    },
+    {
+      "key": "Sections::2",
+      "module": "Sections",
+      "en": "Explore the Mivan collection",
+      "ar": "اكتشف مجموعة ميوان",
+      "fields": {
+        "path": "",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Our drinks",
+          "ar": "مشروباتنا"
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Discover the drinks",
+          "ar": "عرض المشروبات"
+        }
+      },
+      "asset": "/media/film-collection.webp"
+    },
+    {
+      "key": "Videos:trade",
+      "module": "Videos",
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم",
+      "fields": {
+        "id": "trade",
+        "art": "trade",
+        "en": [
+          "Trade & distribution",
+          "Bring Mivan to your market",
+          "Explore trade"
+        ],
+        "ar": [
+          "التعاون والتوزيع",
+          "ميوان في أسواقكم",
+          "استكشف التعاون"
+        ],
+        "position": 3,
+        "mobile": "/media/film-trade-mobile.mp4",
+        "poster": "/media/film-trade.webp",
+        "mobilePoster": "/media/film-trade-mobile.webp"
+      },
+      "asset": "/media/film-trade.mp4"
+    },
+    {
+      "key": "Sections::3",
+      "module": "Sections",
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم",
+      "fields": {
+        "path": "",
+        "position": 3,
+        "blockType": "editorial",
+        "body": {
+          "en": "Trade & distribution",
+          "ar": "التعاون والتوزيع"
+        },
+        "ctaPath": "trade",
+        "cta": {
+          "en": "Explore trade",
+          "ar": "استكشف التعاون"
+        }
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:trade/distribution:1",
+      "module": "Sections",
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم",
+      "fields": {
+        "path": "trade/distribution",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Introduce your business, the territory you cover and your sales channels. List the drinks and packaging you would like to discuss.",
+          "ar": "عرّفنا بنشاطك التجاري والمناطق التي تغطيها وقنوات البيع لديك، وحدّد المشروبات والعبوات التي تودّ مناقشتها."
+        },
+        "ctaPath": "contact",
+        "cta": {
+          "en": "Contact",
+          "ar": "التواصل"
+        }
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:trade/export:1",
+      "module": "Sections",
+      "en": "Export inquiries",
+      "ar": "استفسارات التصدير",
+      "fields": {
+        "path": "trade/export",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Tell us the destination country, preferred pack format and expected order volume. List any labelling or documentation requirements for your market.",
+          "ar": "حدّد بلد الوجهة ونوع العبوة والكمية المتوقعة، واذكر متطلبات الملصقات أو المستندات الخاصة بسوقك."
+        },
+        "ctaPath": "contact",
+        "cta": {
+          "en": "Contact",
+          "ar": "التواصل"
+        }
+      },
+      "asset": "/media/cut-original.webp"
+    },
+    {
+      "key": "Sections:trade/thank-you:1",
+      "module": "Sections",
+      "en": "Thank you",
+      "ar": "شكراً لك",
+      "fields": {
+        "path": "trade/thank-you",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Your draft is saved in this browser. No message has been sent to Golden Wave.",
+          "ar": "حُفظت المسودة في هذا المتصفح ولم تُرسل أي رسالة إلى الموج الذهبي."
+        },
+        "ctaPath": "contact",
+        "cta": {
+          "en": "Contact",
+          "ar": "التواصل"
+        }
+      },
+      "asset": "/media/film-story.webp"
+    },
+    {
+      "key": "Sections:experience:1",
+      "module": "Sections",
+      "en": "Find your flavour",
+      "ar": "اختر نكهتك",
+      "fields": {
+        "path": "experience",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Choose a flavour to explore the Mivan collection, from original malt to sparkling citrus.",
+          "ar": "اكتشف مجموعة ميوان باختيار نكهتك، من الشعير الأصلي إلى الحمضيات الفوّارة."
+        },
+        "ctaPath": "contact",
+        "cta": {
+          "en": "Contact",
+          "ar": "التواصل"
+        }
+      },
+      "asset": "/media/film-story.webp"
+    },
+    {
+      "key": "Sections:drinks:1",
+      "module": "Sections",
+      "en": "Drinks",
+      "ar": "المشروبات",
+      "fields": {
+        "path": "drinks",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه."
+        }
+      },
+      "asset": "/media/mivan-citrus-editorial.webp"
+    },
+    {
+      "key": "Sections:drinks/malt:1",
+      "module": "Sections",
+      "en": "Malt beverages",
+      "ar": "مشروبات الشعير",
+      "fields": {
+        "path": "drinks/malt",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Explore Mivan Original Malt, our non-alcoholic malt drink, in a bottle or a can.",
+          "ar": "تعرّف على مشروب ميوان بالشعير الأصلي الخالي من الكحول، في زجاجة أو علبة."
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Sections:drinks/sparkling:1",
+      "module": "Sections",
+      "en": "Sparkling drinks",
+      "ar": "المشروبات الغازية",
+      "fields": {
+        "path": "drinks/sparkling",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Explore the sparkling range, from Limona’s lemon and Menta’s mint to Colamo and VitaVan.",
+          "ar": "اكتشف مشروباتنا الغازية، من ليمون ليمونا ونعناع منتا إلى كولامو وفيتافان."
+        }
+      },
+      "asset": "/media/mivan-citrus-editorial.webp"
+    },
+    {
+      "key": "Sections:drinks/malt/original-malt:1",
+      "module": "Sections",
+      "en": "Original Malt",
+      "ar": "الشعير الأصلي",
+      "fields": {
+        "path": "drinks/malt/original-malt",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "A non-alcoholic malt beverage in the original blue-and-gold Mivan packaging.",
+          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي."
+        }
+      },
+      "asset": "/media/cut-original.webp"
+    },
+    {
+      "key": "Sections:drinks/malt/original-malt:2",
+      "module": "Sections",
+      "en": "Malt",
+      "ar": "شعير",
+      "fields": {
+        "path": "drinks/malt/original-malt",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Non-alcoholic malt",
+          "ar": "شراب شعير غير كحولي"
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:drinks/sparkling/limona:1",
+      "module": "Sections",
+      "en": "Limona",
+      "ar": "ليمونا",
+      "fields": {
+        "path": "drinks/sparkling/limona",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "A sparkling lemon-flavoured drink in a glass bottle.",
+          "ar": "مشروب غازي بنكهة الليمون في زجاجة."
+        }
+      },
+      "asset": "/media/cut-limona.webp"
+    },
+    {
+      "key": "Sections:drinks/sparkling/limona:2",
+      "module": "Sections",
+      "en": "Lemon",
+      "ar": "ليمون",
+      "fields": {
+        "path": "drinks/sparkling/limona",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Sparkling lemonade",
+          "ar": "ليمونادة غازية"
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:drinks/sparkling/menta:1",
+      "module": "Sections",
+      "en": "Menta",
+      "ar": "منتا",
+      "fields": {
+        "path": "drinks/sparkling/menta",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "A sparkling mint and citrus drink inspired by a classic mojito.",
+          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي."
+        }
+      },
+      "asset": "/media/cut-menta.webp"
+    },
+    {
+      "key": "Sections:drinks/sparkling/menta:2",
+      "module": "Sections",
+      "en": "Mint · Citrus",
+      "ar": "نعناع · حمضيات",
+      "fields": {
+        "path": "drinks/sparkling/menta",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Non-alcoholic sparkling mojito",
+          "ar": "موهيتو غازي غير كحولي"
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:drinks/sparkling/colamo:1",
+      "module": "Sections",
+      "en": "Colamo",
+      "ar": "كولامو",
+      "fields": {
+        "path": "drinks/sparkling/colamo",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "A sparkling cola with a lemon twist.",
+          "ar": "كولا غازية بلمسة من الليمون."
+        }
+      },
+      "asset": "/media/cut-colamo.webp"
+    },
+    {
+      "key": "Sections:drinks/sparkling/colamo:2",
+      "module": "Sections",
+      "en": "Cola · Lemon",
+      "ar": "كولا · ليمون",
+      "fields": {
+        "path": "drinks/sparkling/colamo",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Cola and lemon",
+          "ar": "كولا وليمون"
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:drinks/sparkling/vitavan:1",
+      "module": "Sections",
+      "en": "VitaVan",
+      "ar": "فيتافان",
+      "fields": {
+        "path": "drinks/sparkling/vitavan",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "The multivitamin sparkling beverage in the Mivan collection.",
+          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان."
+        }
+      },
+      "asset": "/media/cut-vitavan.webp"
+    },
+    {
+      "key": "Sections:drinks/sparkling/vitavan:2",
+      "module": "Sections",
+      "en": "Multivitamin",
+      "ar": "متعدد الفيتامينات",
+      "fields": {
+        "path": "drinks/sparkling/vitavan",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Multivitamin sparkling drink",
+          "ar": "مشروب غازي متعدد الفيتامينات"
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:articles/malt-and-sparkling-drinks:1",
+      "module": "Sections",
+      "en": "Malt or sparkling? A guide to the Mivan range",
+      "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+      "fields": {
+        "path": "articles/malt-and-sparkling-drinks",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Start with the flavour you’re looking for, from the grain character of Original Malt to the citrus notes of Limona.",
+          "ar": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا."
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Sections:articles/serving-sparkling-drinks:1",
+      "module": "Sections",
+      "en": "How to serve sparkling drinks",
+      "ar": "كيف تقدّم المشروبات الغازية؟",
+      "fields": {
+        "path": "articles/serving-sparkling-drinks",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "A chilled drink, a clean glass and a simple garnish are all you need.",
+          "ar": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه."
+        }
+      },
+      "asset": "/media/film-collection.webp"
+    },
+    {
+      "key": "Sections:articles/beverage-range-for-distributors:1",
+      "module": "Sections",
+      "en": "What to consider when choosing a beverage range",
+      "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+      "fields": {
+        "path": "articles/beverage-range-for-distributors",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "For distributors, a short review of flavours, pack formats and storage needs can make the first conversation more useful.",
+          "ar": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع."
+        }
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:gallery:1",
+      "module": "Sections",
+      "en": "Gallery",
+      "ar": "معرض الصور",
+      "fields": {
+        "path": "gallery",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "The Mivan collection in pictures",
+          "ar": "مجموعة ميوان بالصور"
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Drinks",
+          "ar": "المشروبات"
+        }
+      },
+      "asset": "/media/film-collection.webp"
+    },
+    {
+      "key": "Sections:quality:1",
+      "module": "Sections",
+      "en": "Quality & certificates",
+      "ar": "الجودة والشهادات",
+      "fields": {
+        "path": "quality",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "For quality documentation, specify the product, packaging and destination market in your request.",
+          "ar": "لطلب وثائق الجودة، حدّد المنتج والعبوة والسوق المستهدفة."
+        },
+        "ctaPath": "contact",
+        "cta": {
+          "en": "Contact",
+          "ar": "التواصل"
+        }
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:catalogs:1",
+      "module": "Sections",
+      "en": "Catalog downloads",
+      "ar": "تحميل الكتالوجات",
+      "fields": {
+        "path": "catalogs",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Browse the online collection while the downloadable catalog is being prepared.",
+          "ar": "تصفّح المجموعة عبر الإنترنت إلى حين توفر الكتالوج للتحميل."
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Drinks",
+          "ar": "المشروبات"
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Sections:story:1",
+      "module": "Sections",
+      "en": "The company behind Mivan",
+      "ar": "الشركة وراء ميوان",
+      "fields": {
+        "path": "story",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "Golden Wave Food Industries LLC introduces the Mivan range of non-alcoholic malt and sparkling beverages.",
+          "ar": "تقدّم شركة الموج الذهبي للصناعات الغذائية مجموعة ميوان من مشروبات الشعير غير الكحولية والمشروبات الغازية."
+        },
+        "ctaPath": "production",
+        "cta": {
+          "en": "Explore production",
+          "ar": "استكشف الإنتاج"
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Sections:production:1",
+      "module": "Sections",
+      "en": "From flavour to bottle",
+      "ar": "من النكهة إلى العبوة",
+      "fields": {
+        "path": "production",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "A look at beverage production: flavour development, blending, filling and packaging.",
+          "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف."
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Explore the range",
+          "ar": "اكتشف المجموعة"
+        }
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:trade:1",
+      "module": "Sections",
+      "en": "Trade & distribution",
+      "ar": "التعاون والتوزيع",
+      "fields": {
+        "path": "trade",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "For distributors and trade partners interested in the Mivan range.",
+          "ar": "لموزّعي وشركاء الأعمال المهتمين بمجموعة ميوان."
+        },
+        "ctaPath": "contact",
+        "cta": {
+          "en": "Trade contact",
+          "ar": "التواصل التجاري"
+        }
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:contact:1",
+      "module": "Sections",
+      "en": "Contact Golden Wave",
+      "ar": "تواصل مع الموج الذهبي",
+      "fields": {
+        "path": "contact",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "For product questions, include the drink name and packaging format.",
+          "ar": "للاستفسارات عن المنتجات، اذكر اسم المشروب ونوع العبوة."
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Explore the range",
+          "ar": "اكتشف المجموعة"
+        }
+      },
+      "asset": "/media/mivan-citrus-editorial.webp"
+    },
+    {
+      "key": "Sections:privacy:1",
+      "module": "Sections",
+      "en": "Privacy",
+      "ar": "الخصوصية",
+      "fields": {
+        "path": "privacy",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "This preview stores form drafts in this browser only. Clear site data to erase them.",
+          "ar": "تُحفظ مسودات النماذج في هذا المتصفح فقط. امسح بيانات الموقع لحذفها."
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:privacy:2",
+      "module": "Sections",
+      "en": "Form data",
+      "ar": "بيانات النموذج",
+      "fields": {
+        "path": "privacy",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "The form saves your name, email address, topic and message on this device. Anyone using the same browser profile can see the draft. Use sample information only.",
+          "ar": "يحفظ النموذج الاسم والبريد الإلكتروني والموضوع والرسالة على هذا الجهاز. يستطيع كل من يستخدم ملف المتصفح نفسه الاطلاع على المسودة. استخدم بيانات تجريبية فقط."
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:terms:1",
+      "module": "Sections",
+      "en": "Terms",
+      "ar": "الشروط",
+      "fields": {
+        "path": "terms",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "This preview is for product discovery. Confirm specifications and availability with Golden Wave before making trade decisions.",
+          "ar": "هذه المعاينة للتعرّف على المنتجات. تحقّق من المواصفات والتوفر مع الموج الذهبي قبل اتخاذ قرارات تجارية."
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:terms:2",
+      "module": "Sections",
+      "en": "Product information",
+      "ar": "معلومات المنتج",
+      "fields": {
+        "path": "terms",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "The collection shows the packaging pictured for each drink. The website does not accept orders or payments. Check the current label for ingredients and nutritional information.",
+          "ar": "تعرض المجموعة العبوات المصوّرة لكل مشروب. لا يستقبل الموقع الطلبات أو المدفوعات. راجع ملصق العبوة الحالي للمكونات والقيم الغذائية."
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:cookies:1",
+      "module": "Sections",
+      "en": "Cookies",
+      "ar": "ملفات تعريف الارتباط",
+      "fields": {
+        "path": "cookies",
+        "position": 1,
+        "blockType": "editorial",
+        "body": {
+          "en": "The preview uses browser storage for local drafts and dashboard preferences. No advertising cookies are configured.",
+          "ar": "تستخدم المعاينة تخزين المتصفح للمسودات وتفضيلات لوحة التحكم. لم تُضبط ملفات تعريف ارتباط إعلانية."
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Sections:cookies:2",
+      "module": "Sections",
+      "en": "Browser storage",
+      "ar": "التخزين في المتصفح",
+      "fields": {
+        "path": "cookies",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Clearing site data in your browser removes locally saved drafts and changes made in the preview dashboard. This action cannot be undone.",
+          "ar": "يؤدي مسح بيانات الموقع في المتصفح إلى حذف المسودات المحفوظة محلياً والتغييرات التي أجريتها في لوحة المعاينة. لا يمكن التراجع عن هذا الإجراء."
+        }
+      },
+      "asset": ""
+    },
+    {
+      "key": "Articles:malt-and-sparkling-drinks",
+      "module": "Articles",
+      "en": "Malt or sparkling? A guide to the Mivan range",
+      "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+      "fields": {
+        "slug": "malt-and-sparkling-drinks",
+        "image": "/media/mivan-original-editorial.webp",
+        "en": {
+          "topic": "Drinks guide",
+          "title": "Malt or sparkling? A guide to the Mivan range",
+          "intro": "Start with the flavour you’re looking for, from the grain character of Original Malt to the citrus notes of Limona.",
+          "sections": [
+            [
+              "Original Malt",
+              "Mivan Original Malt is a non-alcoholic malt beverage. Start here if you are looking for a grain-led flavour rather than a lemon or mint profile. The range shows both bottle and can formats."
+            ],
+            [
+              "Sparkling flavours",
+              "Limona centres on lemon. Menta pairs mint with citrus, while Colamo offers a cola profile with a twist of lemon. VitaVan is the multivitamin sparkling drink in the range."
+            ],
+            [
+              "What to check on the pack",
+              "The product pages introduce each flavour and shown pack. For current ingredients, nutrition and other pack details, refer to the product label."
+            ]
+          ]
+        },
+        "ar": {
+          "topic": "دليل المشروبات",
+          "title": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+          "intro": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا.",
+          "sections": [
+            [
+              "الشعير الأصلي",
+              "الشعير الأصلي من ميوان مشروب شعير غير كحولي. وهو خيار لمن يفضّل طابع الحبوب على مذاق الليمون أو النعناع. وتعرض المجموعة عبوتين: زجاجة وعلبة."
+            ],
+            [
+              "النكهات الغازية",
+              "يتميّز ليمونا بنكهة الليمون. ويجمع منتا بين النعناع والحمضيات، بينما يقدّم كولامو مذاق الكولا مع لمسة من الليمون. أما فيتافان فهو المشروب الغازي متعدّد الفيتامينات ضمن المجموعة."
+            ],
+            [
+              "ما الذي تبحث عنه على العبوة؟",
+              "تعرّف صفحات المنتجات بالنكهات والعبوات المعروضة. وللاطّلاع على المكوّنات والقيم الغذائية والتفاصيل الحالية، راجع ملصق العبوة."
+            ]
+          ]
+        },
+        "link": "drinks"
+      },
+      "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Articles:serving-sparkling-drinks",
+      "module": "Articles",
+      "en": "How to serve sparkling drinks",
+      "ar": "كيف تقدّم المشروبات الغازية؟",
+      "fields": {
+        "slug": "serving-sparkling-drinks",
+        "image": "/media/film-collection.webp",
+        "en": {
+          "topic": "Serving ideas",
+          "title": "How to serve sparkling drinks",
+          "intro": "A chilled drink, a clean glass and a simple garnish are all you need.",
+          "sections": [
+            [
+              "Chill before opening",
+              "Cool the bottle before serving. Pour gently into a clean glass if you want to keep more of the fizz."
+            ],
+            [
+              "Choose one garnish",
+              "A thin wheel of lemon pairs naturally with Limona. Try a small sprig of mint with Menta, or leave the drink unadorned to taste it on its own."
+            ],
+            [
+              "Use ice to suit the setting",
+              "If the drink is already cold, you may not need ice. For a longer serve, use a large cube so it melts more slowly than several small ones."
+            ]
+          ]
+        },
+        "ar": {
+          "topic": "أفكار للتقديم",
+          "title": "كيف تقدّم المشروبات الغازية؟",
+          "intro": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه.",
+          "sections": [
+            [
+              "برّد العبوة قبل فتحها",
+              "برّد الزجاجة قبل التقديم. واسكب المشروب بهدوء في كأس نظيفة إذا أردت الحفاظ على قدر أكبر من فقاعاته."
+            ],
+            [
+              "اختر إضافة واحدة",
+              "تنسجم شريحة رفيعة من الليمون مع ليمونا. ويمكن تقديم منتا مع غصن صغير من النعناع، أو تذوّقه من دون أي إضافة."
+            ],
+            [
+              "أضف الثلج حسب الحاجة",
+              "قد لا تحتاج إلى الثلج إذا كان المشروب بارداً بالفعل. وإذا كنت ستشربه على مهل، استخدم مكعّباً كبيراً يذوب ببطء أكبر من عدّة مكعّبات صغيرة."
+            ]
+          ]
+        },
+        "link": "drinks/sparkling"
+      },
+      "asset": "/media/film-collection.webp"
+    },
+    {
+      "key": "Articles:beverage-range-for-distributors",
+      "module": "Articles",
+      "en": "What to consider when choosing a beverage range",
+      "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+      "fields": {
+        "slug": "beverage-range-for-distributors",
+        "image": "/media/film-trade.webp",
+        "en": {
+          "topic": "Trade",
+          "title": "What to consider when choosing a beverage range",
+          "intro": "For distributors, a short review of flavours, pack formats and storage needs can make the first conversation more useful.",
+          "sections": [
+            [
+              "Choose flavours for your market",
+              "Start with the sales channel. A café, supermarket and convenience store may each need a different mix of familiar and distinctive flavours."
+            ],
+            [
+              "Match the pack to the channel",
+              "Review the packaging shown in the catalogue. For an order, confirm available formats, carton quantities and shelf life with the supplier rather than relying on a product photo."
+            ],
+            [
+              "Prepare the details for an enquiry",
+              "Share the destination market, intended sales channels and estimated volumes. Ask about current availability, labels and documentation for that market."
+            ]
+          ]
+        },
+        "ar": {
+          "topic": "التوزيع",
+          "title": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+          "intro": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع.",
+          "sections": [
+            [
+              "اختر النكهات المناسبة لسوقك",
+              "ابدأ بقناة البيع. فقد يحتاج المقهى والسوبرماركت والمتجر الصغير إلى تشكيلات مختلفة تجمع بين النكهات المألوفة والمميّزة."
+            ],
+            [
+              "اختر العبوة المناسبة لقناة البيع",
+              "راجع العبوات المعروضة في الكتالوج. وعند الطلب، تحقّق من العبوات المتاحة وعدد الوحدات في الكرتون ومدّة الصلاحية مع المورد، ولا تعتمد على صورة المنتج وحدها."
+            ],
+            [
+              "جهّز تفاصيل الاستفسار",
+              "اذكر السوق المقصود وقنوات البيع والكميات التقديرية. واستفسر عن التوفّر الحالي والملصقات والوثائق المطلوبة لذلك السوق."
+            ]
+          ]
+        },
+        "link": "trade"
+      },
+      "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Menus:header",
+      "module": "Menus",
+      "en": "Header",
+      "ar": "الرأس",
+      "fields": {
+        "location": "header",
+        "links": [
+          "drinks",
+          "drinks/malt",
+          "drinks/malt/original-malt",
+          "drinks/sparkling",
+          "drinks/sparkling/limona",
+          "drinks/sparkling/menta",
+          "drinks/sparkling/colamo",
+          "drinks/sparkling/vitavan",
+          "story",
+          "production",
+          "quality",
+          "experience",
+          "articles",
+          "gallery",
+          "trade",
+          "trade/distribution",
+          "trade/export",
+          "catalogs",
+          "contact"
+        ]
+      },
+      "asset": ""
+    },
+    {
+      "key": "Menus:footer",
+      "module": "Menus",
+      "en": "Footer",
+      "ar": "التذييل",
+      "fields": {
+        "location": "footer",
+        "links": [
+          "drinks",
+          "story",
+          "articles",
+          "trade",
+          "contact",
+          "production",
+          "quality",
+          "gallery",
+          "catalogs",
+          "experience",
+          "privacy",
+          "terms",
+          "cookies",
+          "sitemap"
+        ]
+      },
+      "asset": ""
+    },
+    {
+      "key": "Settings:site",
+      "module": "Settings",
+      "en": "Golden Wave Food Industries LLC",
+      "ar": "الموج الذهبی للصناعات الغذائیة ش م م",
+      "fields": {
+        "brand": {
+          "en": "Golden Wave Food Industries LLC",
+          "ar": "الموج الذهبی للصناعات الغذائیة ش م م"
+        },
+        "labels": {
+          "en": {
+            "menu": "Menu",
+            "close": "Close",
+            "drinks": "Drinks",
+            "story": "Story",
+            "articles": "Articles",
+            "trade": "Trade",
+            "contact": "Contact",
+            "explore": "Explore the range",
+            "all": "View all drinks",
+            "language": "العربية",
+            "preview": "Private design preview",
+            "other": "Explore further"
+          },
+          "ar": {
+            "menu": "القائمة",
+            "close": "إغلاق",
+            "drinks": "المشروبات",
+            "story": "القصة",
+            "articles": "المقالات",
+            "trade": "التعاون التجاري",
+            "contact": "التواصل",
+            "explore": "اكتشف المجموعة",
+            "all": "عرض كل المشروبات",
+            "language": "English",
+            "preview": "معاينة تصميم خاصة",
+            "other": "اكتشف المزيد"
+          }
+        },
+        "logo": "/media/mivan-crest.webp",
+        "links": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Factory:production",
+      "module": "Factory",
+      "en": "A look at beverage production: flavour development, blending, filling and packaging.",
+      "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف.",
+      "fields": {
+        "path": "production",
+        "stages": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "Production:production",
+      "module": "Production",
+      "en": "A look at beverage production: flavour development, blending, filling and packaging.",
+      "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف.",
+      "fields": {
+        "path": "production",
+        "stages": []
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:trade/distribution",
+      "module": "SEO",
+      "en": "Bring Mivan to your market | Golden Wave",
+      "ar": "ميوان في أسواقكم | Golden Wave",
+      "fields": {
+        "path": "trade/distribution",
+        "description": {
+          "en": "Introduce your business, the territory you cover and your sales channels. List the drinks and packaging you would like to discuss.",
+          "ar": "عرّفنا بنشاطك التجاري والمناطق التي تغطيها وقنوات البيع لديك، وحدّد المشروبات والعبوات التي تودّ مناقشتها."
+        },
+        "canonicalPath": "trade/distribution",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:trade/export",
+      "module": "SEO",
+      "en": "Export inquiries | Golden Wave",
+      "ar": "استفسارات التصدير | Golden Wave",
+      "fields": {
+        "path": "trade/export",
+        "description": {
+          "en": "Tell us the destination country, preferred pack format and expected order volume. List any labelling or documentation requirements for your market.",
+          "ar": "حدّد بلد الوجهة ونوع العبوة والكمية المتوقعة، واذكر متطلبات الملصقات أو المستندات الخاصة بسوقك."
+        },
+        "canonicalPath": "trade/export",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:trade/thank-you",
+      "module": "SEO",
+      "en": "Thank you | Golden Wave",
+      "ar": "شكراً لك | Golden Wave",
+      "fields": {
+        "path": "trade/thank-you",
+        "description": {
+          "en": "Your draft is saved in this browser. No message has been sent to Golden Wave.",
+          "ar": "حُفظت المسودة في هذا المتصفح ولم تُرسل أي رسالة إلى الموج الذهبي."
+        },
+        "canonicalPath": "trade/thank-you",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": false
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:experience",
+      "module": "SEO",
+      "en": "Find your flavour | Golden Wave",
+      "ar": "اختر نكهتك | Golden Wave",
+      "fields": {
+        "path": "experience",
+        "description": {
+          "en": "Choose a flavour to explore the Mivan collection, from original malt to sparkling citrus.",
+          "ar": "اكتشف مجموعة ميوان باختيار نكهتك، من الشعير الأصلي إلى الحمضيات الفوّارة."
+        },
+        "canonicalPath": "experience",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:",
+      "module": "SEO",
+      "en": "Mivan | Golden Wave",
+      "ar": "Mivan | Golden Wave",
+      "fields": {
+        "path": "",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks",
+      "module": "SEO",
+      "en": "Drinks | Golden Wave",
+      "ar": "المشروبات | Golden Wave",
+      "fields": {
+        "path": "drinks",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "drinks",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/malt",
+      "module": "SEO",
+      "en": "Malt beverages | Golden Wave",
+      "ar": "مشروبات الشعير | Golden Wave",
+      "fields": {
+        "path": "drinks/malt",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "drinks/malt",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/sparkling",
+      "module": "SEO",
+      "en": "Sparkling drinks | Golden Wave",
+      "ar": "المشروبات الغازية | Golden Wave",
+      "fields": {
+        "path": "drinks/sparkling",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "drinks/sparkling",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/malt/original-malt",
+      "module": "SEO",
+      "en": "Original Malt | Golden Wave",
+      "ar": "الشعير الأصلي | Golden Wave",
+      "fields": {
+        "path": "drinks/malt/original-malt",
+        "description": {
+          "en": "A non-alcoholic malt beverage in the original blue-and-gold Mivan packaging.",
+          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي."
+        },
+        "canonicalPath": "drinks/malt/original-malt",
+        "socialImage": "/media/cut-original.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/sparkling/limona",
+      "module": "SEO",
+      "en": "Limona | Golden Wave",
+      "ar": "ليمونا | Golden Wave",
+      "fields": {
+        "path": "drinks/sparkling/limona",
+        "description": {
+          "en": "A sparkling lemon-flavoured drink in a glass bottle.",
+          "ar": "مشروب غازي بنكهة الليمون في زجاجة."
+        },
+        "canonicalPath": "drinks/sparkling/limona",
+        "socialImage": "/media/cut-limona.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/sparkling/menta",
+      "module": "SEO",
+      "en": "Menta | Golden Wave",
+      "ar": "منتا | Golden Wave",
+      "fields": {
+        "path": "drinks/sparkling/menta",
+        "description": {
+          "en": "A sparkling mint and citrus drink inspired by a classic mojito.",
+          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي."
+        },
+        "canonicalPath": "drinks/sparkling/menta",
+        "socialImage": "/media/cut-menta.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/sparkling/colamo",
+      "module": "SEO",
+      "en": "Colamo | Golden Wave",
+      "ar": "كولامو | Golden Wave",
+      "fields": {
+        "path": "drinks/sparkling/colamo",
+        "description": {
+          "en": "A sparkling cola with a lemon twist.",
+          "ar": "كولا غازية بلمسة من الليمون."
+        },
+        "canonicalPath": "drinks/sparkling/colamo",
+        "socialImage": "/media/cut-colamo.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:drinks/sparkling/vitavan",
+      "module": "SEO",
+      "en": "VitaVan | Golden Wave",
+      "ar": "فيتافان | Golden Wave",
+      "fields": {
+        "path": "drinks/sparkling/vitavan",
+        "description": {
+          "en": "The multivitamin sparkling beverage in the Mivan collection.",
+          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان."
+        },
+        "canonicalPath": "drinks/sparkling/vitavan",
+        "socialImage": "/media/cut-vitavan.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:articles",
+      "module": "SEO",
+      "en": "Articles | Golden Wave",
+      "ar": "المقالات | Golden Wave",
+      "fields": {
+        "path": "articles",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "articles",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:articles/malt-and-sparkling-drinks",
+      "module": "SEO",
+      "en": "Malt or sparkling? A guide to the Mivan range | Golden Wave",
+      "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان | Golden Wave",
+      "fields": {
+        "path": "articles/malt-and-sparkling-drinks",
+        "description": {
+          "en": "Start with the flavour you’re looking for, from the grain character of Original Malt to the citrus notes of Limona.",
+          "ar": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا."
+        },
+        "canonicalPath": "articles/malt-and-sparkling-drinks",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:articles/serving-sparkling-drinks",
+      "module": "SEO",
+      "en": "How to serve sparkling drinks | Golden Wave",
+      "ar": "كيف تقدّم المشروبات الغازية؟ | Golden Wave",
+      "fields": {
+        "path": "articles/serving-sparkling-drinks",
+        "description": {
+          "en": "A chilled drink, a clean glass and a simple garnish are all you need.",
+          "ar": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه."
+        },
+        "canonicalPath": "articles/serving-sparkling-drinks",
+        "socialImage": "/media/film-collection.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:articles/beverage-range-for-distributors",
+      "module": "SEO",
+      "en": "What to consider when choosing a beverage range | Golden Wave",
+      "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟ | Golden Wave",
+      "fields": {
+        "path": "articles/beverage-range-for-distributors",
+        "description": {
+          "en": "For distributors, a short review of flavours, pack formats and storage needs can make the first conversation more useful.",
+          "ar": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع."
+        },
+        "canonicalPath": "articles/beverage-range-for-distributors",
+        "socialImage": "/media/film-trade.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:gallery",
+      "module": "SEO",
+      "en": "Gallery | Golden Wave",
+      "ar": "معرض الصور | Golden Wave",
+      "fields": {
+        "path": "gallery",
+        "description": {
+          "en": "The Mivan collection in pictures",
+          "ar": "مجموعة ميوان بالصور"
+        },
+        "canonicalPath": "gallery",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:quality",
+      "module": "SEO",
+      "en": "Quality & certificates | Golden Wave",
+      "ar": "الجودة والشهادات | Golden Wave",
+      "fields": {
+        "path": "quality",
+        "description": {
+          "en": "For quality documentation, specify the product, packaging and destination market in your request.",
+          "ar": "لطلب وثائق الجودة، حدّد المنتج والعبوة والسوق المستهدفة."
+        },
+        "canonicalPath": "quality",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:catalogs",
+      "module": "SEO",
+      "en": "Catalog downloads | Golden Wave",
+      "ar": "تحميل الكتالوجات | Golden Wave",
+      "fields": {
+        "path": "catalogs",
+        "description": {
+          "en": "Browse the online collection while the downloadable catalog is being prepared.",
+          "ar": "تصفّح المجموعة عبر الإنترنت إلى حين توفر الكتالوج للتحميل."
+        },
+        "canonicalPath": "catalogs",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:story",
+      "module": "SEO",
+      "en": "Story | Golden Wave",
+      "ar": "القصة | Golden Wave",
+      "fields": {
+        "path": "story",
+        "description": {
+          "en": "Golden Wave Food Industries LLC introduces the Mivan range of non-alcoholic malt and sparkling beverages.",
+          "ar": "تقدّم شركة الموج الذهبي للصناعات الغذائية مجموعة ميوان من مشروبات الشعير غير الكحولية والمشروبات الغازية."
+        },
+        "canonicalPath": "story",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:production",
+      "module": "SEO",
+      "en": "Production | Golden Wave",
+      "ar": "الإنتاج | Golden Wave",
+      "fields": {
+        "path": "production",
+        "description": {
+          "en": "A look at beverage production: flavour development, blending, filling and packaging.",
+          "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف."
+        },
+        "canonicalPath": "production",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:trade",
+      "module": "SEO",
+      "en": "Trade | Golden Wave",
+      "ar": "التعاون التجاري | Golden Wave",
+      "fields": {
+        "path": "trade",
+        "description": {
+          "en": "For distributors and trade partners interested in the Mivan range.",
+          "ar": "لموزّعي وشركاء الأعمال المهتمين بمجموعة ميوان."
+        },
+        "canonicalPath": "trade",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:contact",
+      "module": "SEO",
+      "en": "Contact | Golden Wave",
+      "ar": "التواصل | Golden Wave",
+      "fields": {
+        "path": "contact",
+        "description": {
+          "en": "For product questions, include the drink name and packaging format.",
+          "ar": "للاستفسارات عن المنتجات، اذكر اسم المشروب ونوع العبوة."
+        },
+        "canonicalPath": "contact",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:privacy",
+      "module": "SEO",
+      "en": "Privacy | Golden Wave",
+      "ar": "الخصوصية | Golden Wave",
+      "fields": {
+        "path": "privacy",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "privacy",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:terms",
+      "module": "SEO",
+      "en": "Terms | Golden Wave",
+      "ar": "الشروط | Golden Wave",
+      "fields": {
+        "path": "terms",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "terms",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:cookies",
+      "module": "SEO",
+      "en": "Cookies | Golden Wave",
+      "ar": "ملفات تعريف الارتباط | Golden Wave",
+      "fields": {
+        "path": "cookies",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "cookies",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    },
+    {
+      "key": "SEO:sitemap",
+      "module": "SEO",
+      "en": "Sitemap | Golden Wave",
+      "ar": "خريطة الموقع | Golden Wave",
+      "fields": {
+        "path": "sitemap",
+        "description": {
+          "en": "",
+          "ar": ""
+        },
+        "canonicalPath": "sitemap",
+        "socialImage": "/media/mivan-original-editorial.webp",
+        "indexable": true
+      },
+      "asset": ""
+    }
+  ],
+  "sourceAssets": [
+    {
+      "path": "/media/cut-colamo.webp",
+      "bytes": 33978,
+      "en": "Colamo",
+      "ar": "كولامو"
+    },
+    {
+      "path": "/media/cut-limona.webp",
+      "bytes": 35048,
+      "en": "Limona",
+      "ar": "ليمونا"
+    },
+    {
+      "path": "/media/cut-menta.webp",
+      "bytes": 33854,
+      "en": "Menta",
+      "ar": "منتا"
+    },
+    {
+      "path": "/media/cut-original.webp",
+      "bytes": 78082,
+      "en": "Original Malt",
+      "ar": "الشعير الأصلي"
+    },
+    {
+      "path": "/media/cut-vitavan.webp",
+      "bytes": 21744,
+      "en": "VitaVan",
+      "ar": "فيتافان"
+    },
+    {
+      "path": "/media/film-collection-mobile.mp4",
+      "bytes": 1816641,
+      "en": "Explore the Mivan collection",
+      "ar": "اكتشف مجموعة ميوان"
+    },
+    {
+      "path": "/media/film-collection-mobile.webp",
+      "bytes": 35230,
+      "en": "Explore the Mivan collection",
+      "ar": "اكتشف مجموعة ميوان"
+    },
+    {
+      "path": "/media/film-collection.mp4",
+      "bytes": 4862714,
+      "en": "Explore the Mivan collection",
+      "ar": "اكتشف مجموعة ميوان"
+    },
+    {
+      "path": "/media/film-collection.webp",
+      "bytes": 62894,
+      "en": "Explore the Mivan collection",
+      "ar": "اكتشف مجموعة ميوان"
+    },
+    {
+      "path": "/media/film-story-mobile.mp4",
+      "bytes": 1584738,
+      "en": "Drinks with character",
+      "ar": "مشروبات بطابع مميّز"
+    },
+    {
+      "path": "/media/film-story-mobile.webp",
+      "bytes": 17288,
+      "en": "Drinks with character",
+      "ar": "مشروبات بطابع مميّز"
+    },
+    {
+      "path": "/media/film-story.mp4",
+      "bytes": 3780130,
+      "en": "Drinks with character",
+      "ar": "مشروبات بطابع مميّز"
+    },
+    {
+      "path": "/media/film-story.webp",
+      "bytes": 39204,
+      "en": "Drinks with character",
+      "ar": "مشروبات بطابع مميّز"
+    },
+    {
+      "path": "/media/film-trade-mobile.mp4",
+      "bytes": 678630,
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم"
+    },
+    {
+      "path": "/media/film-trade-mobile.webp",
+      "bytes": 32864,
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم"
+    },
+    {
+      "path": "/media/film-trade.mp4",
+      "bytes": 916674,
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم"
+    },
+    {
+      "path": "/media/film-trade.webp",
+      "bytes": 43502,
+      "en": "Bring Mivan to your market",
+      "ar": "ميوان في أسواقكم"
+    },
+    {
+      "path": "/media/mivan-citrus-editorial.webp",
+      "bytes": 275944,
+      "en": "Drinks",
+      "ar": "المشروبات"
+    },
+    {
+      "path": "/media/mivan-crest.webp",
+      "bytes": 28202,
+      "en": "Golden Wave Food Industries LLC",
+      "ar": "الموج الذهبی للصناعات الغذائیة ش م م"
+    },
+    {
+      "path": "/media/mivan-original-editorial.webp",
+      "bytes": 153986,
+      "en": "Malt beverages",
+      "ar": "مشروبات الشعير"
+    }
+  ]
+}
