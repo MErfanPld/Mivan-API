@@ -75,6 +75,8 @@ def projection(obj, module):
         "module": module,
         "en": en,
         "ar": ar,
+        "fr": obj.name_fr,
+        "ru": obj.name_ru,
         "fields": fields,
         "asset": "",
         # Generic Entry response has a status field. Accounts and roles are
@@ -108,8 +110,8 @@ def list_entries(request):
     if status is not None and status not in {"draft", "published"}:
         invalid("status", "Choose draft or published.")
     ordering = params.get("ordering", "-updatedAt")
-    if ordering not in {"en", "-en", "-updatedAt"}:
-        invalid("ordering", "Choose en, -en or -updatedAt.")
+    if ordering not in {"en","-en","ar","-ar","fr","-fr","ru","-ru","-updatedAt"}:
+        invalid("ordering","Choose a locale, its descending order or -updatedAt.")
     if status == "draft":
         return Response({"count": 0, "results": []})
     search = params.get("search", "").strip()
@@ -118,7 +120,7 @@ def list_entries(request):
     if module == "Users":
         qs = Account.objects.prefetch_related("roles")
         if search:
-            qs = qs.filter(Q(name_en__icontains=search) | Q(name_ar__icontains=search) | Q(email__icontains=search))
+            qs = qs.filter(Q(name_en__icontains=search) | Q(name_ar__icontains=search) | Q(name_fr__icontains=search) | Q(name_ru__icontains=search) | Q(email__icontains=search))
         from django.db.models.functions import Coalesce, NullIf
         from django.db.models import CharField, Value
         qs = qs.annotate(display_en=Coalesce(NullIf("name_en", Value("")), "email", output_field=CharField()))
@@ -126,9 +128,13 @@ def list_entries(request):
     else:
         qs = Role.objects.all()
         if search:
-            qs = qs.filter(Q(name__icontains=search) | Q(name_ar__icontains=search))
+            qs = qs.filter(Q(name__icontains=search) | Q(name_ar__icontains=search) | Q(name_fr__icontains=search) | Q(name_ru__icontains=search))
         order_field = "name"
-    ordering_field = {"en": order_field, "-en": "-" + order_field, "-updatedAt": "-updated_at"}[ordering]
+    if ordering=="-updatedAt":
+        ordering_field="-updated_at"
+    else:
+        lang=ordering.lstrip("-")
+        ordering_field=("-" if ordering.startswith("-") else "")+(order_field if lang=="en" else "name_"+lang)
     count = qs.count()
     if (page - 1) * size >= count:
         rows = []
@@ -137,9 +143,10 @@ def list_entries(request):
     return Response({"count": count, "results": [projection(obj, module) for obj in rows]})
 
 
-def _trim(value, field, max_length):
-    if not isinstance(value, str) or not value.strip() or len(value.strip()) > max_length:
-        invalid(field, f"Enter nonempty text (maximum {max_length} characters).")
+def _trim(value, field, max_length, *, blank=False):
+    if (not isinstance(value,str) or (not blank and not value.strip()) or len(value.strip())>max_length
+        or any(ord(char)<32 or ord(char)==127 for char in value)):
+        invalid(field,f"Enter valid {'optional' if blank else 'nonempty'} text (maximum {max_length} characters).")
     return value.strip()
 
 
@@ -154,7 +161,7 @@ def _parse(request, module, obj=None):
             invalid("id", "The identifier cannot change.")
     if "module" in data and data["module"] != module:
         invalid("module", "The module cannot change.")
-    allowed = {"module", "id", "en", "ar", "asset", "fields", "version"}
+    allowed = {"module", "id", "en", "ar", "fr", "ru", "asset", "fields", "version"}
     if set(data) - allowed:
         invalid("body", "Unsupported account administration properties.")
     if obj is None:
@@ -251,13 +258,15 @@ def _save_user(actor, data, fields, obj=None):
             raise PermissionDenied("You cannot change your own email, status, or role grants.")
     name_en = _trim(data["en"], "en", 160) if "en" in data else obj.name_en
     name_ar = _trim(data["ar"], "ar", 160) if "ar" in data else obj.name_ar
+    name_fr = _trim(data["fr"],"fr",160,blank=True) if "fr" in data else "" if creating else obj.name_fr
+    name_ru = _trim(data["ru"],"ru",160,blank=True) if "ru" in data else "" if creating else obj.name_ru
     if creating:
-        obj = Account(email=email, name_en=name_en, name_ar=name_ar, is_active=active)
+        obj = Account(email=email, name_en=name_en, name_ar=name_ar, name_fr=name_fr,name_ru=name_ru,is_active=active)
         obj.set_unusable_password()
         obj.full_clean(exclude=["roles", "groups", "user_permissions"])
         obj.save()
     else:
-        obj.email, obj.name_en, obj.name_ar, obj.is_active = email, name_en, name_ar, active
+        obj.email, obj.name_en, obj.name_ar, obj.name_fr, obj.name_ru, obj.is_active = email, name_en, name_ar, name_fr, name_ru, active
         obj.version += 1
         obj.full_clean(exclude=["roles", "groups", "user_permissions"])
         obj.save()
@@ -275,6 +284,8 @@ def _save_role(actor, data, fields, obj=None):
         raise Conflict("Built-in Admin, Editor, and Viewer role definitions are fixed.")
     en = _trim(data["en"], "en", 100) if "en" in data else obj.name
     ar = _trim(data["ar"], "ar", 100) if "ar" in data else obj.name_ar
+    fr = _trim(data["fr"],"fr",100,blank=True) if "fr" in data else "" if creating else obj.name_fr
+    ru = _trim(data["ru"],"ru",100,blank=True) if "ru" in data else "" if creating else obj.name_ru
     name = _trim(fields["name"], "fields.name", 100) if "name" in fields else en
     if "en" in data and name != en:
         invalid("fields.name", "The name must match the English display label.")
@@ -290,10 +301,10 @@ def _save_role(actor, data, fields, obj=None):
         raise PermissionDenied("You cannot change the permissions of your own role.")
     changed_grants = False
     if creating:
-        obj = Role(name=name, name_ar=ar, permissions=permissions)
+        obj = Role(name=name, name_ar=ar,name_fr=fr,name_ru=ru,permissions=permissions)
     else:
         changed_grants = set(permissions) != set(obj.permissions)
-        obj.name, obj.name_ar, obj.permissions = name, ar, permissions
+        obj.name,obj.name_ar,obj.name_fr,obj.name_ru,obj.permissions = name,ar,fr,ru,permissions
         obj.version += 1
     obj.full_clean()
     obj.save()

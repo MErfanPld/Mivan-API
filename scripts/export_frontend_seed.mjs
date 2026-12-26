@@ -3,9 +3,10 @@
  * Usage: node scripts/export_frontend_seed.mjs /path/to/Mivan-Frontend [output]
  * No server calls, no media copying, no publication, no user or inquiry data.
  */
-import { writeFile, stat } from "node:fs/promises";
+import { writeFile, stat, readFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 
 const scriptRoot = dirname(fileURLToPath(import.meta.url));
@@ -15,8 +16,8 @@ const { products, routes, homeFilms, families, information, labels, notices, bra
   await import(pathToFileURL(resolve(root, "app/data.js")).href);
 const { articles } = await import(pathToFileURL(resolve(root, "app/articles.js")).href);
 const { copy, pages, familyImage, taste } = await import(pathToFileURL(resolve(root, "app/editorial.js")).href);
-const locales = ["en", "ar"];
-const pair = (en, ar) => ({ en, ar });
+const locales = ["en", "ar", "fr", "ru"];
+const pair = (en, ar, fr, ru) => ({ en, ar, fr, ru });
 const localized = (fn) => Object.fromEntries(locales.map(l => [l, fn(l)]));
 const optional = (v) => v == null ? "" : v;
 const asset = n => n ? "/media/" + n.replace(/^\/media\//, "") : "";
@@ -47,12 +48,12 @@ function collectAssets(value, label) {
 function add(module, id, label, fields, path = "") {
   const key = module + ":" + id;
   if (keys.has(key)) throw new Error("Duplicate source key " + key);
-  if (!label.en?.trim() || !label.ar?.trim()) throw new Error("Missing bilingual title " + key);
+  if (!locales.every(l => typeof label[l] === "string" && label[l].trim())) throw new Error("Missing four-language title " + key);
   keys.add(key);
   path = optional(path);
   noteAsset(path, label);
   collectAssets(fields, label);
-  entries.push({ key, module, en: label.en, ar: label.ar, fields, asset: path });
+  entries.push({ key, module, ...localized(l => label[l]), fields, asset: path });
 }
 
 // Mirrors the current frontend titleFor helper (not invented SEO metadata).
@@ -64,11 +65,11 @@ function titleFor(l, r) {
     ...["drinks", "story", "articles", "trade", "contact"].map(k => [k, labels[l][k]]),
     ...more(l),
     ["", "Mivan"],
-    ["production", l === "en" ? "Production" : "الإنتاج"],
-    ["privacy", l === "en" ? "Privacy" : "الخصوصية"],
-    ["terms", l === "en" ? "Terms" : "الشروط"],
-    ["cookies", l === "en" ? "Cookies" : "ملفات تعريف الارتباط"],
-    ["sitemap", l === "en" ? "Sitemap" : "خريطة الموقع"],
+    ["production", {en:"Production",ar:"الإنتاج",fr:"Production",ru:"Производство"}[l]],
+    ["privacy", {en:"Privacy",ar:"الخصوصية",fr:"Confidentialité",ru:"Конфиденциальность"}[l]],
+    ["terms", {en:"Terms",ar:"الشروط",fr:"Conditions",ru:"Условия"}[l]],
+    ["cookies", {en:"Cookies",ar:"ملفات تعريف الارتباط",fr:"Cookies",ru:"Файлы cookie"}[l]],
+    ["sitemap", {en:"Sitemap",ar:"خريطة الموقع",fr:"Plan du site",ru:"Карта сайта"}[l]],
   ])[r] ?? families[r.split("/").pop()]?.[l] ?? "Mivan";
 }
 
@@ -79,7 +80,7 @@ for (const path of routes) {
   add("Pages", path, localized(l => titleFor(l, path)), { path, sections: [] });
 }
 for (const [slug, name] of Object.entries(families)) {
-  add("Categories", slug, name, { slug });
+  add("Categories", slug, name, { slug, description: copy[slug], image: asset(familyImage(slug)) });
 }
 
 for (const [position, p] of products.entries()) {
@@ -91,7 +92,7 @@ for (const [position, p] of products.entries()) {
     // Source's original order is maintained without fabricated attributes.
     i: position,
   }, mediaPaths[0]);
-  add("Flavors", p.slug, p.sub, { product: p.slug });
+  add("Flavors", p.slug, p.sub, { product: p.slug, name: taste[p.asset] });
   add("Packaging", p.slug, p.pack, { product: p.slug });
   add("Specifications", p.slug, p.n, {
     product: p.slug, ingredients: null, nutrition: null,
@@ -106,7 +107,7 @@ function section(path, position, label, body, image = "", ctaPath, ctaLabel) {
 for (const [position, f] of homeFilms.entries()) {
   const videoFields = {
     id: f.id, art: f.art,
-    en: f.en, ar: f.ar,
+    ...localized(l => f[l]),
     position: position + 1,
     mobile: asset("film-" + f.art + "-mobile.mp4"),
     poster: asset("film-" + f.art + ".webp"),
@@ -126,10 +127,22 @@ for (const path of routes.filter(p => p !== "")) {
     section(path, 1, localized(l => information(l, path)[1]),
       localized(l => information(l, path)[2]), asset(infoEn[0]), infoEn[3],
       localized(l => information(l, path)[4]));
+    // Subsequent real editorial blocks on existing story/production/trade/quality pages.
+    // These are draft records only; no factory capacity or certificate claims are invented.
+    if (path === "story") {
+      section(path, 2, families.malt, copy.malt, asset(familyImage("malt")), "drinks/malt", localized(l => labels[l].drinks));
+      section(path, 3, families.sparkling, copy.sparkling, asset(familyImage("sparkling")), "drinks/sparkling", localized(l => labels[l].drinks));
+    } else if (path === "production") {
+      section(path, 2, copy.formats, copy.process);
+    } else if (path === "quality") {
+      section(path, 2, copy.request, copy.quality);
+    } else if (path === "trade" || path === "trade/distribution" || path === "trade/export") {
+      section(path, 2, localized(l => labels[l].drinks), copy.story, asset(familyImage("malt")), "drinks", localized(l => labels[l].explore));
+    }
   } else if (notices[path]) {
     // Exactly the frontend preview notices; never treat them as final legal approval.
     section(path, 1, localized(l => titleFor(l, path)),
-      pair(notices[path][0], notices[path][1]));
+      localized(l => notices[path][locales.indexOf(l)]));
     section(path, 2, copy[path], copy[path + "Note"]);
   } else if (p) {
     section(path, 1, p.n, p.desc, asset("cut-" + p.asset + ".webp"));
@@ -147,7 +160,7 @@ for (const path of routes.filter(p => p !== "")) {
 
 for (const a of articles) {
   add("Articles", a.slug, localized(l => a[l].title), {
-    slug: a.slug, image: asset(a.image), en: a.en, ar: a.ar, link: a.link,
+    slug: a.slug, image: asset(a.image), ...localized(l => a[l]), link: a.link,
   }, asset(a.image));
 }
 
@@ -162,8 +175,8 @@ const footerLinks = [
   "experience", "privacy", "terms", "cookies", "sitemap",
 ];
 for (const [location, menu, title] of [
-  ["header", headerLinks, pair("Header", "الرأس")],
-  ["footer", footerLinks, pair("Footer", "التذييل")],
+  ["header", headerLinks, pair("Header", "الرأس", "En-tête", "Верхнее меню")],
+  ["footer", footerLinks, pair("Footer", "التذييل", "Pied de page", "Нижнее меню")],
 ]) {
   if (menu.some(p => !routes.includes(p))) throw new Error("Menu contains unknown path");
   add("Menus", location, title, { location, links: menu });
@@ -173,7 +186,7 @@ add("Settings", "site", brand, {
 });
 for (const module of ["Factory", "Production"]) {
   add(module, "production", localized(l => information(l, "production")[2]),
-    { path: "production", stages: [] });
+    { path: "production", body: copy.process, stages: [] });
 }
 
 for (const path of routes) {
@@ -182,7 +195,7 @@ for (const path of routes) {
   // Only use descriptions sourced from real copy; no generic fallback or fabricated
   // marketing language. Unavailable descriptions stay blank until reviewed.
   const description = localized(l => a?.[l].intro || p?.desc[l] ||
-    information(l, path)?.[2] || "");
+    information(l, path)?.[2] || (path === "drinks" ? copy.story[l] : path === "" ? copy.story[l] : Object.hasOwn(families,path.split("/").pop()) ? copy[path.split("/").pop()][l] : notices[path]?.[locales.indexOf(l)] || ""));
   add("SEO", path, localized(l => titleFor(l, path) + " | Golden Wave"), {
     path, description, canonicalPath: path,
     socialImage: asset(a?.image || (p ? "cut-" + p.asset + ".webp" : "mivan-original-editorial.webp")),
@@ -198,12 +211,12 @@ for (const [path, label] of [...assetLabels.entries()].sort(([a],[b]) => a.local
   const file = resolve(root, "public", path.slice(1));
   const size = (await stat(file)).size;
   if (!size) throw new Error("Empty referenced source asset: " + path);
-  sourceAssets.push({ path, bytes: size, en: label.en, ar: label.ar });
+  sourceAssets.push({ path, bytes: size, sha256: createHash("sha256").update(await readFile(file)).digest("hex"), ...localized(l => label[l]) });
 }
 
 const revision = execFileSync("git", ["-C", root, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const tree = execFileSync("git", ["-C", root, "rev-parse", "HEAD^{tree}"], { encoding: "utf8" }).trim();
-const data = { format: 1, source: { repository: "MErfanPld/Mivan-Frontend", revision, tree },
+const data = { format: 2, source: { repository: "MErfanPld/Mivan-Frontend", revision, tree },
   entries, sourceAssets };
 await writeFile(output, JSON.stringify(data, null, 2) + "\n", "utf8");
 const modules = {};

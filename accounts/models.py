@@ -41,6 +41,8 @@ class Role(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name = models.CharField(max_length=100, unique=True)
     name_ar = models.CharField(max_length=100)
+    name_fr = models.CharField(max_length=100, blank=True, default="")
+    name_ru = models.CharField(max_length=100, blank=True, default="")
     permissions = models.JSONField(default=list, blank=True, validators=[validate_grants])
     is_builtin = models.BooleanField(default=False, editable=False)
     version = models.PositiveIntegerField(default=1, editable=False)
@@ -57,6 +59,8 @@ class Role(models.Model):
         super().clean()
         self.name = (self.name or "").strip()
         self.name_ar = (self.name_ar or "").strip()
+        self.name_fr = (self.name_fr or "").strip()
+        self.name_ru = (self.name_ru or "").strip()
         if not self.name or not self.name_ar:
             raise ValidationError("English and Arabic role names are required.")
         validate_grants(self.permissions)
@@ -64,6 +68,8 @@ class Role(models.Model):
     def save(self, *args, **kwargs):
         self.name = (self.name or "").strip()
         self.name_ar = (self.name_ar or "").strip()
+        self.name_fr = (self.name_fr or "").strip()
+        self.name_ru = (self.name_ru or "").strip()
         validate_grants(self.permissions)
         self.permissions = [grant for grant in GRANTS if grant in self.permissions]
         return super().save(*args, **kwargs)
@@ -125,6 +131,8 @@ class Account(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(max_length=254, unique=True)
     name_en = models.CharField(max_length=160, blank=True)
     name_ar = models.CharField(max_length=160, blank=True)
+    name_fr = models.CharField(max_length=160, blank=True, default="")
+    name_ru = models.CharField(max_length=160, blank=True, default="")
     roles = models.ManyToManyField(Role, related_name="accounts", blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
@@ -149,11 +157,15 @@ class Account(AbstractBaseUser, PermissionsMixin):
         self.email = normalize_email(self.email)
         self.name_en = (self.name_en or "").strip()
         self.name_ar = (self.name_ar or "").strip()
+        self.name_fr = (self.name_fr or "").strip()
+        self.name_ru = (self.name_ru or "").strip()
 
     def save(self, *args, **kwargs):
         self.email = normalize_email(self.email)
         self.name_en = (self.name_en or "").strip()
         self.name_ar = (self.name_ar or "").strip()
+        self.name_fr = (self.name_fr or "").strip()
+        self.name_ru = (self.name_ru or "").strip()
         return super().save(*args, **kwargs)
 
     def _get_session_auth_hash(self, secret=None):

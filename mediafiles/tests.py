@@ -163,6 +163,70 @@ class MediaAPITests(TestCase):
         self.assertEqual(SecureMedia.objects.count(), 0)
         self.assertEqual(list(Path(self.temp.name).glob("uploads/*")), [])
 
+    def test_high_capacity_public_media_and_conditional_authorization(self):
+        from content.services import publish_entry, unpublish_entry
+        result=self.upload()
+        self.assertEqual(result.status_code,201,result.data)
+        entry=Entry.objects.get(pk=result.data["id"])
+        # Private preview never sends ETag or responds 304.
+        draft=self.uploader_client.get(entry.asset,HTTP_IF_NONE_MATCH="*")
+        self.assertEqual(draft.status_code,200)
+        self.assertIn("no-store",draft["Cache-Control"])
+        self.assertNotIn("ETag",draft)
+        b"".join(draft.streaming_content)
+        live=publish_entry(entry.pk,entry.version)
+        first=self.client.get(entry.asset)
+        self.assertEqual(first.status_code,200)
+        body=b"".join(first.streaming_content)
+        etag=first["ETag"]
+        self.assertIn("must-revalidate",first["Cache-Control"])
+        self.assertIn("max-age=0",first["Cache-Control"])
+        # More than the previous default anonymous read limit on one source.
+        for _ in range(150):
+            cached=self.client.get(entry.asset,HTTP_IF_NONE_MATCH=etag)
+            self.assertEqual(cached.status_code,304)
+            self.assertEqual(cached["ETag"],etag)
+            self.assertIn("must-revalidate",cached["Cache-Control"])
+        partial=self.client.get(entry.asset,HTTP_RANGE="bytes=0-9",HTTP_IF_RANGE=etag)
+        self.assertEqual(partial.status_code,206)
+        self.assertEqual(b"".join(partial.streaming_content),body[:10])
+        self.assertEqual(partial["ETag"],etag)
+        stale_range=self.client.get(entry.asset,HTTP_RANGE="bytes=0-9",HTTP_IF_RANGE='"stale"')
+        self.assertEqual(stale_range.status_code,200)
+        self.assertEqual(b"".join(stale_range.streaming_content),body)
+        self.assertEqual(self.client.head(entry.asset)["Content-Length"],str(len(body)))
+        invalid=self.client.get(entry.asset,HTTP_RANGE="bytes=999999-")
+        self.assertEqual(invalid.status_code,416)
+        self.assertIn("no-store",invalid["Cache-Control"])
+        self.assertNotIn("ETag",invalid)
+        unpublish_entry(live.pk,live.version)
+        denied=self.client.get(entry.asset,HTTP_IF_NONE_MATCH=etag)
+        self.assertEqual(denied.status_code,404)
+        self.assertIn("no-store",denied["Cache-Control"])
+        self.assertNotIn("ETag",denied)
+        still_private=self.uploader_client.get(entry.asset,HTTP_IF_NONE_MATCH=etag)
+        self.assertEqual(still_private.status_code,200)
+        self.assertIn("no-store",still_private["Cache-Control"])
+        self.assertNotIn("ETag",still_private)
+        b"".join(still_private.streaming_content)
+
+    def test_media_read_throttle_ignores_forged_forwarded_for(self):
+        from .views import MediaReadThrottle
+        result=self.upload()
+        entry=Entry.objects.get(pk=result.data["id"])
+        self.mark_published(entry)
+        with patch.object(MediaReadThrottle,"get_rate",return_value="2/min"):
+            for forwarded in ("192.0.2.2","192.0.2.3"):
+                r=self.client.get(entry.asset,REMOTE_ADDR="192.0.2.1",HTTP_X_FORWARDED_FOR=forwarded)
+                self.assertEqual(r.status_code,200)
+                b"".join(r.streaming_content)
+            denied=self.client.get(entry.asset,REMOTE_ADDR="192.0.2.1",HTTP_X_FORWARDED_FOR="192.0.2.4")
+            self.assertEqual(denied.status_code,429)
+            self.assertIn("no-store",denied["Cache-Control"])
+            allowed=self.client.get(entry.asset,REMOTE_ADDR="192.0.2.5")
+            self.assertEqual(allowed.status_code,200)
+            b"".join(allowed.streaming_content)
+
     def test_require_scan_rejects_unscanned_drafts_and_public_files(self):
         result = self.upload()
         self.assertEqual(result.status_code, 201, result.data)

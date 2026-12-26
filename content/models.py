@@ -17,6 +17,8 @@ class Entry(models.Model):
     module = models.CharField(max_length=32, choices=MODULE_CHOICES)
     en = models.TextField()
     ar = models.TextField()
+    fr = models.TextField(blank=True, default="")
+    ru = models.TextField(blank=True, default="")
     fields = models.JSONField(default=dict)
     asset = models.CharField(max_length=512, blank=True, default="")
     # Derived natural keys make route, category and group queries indexable.
@@ -53,6 +55,8 @@ class PublishedEntry(models.Model):
     module = models.CharField(max_length=32, choices=MODULE_CHOICES)
     en = models.TextField()
     ar = models.TextField()
+    fr = models.TextField(blank=True, default="")
+    ru = models.TextField(blank=True, default="")
     fields = models.JSONField(default=dict)
     asset = models.CharField(max_length=512, blank=True, default="")
     path = models.CharField(max_length=255, blank=True, default="")

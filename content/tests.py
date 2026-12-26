@@ -192,7 +192,7 @@ class EntryApiTests(TestCase):
         self.assertEqual(self.c.get("/api/v1/content/?search=الرئيسية").json()["count"],1)
         self.assertEqual(self.c.get("/api/v1/content/?module=Users").status_code,400)
         self.assertEqual(self.c.get("/api/v1/content/?page_size=101").status_code,400)
-        self.assertEqual(self.c.get("/api/v1/content/?language=fr").status_code,400)
+        self.assertEqual(self.c.get("/api/v1/content/?language=de").status_code,400)
         self.assertEqual(self.c.get("/api/v1/content/?search=%00").status_code,400)
         self.assertEqual(self.c.get("/api/v1/content/?page=99").json(),{"count":2,"results":[]})
         page=update_entry(page.pk,{"en":"Unpublished edit"})

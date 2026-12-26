@@ -11,6 +11,7 @@ from django.core.validators import validate_email
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.exceptions import APIException
 from .models import PUBLIC_MODULES, Entry
+from .locales import LOCALES, LEGACY_LOCALES, EXTRA_LOCALES
 
 
 class Invalid(APIException):
@@ -37,7 +38,7 @@ SCHEMAS = {
     "Sections": {"path", "page", "type", "blockType", "position", "body", "media", "cta", "ctaPath", "link", "heading"},
     "Menus": {"location", "links", "parent", "position"},
     "Settings": {"brand", "logo", "labels", "links", "contacts", "social"},
-    "Videos": {"id", "art", "position", "desktop", "mobile", "poster", "mobilePoster", "en", "ar", "heading", "cta", "destination", "link", "page"},
+    "Videos": {"id", "art", "position", "desktop", "mobile", "poster", "mobilePoster", "en", "ar", "fr", "ru", "heading", "cta", "destination", "link", "page"},
     "Banners": {"path", "page", "position", "media", "copy", "heading", "body", "cta", "link"},
     "Sliders": {"path", "page", "position", "media", "copy", "heading", "body", "cta", "link"},
     "Categories": {"slug", "description", "image", "media", "position"},
@@ -49,7 +50,7 @@ SCHEMAS = {
     "Production": {"path", "page", "stages", "body", "media", "position"},
     "Certificates": {"issuer", "validUntil", "validFrom", "product", "products", "factory", "language", "approved", "pdf"},
     "Catalogs": {"language", "products", "factory", "approved", "pdf"},
-    "Articles": {"slug", "image", "publishedAt", "publicationDate", "en", "ar", "link", "author", "media"},
+    "Articles": {"slug", "image", "publishedAt", "publicationDate", "en", "ar", "fr", "ru", "link", "author", "media"},
     "Media": {"mediaId", "storageKey", "mime", "bytes", "width", "height", "duration", "alt", "derivatives", "credit", "source", "verified", "checksum"},
     "SEO": {"path", "title", "description", "canonical", "canonicalPath", "socialImage", "indexable", "robots"},
 }
@@ -89,15 +90,15 @@ def mapping(value, field, allowed=None):
 
 
 def localized(value, field, blank=False):
-    obj = mapping(value, field, {"en", "ar"})
-    if set(obj) != {"en", "ar"}:
-        raise Invalid(field, "Both en and ar translations are required.")
-    return {l: plain(obj[l], f"{field}.{l}", blank=blank) for l in ("en", "ar")}
+    obj = mapping(value, field, LOCALES)
+    if not set(LEGACY_LOCALES) <= set(obj):
+        raise Invalid(field, "English and Arabic translations are required; French/Russian are optional for existing content.")
+    return {l: plain(obj[l], f"{field}.{l}", blank=blank or l in EXTRA_LOCALES) for l in LOCALES if l in obj}
 
 
 def locale(value, field):
-    if value not in ("en", "ar"):
-        raise Invalid(field, "Expected en or ar.")
+    if value not in LOCALES:
+        raise Invalid(field, "Expected en, ar, fr or ru.")
     return value
 
 
@@ -107,7 +108,7 @@ def path_value(value, field, blank=True):
         value = value[1:]
     if value.endswith("/"):
         value = value[:-1]
-    if value and (not PATH_RE.fullmatch(value) or value.split("/")[0] in {"api","admin","dashboard","media","static","en","ar"}):
+    if value and (not PATH_RE.fullmatch(value) or value.split("/")[0] in {"api","admin","dashboard","media","static",*LOCALES}):
         raise Invalid(field, "Use a safe internal relative page path.")
     if not blank and not value:
         raise Invalid(field, "A path is required.")
@@ -433,12 +434,15 @@ class Validator:
             self.ensure("brand",localized)
             self.ensure("logo",self.media)
             if "labels" in f:
-                labels = mapping(f["labels"],"fields.labels",{"en","ar"})
-                if set(labels) != {"en","ar"}:
-                    raise Invalid("fields.labels","Both locales are required.")
-                f["labels"] = {l:{k:plain(v,f"fields.labels.{l}.{k}",limit=200) for k,v in mapping(labels[l],f"fields.labels.{l}",LABELS).items()} for l in ("en","ar")}
-                if labels["en"].keys()!=labels["ar"].keys():
-                    raise Invalid("fields.labels","Label keys must match between translations.")
+                labels = mapping(f["labels"],"fields.labels",LOCALES)
+                if not set(LEGACY_LOCALES)<=set(labels):
+                    raise Invalid("fields.labels","English and Arabic labels are required.")
+                clean={l:{k:plain(v,f"fields.labels.{l}.{k}",limit=200,blank=l in EXTRA_LOCALES)
+                          for k,v in mapping(labels[l],f"fields.labels.{l}",LABELS).items()} for l in LOCALES if l in labels}
+                if clean["en"].keys()!=clean["ar"].keys() or any(
+                    not clean[l].keys()<=clean["en"].keys() for l in EXTRA_LOCALES if l in clean):
+                    raise Invalid("fields.labels","Label keys must match the English/Arabic labels.")
+                f["labels"]=clean
             for k in ("contacts","social","links"):
                 self.ensure(k,safe_contacts)
                 if self.publishing and any(not item["approved"] for item in f.get(k,[])):
@@ -455,14 +459,14 @@ class Validator:
                 self.ensure(k,self.media)
             for k in ("heading","cta"):
                 self.ensure(k,localized)
-            for l in ("en","ar"):
+            for l in LOCALES:
                 if l in f:
                     values=array(f[l],"fields."+l,limit=3)
                     if len(values)!=3:
                         raise Invalid("fields."+l,"Expected caption, heading and CTA.")
-                    f[l]=[plain(x,"fields."+l) for x in values]
-            if ("en" in f)!=("ar" in f):
-                raise Invalid("fields.en","Both locales are required.")
+                    f[l]=[plain(x,"fields."+l,blank=l in EXTRA_LOCALES) for x in values]
+            if set(f)&set(LOCALES) and not set(LEGACY_LOCALES)<=set(f):
+                raise Invalid("fields.en","English and Arabic are required for localized video copy.")
         elif module == "Categories":
             required(f,"slug")
             self.ensure("slug",slug)
@@ -559,11 +563,11 @@ class Validator:
             self.ensure("link",self.route)
             self.ensure("author",localized)
             for k in ("publishedAt","publicationDate"): self.ensure(k,date_value)
-            for l in ("en","ar"):
+            for l in LOCALES:
                 if l in f:
-                    f[l]=self.article(f[l],"fields."+l)
-            if ("en" in f)!=("ar" in f):
-                raise Invalid("fields.en","Both locales are required.")
+                    f[l]=self.article(f[l],"fields."+l,blank=l in EXTRA_LOCALES)
+            if set(f)&set(LOCALES) and not set(LEGACY_LOCALES)<=set(f):
+                raise Invalid("fields.en","English and Arabic are required for localized articles.")
         elif module=="Media":
             self.media_fields()
         elif module=="SEO":
@@ -599,15 +603,15 @@ class Validator:
             result.append(obj)
         return result
 
-    def article(self,value,field):
+    def article(self,value,field,blank=False):
         obj=mapping(value,field,{"topic","title","intro","sections"})
         for k in ("topic","title","intro"):
-            if k in obj:obj[k]=plain(obj[k],field+"."+k)
+            if k in obj:obj[k]=plain(obj[k],field+"."+k,blank=blank)
         items=[]
         for pair in array(obj.get("sections",[]),field+".sections"):
             if not isinstance(pair,list) or len(pair)!=2:
                 raise Invalid(field+".sections","Expected ordered heading/body pairs.")
-            items.append([plain(pair[0],field+".sections"),plain(pair[1],field+".sections")])
+            items.append([plain(pair[0],field+".sections",blank=blank),plain(pair[1],field+".sections",blank=blank)])
         obj["sections"]=items
         return obj
 

@@ -1,9 +1,9 @@
 {
-  "format": 1,
+  "format": 2,
   "source": {
     "repository": "MErfanPld/Mivan-Frontend",
-    "revision": "7ebbab67feec4df81d7bc589512502a999518bfe",
-    "tree": "18e648b589bb10b5bf012a79fb7b1faabf78c6de"
+    "revision": "75f24ed49518673d9f91f3d3d6dca23554ae47f1",
+    "tree": "37d8d1d1f7ad0dfb81cbc891b83bc3b3060c4fc8"
   },
   "entries": [
     {
@@ -11,6 +11,8 @@
       "module": "Pages",
       "en": "Bring Mivan to your market",
       "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке",
       "fields": {
         "path": "trade/distribution",
         "sections": []
@@ -22,6 +24,8 @@
       "module": "Pages",
       "en": "Export inquiries",
       "ar": "استفسارات التصدير",
+      "fr": "Demandes à l’exportation",
+      "ru": "Запросы по экспорту",
       "fields": {
         "path": "trade/export",
         "sections": []
@@ -33,6 +37,8 @@
       "module": "Pages",
       "en": "Thank you",
       "ar": "شكراً لك",
+      "fr": "Merci",
+      "ru": "Спасибо",
       "fields": {
         "path": "trade/thank-you",
         "sections": []
@@ -44,6 +50,8 @@
       "module": "Pages",
       "en": "Find your flavour",
       "ar": "اختر نكهتك",
+      "fr": "Trouvez votre saveur",
+      "ru": "Найдите свой вкус",
       "fields": {
         "path": "experience",
         "sections": []
@@ -55,6 +63,8 @@
       "module": "Pages",
       "en": "Mivan",
       "ar": "Mivan",
+      "fr": "Mivan",
+      "ru": "Mivan",
       "fields": {
         "path": "",
         "sections": []
@@ -66,6 +76,8 @@
       "module": "Pages",
       "en": "Drinks",
       "ar": "المشروبات",
+      "fr": "Boissons",
+      "ru": "Напитки",
       "fields": {
         "path": "drinks",
         "sections": []
@@ -77,6 +89,8 @@
       "module": "Pages",
       "en": "Malt beverages",
       "ar": "مشروبات الشعير",
+      "fr": "Boissons maltées",
+      "ru": "Солодовые напитки",
       "fields": {
         "path": "drinks/malt",
         "sections": []
@@ -88,6 +102,8 @@
       "module": "Pages",
       "en": "Sparkling drinks",
       "ar": "المشروبات الغازية",
+      "fr": "Boissons pétillantes",
+      "ru": "Газированные напитки",
       "fields": {
         "path": "drinks/sparkling",
         "sections": []
@@ -99,6 +115,8 @@
       "module": "Pages",
       "en": "Original Malt",
       "ar": "الشعير الأصلي",
+      "fr": "Original Malt",
+      "ru": "Original Malt",
       "fields": {
         "path": "drinks/malt/original-malt",
         "sections": []
@@ -110,6 +128,8 @@
       "module": "Pages",
       "en": "Limona",
       "ar": "ليمونا",
+      "fr": "Limona",
+      "ru": "Limona",
       "fields": {
         "path": "drinks/sparkling/limona",
         "sections": []
@@ -121,6 +141,8 @@
       "module": "Pages",
       "en": "Menta",
       "ar": "منتا",
+      "fr": "Menta",
+      "ru": "Menta",
       "fields": {
         "path": "drinks/sparkling/menta",
         "sections": []
@@ -132,6 +154,8 @@
       "module": "Pages",
       "en": "Colamo",
       "ar": "كولامو",
+      "fr": "Colamo",
+      "ru": "Colamo",
       "fields": {
         "path": "drinks/sparkling/colamo",
         "sections": []
@@ -143,6 +167,8 @@
       "module": "Pages",
       "en": "VitaVan",
       "ar": "فيتافان",
+      "fr": "VitaVan",
+      "ru": "VitaVan",
       "fields": {
         "path": "drinks/sparkling/vitavan",
         "sections": []
@@ -154,6 +180,8 @@
       "module": "Pages",
       "en": "Articles",
       "ar": "المقالات",
+      "fr": "Articles",
+      "ru": "Статьи",
       "fields": {
         "path": "articles",
         "sections": []
@@ -165,6 +193,8 @@
       "module": "Pages",
       "en": "Malt or sparkling? A guide to the Mivan range",
       "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+      "fr": "Malt ou pétillant ? Guide de la gamme Mivan",
+      "ru": "Солодовый или газированный? Гид по линейке Mivan",
       "fields": {
         "path": "articles/malt-and-sparkling-drinks",
         "sections": []
@@ -176,6 +206,8 @@
       "module": "Pages",
       "en": "How to serve sparkling drinks",
       "ar": "كيف تقدّم المشروبات الغازية؟",
+      "fr": "Comment servir les boissons pétillantes",
+      "ru": "Как подавать газированные напитки",
       "fields": {
         "path": "articles/serving-sparkling-drinks",
         "sections": []
@@ -187,6 +219,8 @@
       "module": "Pages",
       "en": "What to consider when choosing a beverage range",
       "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+      "fr": "Les critères à considérer pour choisir une gamme de boissons",
+      "ru": "Что учитывать при выборе ассортимента напитков",
       "fields": {
         "path": "articles/beverage-range-for-distributors",
         "sections": []
@@ -198,6 +232,8 @@
       "module": "Pages",
       "en": "Gallery",
       "ar": "معرض الصور",
+      "fr": "Galerie",
+      "ru": "Галерея",
       "fields": {
         "path": "gallery",
         "sections": []
@@ -209,6 +245,8 @@
       "module": "Pages",
       "en": "Quality & certificates",
       "ar": "الجودة والشهادات",
+      "fr": "Qualité et certificats",
+      "ru": "Качество и сертификаты",
       "fields": {
         "path": "quality",
         "sections": []
@@ -220,6 +258,8 @@
       "module": "Pages",
       "en": "Catalog downloads",
       "ar": "تحميل الكتالوجات",
+      "fr": "Téléchargement des catalogues",
+      "ru": "Скачать каталоги",
       "fields": {
         "path": "catalogs",
         "sections": []
@@ -231,6 +271,8 @@
       "module": "Pages",
       "en": "Story",
       "ar": "القصة",
+      "fr": "Notre histoire",
+      "ru": "Наша история",
       "fields": {
         "path": "story",
         "sections": []
@@ -242,6 +284,8 @@
       "module": "Pages",
       "en": "Production",
       "ar": "الإنتاج",
+      "fr": "Production",
+      "ru": "Производство",
       "fields": {
         "path": "production",
         "sections": []
@@ -253,6 +297,8 @@
       "module": "Pages",
       "en": "Trade",
       "ar": "التعاون التجاري",
+      "fr": "Commerce",
+      "ru": "Партнёрам",
       "fields": {
         "path": "trade",
         "sections": []
@@ -264,6 +310,8 @@
       "module": "Pages",
       "en": "Contact",
       "ar": "التواصل",
+      "fr": "Contact",
+      "ru": "Контакты",
       "fields": {
         "path": "contact",
         "sections": []
@@ -275,6 +323,8 @@
       "module": "Pages",
       "en": "Privacy",
       "ar": "الخصوصية",
+      "fr": "Confidentialité",
+      "ru": "Конфиденциальность",
       "fields": {
         "path": "privacy",
         "sections": []
@@ -286,6 +336,8 @@
       "module": "Pages",
       "en": "Terms",
       "ar": "الشروط",
+      "fr": "Conditions",
+      "ru": "Условия",
       "fields": {
         "path": "terms",
         "sections": []
@@ -297,6 +349,8 @@
       "module": "Pages",
       "en": "Cookies",
       "ar": "ملفات تعريف الارتباط",
+      "fr": "Cookies",
+      "ru": "Файлы cookie",
       "fields": {
         "path": "cookies",
         "sections": []
@@ -308,6 +362,8 @@
       "module": "Pages",
       "en": "Sitemap",
       "ar": "خريطة الموقع",
+      "fr": "Plan du site",
+      "ru": "Карта сайта",
       "fields": {
         "path": "sitemap",
         "sections": []
@@ -319,8 +375,17 @@
       "module": "Categories",
       "en": "Malt beverages",
       "ar": "مشروبات الشعير",
+      "fr": "Boissons maltées",
+      "ru": "Солодовые напитки",
       "fields": {
-        "slug": "malt"
+        "slug": "malt",
+        "description": {
+          "en": "Explore Mivan Original Malt, our non-alcoholic malt drink, in a bottle or a can.",
+          "ar": "تعرّف على مشروب ميوان بالشعير الأصلي الخالي من الكحول، في زجاجة أو علبة.",
+          "fr": "Découvrez Mivan Original Malt, notre boisson maltée sans alcool, en bouteille ou en canette.",
+          "ru": "Откройте для себя Mivan Original Malt — наш безалкогольный солодовый напиток в бутылке или банке."
+        },
+        "image": "/media/mivan-original-editorial.webp"
       },
       "asset": ""
     },
@@ -329,8 +394,17 @@
       "module": "Categories",
       "en": "Sparkling drinks",
       "ar": "المشروبات الغازية",
+      "fr": "Boissons pétillantes",
+      "ru": "Газированные напитки",
       "fields": {
-        "slug": "sparkling"
+        "slug": "sparkling",
+        "description": {
+          "en": "Explore the sparkling range, from Limona’s lemon and Menta’s mint to Colamo and VitaVan.",
+          "ar": "اكتشف مشروباتنا الغازية، من ليمون ليمونا ونعناع منتا إلى كولامو وفيتافان.",
+          "fr": "Découvrez la gamme pétillante, du citron de Limona et de la menthe de Menta à Colamo et VitaVan.",
+          "ru": "Познакомьтесь с линейкой газированных напитков: от лимонной Limona и мятной Menta до Colamo и VitaVan."
+        },
+        "image": "/media/mivan-citrus-editorial.webp"
       },
       "asset": ""
     },
@@ -339,25 +413,35 @@
       "module": "Products",
       "en": "Original Malt",
       "ar": "الشعير الأصلي",
+      "fr": "Original Malt",
+      "ru": "Original Malt",
       "fields": {
         "slug": "original-malt",
         "group": "malt",
         "asset": "original",
         "n": {
           "en": "Original Malt",
-          "ar": "الشعير الأصلي"
+          "ar": "الشعير الأصلي",
+          "fr": "Original Malt",
+          "ru": "Original Malt"
         },
         "sub": {
           "en": "Non-alcoholic malt",
-          "ar": "شراب شعير غير كحولي"
+          "ar": "شراب شعير غير كحولي",
+          "fr": "Boisson maltée sans alcool",
+          "ru": "Безалкогольный солодовый напиток"
         },
         "desc": {
           "en": "A non-alcoholic malt beverage in the original blue-and-gold Mivan packaging.",
-          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي."
+          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي.",
+          "fr": "Une boisson maltée sans alcool dans son emballage Mivan original bleu et or.",
+          "ru": "Безалкогольный солодовый напиток в оригинальной сине-золотой упаковке Mivan."
         },
         "pack": {
           "en": "Bottle and can",
-          "ar": "زجاجة وعلبة"
+          "ar": "زجاجة وعلبة",
+          "fr": "Bouteille et canette",
+          "ru": "Бутылка и банка"
         },
         "color": "#d6c7ad",
         "media": [
@@ -372,8 +456,16 @@
       "module": "Flavors",
       "en": "Non-alcoholic malt",
       "ar": "شراب شعير غير كحولي",
+      "fr": "Boisson maltée sans alcool",
+      "ru": "Безалкогольный солодовый напиток",
       "fields": {
-        "product": "original-malt"
+        "product": "original-malt",
+        "name": {
+          "en": "Malt",
+          "ar": "شعير",
+          "fr": "Malt",
+          "ru": "Солод"
+        }
       },
       "asset": ""
     },
@@ -382,6 +474,8 @@
       "module": "Packaging",
       "en": "Bottle and can",
       "ar": "زجاجة وعلبة",
+      "fr": "Bouteille et canette",
+      "ru": "Бутылка и банка",
       "fields": {
         "product": "original-malt"
       },
@@ -392,6 +486,8 @@
       "module": "Specifications",
       "en": "Original Malt",
       "ar": "الشعير الأصلي",
+      "fr": "Original Malt",
+      "ru": "Original Malt",
       "fields": {
         "product": "original-malt",
         "ingredients": null,
@@ -404,25 +500,35 @@
       "module": "Products",
       "en": "Limona",
       "ar": "ليمونا",
+      "fr": "Limona",
+      "ru": "Limona",
       "fields": {
         "slug": "limona",
         "group": "sparkling",
         "asset": "limona",
         "n": {
           "en": "Limona",
-          "ar": "ليمونا"
+          "ar": "ليمونا",
+          "fr": "Limona",
+          "ru": "Limona"
         },
         "sub": {
           "en": "Sparkling lemonade",
-          "ar": "ليمونادة غازية"
+          "ar": "ليمونادة غازية",
+          "fr": "Limonade pétillante",
+          "ru": "Газированный лимонад"
         },
         "desc": {
           "en": "A sparkling lemon-flavoured drink in a glass bottle.",
-          "ar": "مشروب غازي بنكهة الليمون في زجاجة."
+          "ar": "مشروب غازي بنكهة الليمون في زجاجة.",
+          "fr": "Une boisson pétillante au citron dans une bouteille en verre.",
+          "ru": "Газированный напиток со вкусом лимона в стеклянной бутылке."
         },
         "pack": {
           "en": "Glass bottle",
-          "ar": "زجاجة"
+          "ar": "زجاجة",
+          "fr": "Bouteille en verre",
+          "ru": "Стеклянная бутылка"
         },
         "color": "#dedaac",
         "media": [
@@ -437,8 +543,16 @@
       "module": "Flavors",
       "en": "Sparkling lemonade",
       "ar": "ليمونادة غازية",
+      "fr": "Limonade pétillante",
+      "ru": "Газированный лимонад",
       "fields": {
-        "product": "limona"
+        "product": "limona",
+        "name": {
+          "en": "Lemon",
+          "ar": "ليمون",
+          "fr": "Citron",
+          "ru": "Лимон"
+        }
       },
       "asset": ""
     },
@@ -447,6 +561,8 @@
       "module": "Packaging",
       "en": "Glass bottle",
       "ar": "زجاجة",
+      "fr": "Bouteille en verre",
+      "ru": "Стеклянная бутылка",
       "fields": {
         "product": "limona"
       },
@@ -457,6 +573,8 @@
       "module": "Specifications",
       "en": "Limona",
       "ar": "ليمونا",
+      "fr": "Limona",
+      "ru": "Limona",
       "fields": {
         "product": "limona",
         "ingredients": null,
@@ -469,25 +587,35 @@
       "module": "Products",
       "en": "Menta",
       "ar": "منتا",
+      "fr": "Menta",
+      "ru": "Menta",
       "fields": {
         "slug": "menta",
         "group": "sparkling",
         "asset": "menta",
         "n": {
           "en": "Menta",
-          "ar": "منتا"
+          "ar": "منتا",
+          "fr": "Menta",
+          "ru": "Menta"
         },
         "sub": {
           "en": "Non-alcoholic sparkling mojito",
-          "ar": "موهيتو غازي غير كحولي"
+          "ar": "موهيتو غازي غير كحولي",
+          "fr": "Mojito pétillant sans alcool",
+          "ru": "Безалкогольный газированный мохито"
         },
         "desc": {
           "en": "A sparkling mint and citrus drink inspired by a classic mojito.",
-          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي."
+          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي.",
+          "fr": "Une boisson pétillante à la menthe et aux agrumes, inspirée du mojito classique.",
+          "ru": "Газированный напиток со вкусом мяты и цитрусовых, вдохновлённый классическим мохито."
         },
         "pack": {
           "en": "Glass bottle",
-          "ar": "زجاجة"
+          "ar": "زجاجة",
+          "fr": "Bouteille en verre",
+          "ru": "Стеклянная бутылка"
         },
         "color": "#bac8a7",
         "media": [
@@ -502,8 +630,16 @@
       "module": "Flavors",
       "en": "Non-alcoholic sparkling mojito",
       "ar": "موهيتو غازي غير كحولي",
+      "fr": "Mojito pétillant sans alcool",
+      "ru": "Безалкогольный газированный мохито",
       "fields": {
-        "product": "menta"
+        "product": "menta",
+        "name": {
+          "en": "Mint · Citrus",
+          "ar": "نعناع · حمضيات",
+          "fr": "Menthe · Agrumes",
+          "ru": "Мята · Цитрусовые"
+        }
       },
       "asset": ""
     },
@@ -512,6 +648,8 @@
       "module": "Packaging",
       "en": "Glass bottle",
       "ar": "زجاجة",
+      "fr": "Bouteille en verre",
+      "ru": "Стеклянная бутылка",
       "fields": {
         "product": "menta"
       },
@@ -522,6 +660,8 @@
       "module": "Specifications",
       "en": "Menta",
       "ar": "منتا",
+      "fr": "Menta",
+      "ru": "Menta",
       "fields": {
         "product": "menta",
         "ingredients": null,
@@ -534,25 +674,35 @@
       "module": "Products",
       "en": "Colamo",
       "ar": "كولامو",
+      "fr": "Colamo",
+      "ru": "Colamo",
       "fields": {
         "slug": "colamo",
         "group": "sparkling",
         "asset": "colamo",
         "n": {
           "en": "Colamo",
-          "ar": "كولامو"
+          "ar": "كولامو",
+          "fr": "Colamo",
+          "ru": "Colamo"
         },
         "sub": {
           "en": "Cola and lemon",
-          "ar": "كولا وليمون"
+          "ar": "كولا وليمون",
+          "fr": "Cola et citron",
+          "ru": "Кола и лимон"
         },
         "desc": {
           "en": "A sparkling cola with a lemon twist.",
-          "ar": "كولا غازية بلمسة من الليمون."
+          "ar": "كولا غازية بلمسة من الليمون.",
+          "fr": "Un cola pétillant avec une touche de citron.",
+          "ru": "Газированный напиток со вкусом колы и ноткой лимона."
         },
         "pack": {
           "en": "Glass bottle",
-          "ar": "زجاجة"
+          "ar": "زجاجة",
+          "fr": "Bouteille en verre",
+          "ru": "Стеклянная бутылка"
         },
         "color": "#d6a790",
         "media": [
@@ -567,8 +717,16 @@
       "module": "Flavors",
       "en": "Cola and lemon",
       "ar": "كولا وليمون",
+      "fr": "Cola et citron",
+      "ru": "Кола и лимон",
       "fields": {
-        "product": "colamo"
+        "product": "colamo",
+        "name": {
+          "en": "Cola · Lemon",
+          "ar": "كولا · ليمون",
+          "fr": "Cola · Citron",
+          "ru": "Кола · Лимон"
+        }
       },
       "asset": ""
     },
@@ -577,6 +735,8 @@
       "module": "Packaging",
       "en": "Glass bottle",
       "ar": "زجاجة",
+      "fr": "Bouteille en verre",
+      "ru": "Стеклянная бутылка",
       "fields": {
         "product": "colamo"
       },
@@ -587,6 +747,8 @@
       "module": "Specifications",
       "en": "Colamo",
       "ar": "كولامو",
+      "fr": "Colamo",
+      "ru": "Colamo",
       "fields": {
         "product": "colamo",
         "ingredients": null,
@@ -599,25 +761,35 @@
       "module": "Products",
       "en": "VitaVan",
       "ar": "فيتافان",
+      "fr": "VitaVan",
+      "ru": "VitaVan",
       "fields": {
         "slug": "vitavan",
         "group": "sparkling",
         "asset": "vitavan",
         "n": {
           "en": "VitaVan",
-          "ar": "فيتافان"
+          "ar": "فيتافان",
+          "fr": "VitaVan",
+          "ru": "VitaVan"
         },
         "sub": {
           "en": "Multivitamin sparkling drink",
-          "ar": "مشروب غازي متعدد الفيتامينات"
+          "ar": "مشروب غازي متعدد الفيتامينات",
+          "fr": "Boisson pétillante multivitaminée",
+          "ru": "Газированный мультивитаминный напиток"
         },
         "desc": {
           "en": "The multivitamin sparkling beverage in the Mivan collection.",
-          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان."
+          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان.",
+          "fr": "La boisson pétillante multivitaminée de la collection Mivan.",
+          "ru": "Мультивитаминный газированный напиток коллекции Mivan."
         },
         "pack": {
           "en": "Bottle",
-          "ar": "زجاجة"
+          "ar": "زجاجة",
+          "fr": "Bouteille",
+          "ru": "Бутылка"
         },
         "color": "#d1ad8c",
         "media": [
@@ -632,8 +804,16 @@
       "module": "Flavors",
       "en": "Multivitamin sparkling drink",
       "ar": "مشروب غازي متعدد الفيتامينات",
+      "fr": "Boisson pétillante multivitaminée",
+      "ru": "Газированный мультивитаминный напиток",
       "fields": {
-        "product": "vitavan"
+        "product": "vitavan",
+        "name": {
+          "en": "Multivitamin",
+          "ar": "متعدد الفيتامينات",
+          "fr": "Multivitaminé",
+          "ru": "Мультивитаминный"
+        }
       },
       "asset": ""
     },
@@ -642,6 +822,8 @@
       "module": "Packaging",
       "en": "Bottle",
       "ar": "زجاجة",
+      "fr": "Bouteille",
+      "ru": "Бутылка",
       "fields": {
         "product": "vitavan"
       },
@@ -652,6 +834,8 @@
       "module": "Specifications",
       "en": "VitaVan",
       "ar": "فيتافان",
+      "fr": "VitaVan",
+      "ru": "VitaVan",
       "fields": {
         "product": "vitavan",
         "ingredients": null,
@@ -664,6 +848,8 @@
       "module": "Videos",
       "en": "Drinks with character",
       "ar": "مشروبات بطابع مميّز",
+      "fr": "Des boissons de caractère",
+      "ru": "Напитки с характером",
       "fields": {
         "id": "story",
         "art": "story",
@@ -677,6 +863,16 @@
           "مشروبات بطابع مميّز",
           "تعرّف على الشركة"
         ],
+        "fr": [
+          "Mivan par Golden Wave",
+          "Des boissons de caractère",
+          "Rencontrer Golden Wave"
+        ],
+        "ru": [
+          "Mivan от Golden Wave",
+          "Напитки с характером",
+          "Познакомиться с Golden Wave"
+        ],
         "position": 1,
         "mobile": "/media/film-story-mobile.mp4",
         "poster": "/media/film-story.webp",
@@ -689,18 +885,24 @@
       "module": "Sections",
       "en": "Drinks with character",
       "ar": "مشروبات بطابع مميّز",
+      "fr": "Des boissons de caractère",
+      "ru": "Напитки с характером",
       "fields": {
         "path": "",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Mivan by Golden Wave",
-          "ar": "ميوان من الموج الذهبي"
+          "ar": "ميوان من الموج الذهبي",
+          "fr": "Mivan par Golden Wave",
+          "ru": "Mivan от Golden Wave"
         },
         "ctaPath": "story",
         "cta": {
           "en": "Meet Golden Wave",
-          "ar": "تعرّف على الشركة"
+          "ar": "تعرّف على الشركة",
+          "fr": "Rencontrer Golden Wave",
+          "ru": "Познакомиться с Golden Wave"
         }
       },
       "asset": "/media/film-story.webp"
@@ -710,6 +912,8 @@
       "module": "Videos",
       "en": "Explore the Mivan collection",
       "ar": "اكتشف مجموعة ميوان",
+      "fr": "Découvrez la collection Mivan",
+      "ru": "Откройте коллекцию Mivan",
       "fields": {
         "id": "drinks",
         "art": "collection",
@@ -723,6 +927,16 @@
           "اكتشف مجموعة ميوان",
           "عرض المشروبات"
         ],
+        "fr": [
+          "Nos boissons",
+          "Découvrez la collection Mivan",
+          "Découvrir les boissons"
+        ],
+        "ru": [
+          "Наши напитки",
+          "Откройте коллекцию Mivan",
+          "Познакомиться с напитками"
+        ],
         "position": 2,
         "mobile": "/media/film-collection-mobile.mp4",
         "poster": "/media/film-collection.webp",
@@ -735,18 +949,24 @@
       "module": "Sections",
       "en": "Explore the Mivan collection",
       "ar": "اكتشف مجموعة ميوان",
+      "fr": "Découvrez la collection Mivan",
+      "ru": "Откройте коллекцию Mivan",
       "fields": {
         "path": "",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "Our drinks",
-          "ar": "مشروباتنا"
+          "ar": "مشروباتنا",
+          "fr": "Nos boissons",
+          "ru": "Наши напитки"
         },
         "ctaPath": "drinks",
         "cta": {
           "en": "Discover the drinks",
-          "ar": "عرض المشروبات"
+          "ar": "عرض المشروبات",
+          "fr": "Découvrir les boissons",
+          "ru": "Познакомиться с напитками"
         }
       },
       "asset": "/media/film-collection.webp"
@@ -756,6 +976,8 @@
       "module": "Videos",
       "en": "Bring Mivan to your market",
       "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке",
       "fields": {
         "id": "trade",
         "art": "trade",
@@ -769,6 +991,16 @@
           "ميوان في أسواقكم",
           "استكشف التعاون"
         ],
+        "fr": [
+          "Commerce et distribution",
+          "Introduisez Mivan sur votre marché",
+          "Découvrir les partenariats"
+        ],
+        "ru": [
+          "Торговля и дистрибуция",
+          "Представьте Mivan на своём рынке",
+          "Узнать о сотрудничестве"
+        ],
         "position": 3,
         "mobile": "/media/film-trade-mobile.mp4",
         "poster": "/media/film-trade.webp",
@@ -781,18 +1013,24 @@
       "module": "Sections",
       "en": "Bring Mivan to your market",
       "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке",
       "fields": {
         "path": "",
         "position": 3,
         "blockType": "editorial",
         "body": {
           "en": "Trade & distribution",
-          "ar": "التعاون والتوزيع"
+          "ar": "التعاون والتوزيع",
+          "fr": "Commerce et distribution",
+          "ru": "Торговля и дистрибуция"
         },
         "ctaPath": "trade",
         "cta": {
           "en": "Explore trade",
-          "ar": "استكشف التعاون"
+          "ar": "استكشف التعاون",
+          "fr": "Découvrir les partenariats",
+          "ru": "Узнать о сотрудничестве"
         }
       },
       "asset": "/media/film-trade.webp"
@@ -802,60 +1040,132 @@
       "module": "Sections",
       "en": "Bring Mivan to your market",
       "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке",
       "fields": {
         "path": "trade/distribution",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Introduce your business, the territory you cover and your sales channels. List the drinks and packaging you would like to discuss.",
-          "ar": "عرّفنا بنشاطك التجاري والمناطق التي تغطيها وقنوات البيع لديك، وحدّد المشروبات والعبوات التي تودّ مناقشتها."
+          "ar": "عرّفنا بنشاطك التجاري والمناطق التي تغطيها وقنوات البيع لديك، وحدّد المشروبات والعبوات التي تودّ مناقشتها.",
+          "fr": "Présentez votre entreprise, le territoire que vous couvrez et vos canaux de vente. Indiquez les boissons et les formats d’emballage dont vous souhaitez discuter.",
+          "ru": "Расскажите о своей компании, территории работы и каналах продаж. Перечислите напитки и форматы упаковки, которые хотите обсудить."
         },
         "ctaPath": "contact",
         "cta": {
           "en": "Contact",
-          "ar": "التواصل"
+          "ar": "التواصل",
+          "fr": "Contact",
+          "ru": "Контакты"
         }
       },
       "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:trade/distribution:2",
+      "module": "Sections",
+      "en": "Drinks",
+      "ar": "المشروبات",
+      "fr": "Boissons",
+      "ru": "Напитки",
+      "fields": {
+        "path": "trade/distribution",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه.",
+          "fr": "La gamme Mivan réunit deux familles. Original Malt est présenté en bouteille ou en canette. Nos boissons pétillantes déclinent des saveurs de citron, de menthe, de cola et de fruits.",
+          "ru": "Линейка Mivan объединяет две категории. Original Malt представлен в бутылке или банке. Наши газированные напитки раскрывают вкусы лимона, мяты, колы и фруктов."
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Explore the range",
+          "ar": "اكتشف المجموعة",
+          "fr": "Découvrir la gamme",
+          "ru": "Узнать больше о линейке"
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
     },
     {
       "key": "Sections:trade/export:1",
       "module": "Sections",
       "en": "Export inquiries",
       "ar": "استفسارات التصدير",
+      "fr": "Demandes à l’exportation",
+      "ru": "Запросы по экспорту",
       "fields": {
         "path": "trade/export",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Tell us the destination country, preferred pack format and expected order volume. List any labelling or documentation requirements for your market.",
-          "ar": "حدّد بلد الوجهة ونوع العبوة والكمية المتوقعة، واذكر متطلبات الملصقات أو المستندات الخاصة بسوقك."
+          "ar": "حدّد بلد الوجهة ونوع العبوة والكمية المتوقعة، واذكر متطلبات الملصقات أو المستندات الخاصة بسوقك.",
+          "fr": "Précisez le pays de destination, le format d’emballage souhaité et le volume de commande estimé. Indiquez les éventuelles exigences de votre marché en matière d’étiquetage ou de documents.",
+          "ru": "Сообщите страну назначения, предпочтительный формат упаковки и предполагаемый объём заказа. Перечислите требования вашего рынка к маркировке и документации."
         },
         "ctaPath": "contact",
         "cta": {
           "en": "Contact",
-          "ar": "التواصل"
+          "ar": "التواصل",
+          "fr": "Contact",
+          "ru": "Контакты"
         }
       },
       "asset": "/media/cut-original.webp"
+    },
+    {
+      "key": "Sections:trade/export:2",
+      "module": "Sections",
+      "en": "Drinks",
+      "ar": "المشروبات",
+      "fr": "Boissons",
+      "ru": "Напитки",
+      "fields": {
+        "path": "trade/export",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه.",
+          "fr": "La gamme Mivan réunit deux familles. Original Malt est présenté en bouteille ou en canette. Nos boissons pétillantes déclinent des saveurs de citron, de menthe, de cola et de fruits.",
+          "ru": "Линейка Mivan объединяет две категории. Original Malt представлен в бутылке или банке. Наши газированные напитки раскрывают вкусы лимона, мяты, колы и фруктов."
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Explore the range",
+          "ar": "اكتشف المجموعة",
+          "fr": "Découvrir la gamme",
+          "ru": "Узнать больше о линейке"
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
     },
     {
       "key": "Sections:trade/thank-you:1",
       "module": "Sections",
       "en": "Thank you",
       "ar": "شكراً لك",
+      "fr": "Merci",
+      "ru": "Спасибо",
       "fields": {
         "path": "trade/thank-you",
         "position": 1,
         "blockType": "editorial",
         "body": {
-          "en": "Your draft is saved in this browser. No message has been sent to Golden Wave.",
-          "ar": "حُفظت المسودة في هذا المتصفح ولم تُرسل أي رسالة إلى الموج الذهبي."
+          "en": "Thank you for your interest in Mivan. To contact Golden Wave, use the inquiry form.",
+          "ar": "شكراً لاهتمامكم بميوان. للتواصل مع الموج الذهبي، استخدموا نموذج الاستفسار.",
+          "fr": "Merci de votre intérêt pour Mivan. Pour contacter Golden Wave, utilisez le formulaire de demande.",
+          "ru": "Спасибо за интерес к Mivan. Чтобы связаться с Golden Wave, воспользуйтесь формой запроса."
         },
         "ctaPath": "contact",
         "cta": {
           "en": "Contact",
-          "ar": "التواصل"
+          "ar": "التواصل",
+          "fr": "Contact",
+          "ru": "Контакты"
         }
       },
       "asset": "/media/film-story.webp"
@@ -865,18 +1175,24 @@
       "module": "Sections",
       "en": "Find your flavour",
       "ar": "اختر نكهتك",
+      "fr": "Trouvez votre saveur",
+      "ru": "Найдите свой вкус",
       "fields": {
         "path": "experience",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Choose a flavour to explore the Mivan collection, from original malt to sparkling citrus.",
-          "ar": "اكتشف مجموعة ميوان باختيار نكهتك، من الشعير الأصلي إلى الحمضيات الفوّارة."
+          "ar": "اكتشف مجموعة ميوان باختيار نكهتك، من الشعير الأصلي إلى الحمضيات الفوّارة.",
+          "fr": "Choisissez une saveur et explorez la collection Mivan, du malt original aux agrumes pétillants.",
+          "ru": "Выберите вкус и познакомьтесь с коллекцией Mivan — от оригинального солодового напитка до газированных цитрусовых напитков."
         },
         "ctaPath": "contact",
         "cta": {
           "en": "Contact",
-          "ar": "التواصل"
+          "ar": "التواصل",
+          "fr": "Contact",
+          "ru": "Контакты"
         }
       },
       "asset": "/media/film-story.webp"
@@ -886,13 +1202,17 @@
       "module": "Sections",
       "en": "Drinks",
       "ar": "المشروبات",
+      "fr": "Boissons",
+      "ru": "Напитки",
       "fields": {
         "path": "drinks",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
-          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه."
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه.",
+          "fr": "La gamme Mivan réunit deux familles. Original Malt est présenté en bouteille ou en canette. Nos boissons pétillantes déclinent des saveurs de citron, de menthe, de cola et de fruits.",
+          "ru": "Линейка Mivan объединяет две категории. Original Malt представлен в бутылке или банке. Наши газированные напитки раскрывают вкусы лимона, мяты, колы и фруктов."
         }
       },
       "asset": "/media/mivan-citrus-editorial.webp"
@@ -902,13 +1222,17 @@
       "module": "Sections",
       "en": "Malt beverages",
       "ar": "مشروبات الشعير",
+      "fr": "Boissons maltées",
+      "ru": "Солодовые напитки",
       "fields": {
         "path": "drinks/malt",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Explore Mivan Original Malt, our non-alcoholic malt drink, in a bottle or a can.",
-          "ar": "تعرّف على مشروب ميوان بالشعير الأصلي الخالي من الكحول، في زجاجة أو علبة."
+          "ar": "تعرّف على مشروب ميوان بالشعير الأصلي الخالي من الكحول، في زجاجة أو علبة.",
+          "fr": "Découvrez Mivan Original Malt, notre boisson maltée sans alcool, en bouteille ou en canette.",
+          "ru": "Откройте для себя Mivan Original Malt — наш безалкогольный солодовый напиток в бутылке или банке."
         }
       },
       "asset": "/media/mivan-original-editorial.webp"
@@ -918,13 +1242,17 @@
       "module": "Sections",
       "en": "Sparkling drinks",
       "ar": "المشروبات الغازية",
+      "fr": "Boissons pétillantes",
+      "ru": "Газированные напитки",
       "fields": {
         "path": "drinks/sparkling",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Explore the sparkling range, from Limona’s lemon and Menta’s mint to Colamo and VitaVan.",
-          "ar": "اكتشف مشروباتنا الغازية، من ليمون ليمونا ونعناع منتا إلى كولامو وفيتافان."
+          "ar": "اكتشف مشروباتنا الغازية، من ليمون ليمونا ونعناع منتا إلى كولامو وفيتافان.",
+          "fr": "Découvrez la gamme pétillante, du citron de Limona et de la menthe de Menta à Colamo et VitaVan.",
+          "ru": "Познакомьтесь с линейкой газированных напитков: от лимонной Limona и мятной Menta до Colamo и VitaVan."
         }
       },
       "asset": "/media/mivan-citrus-editorial.webp"
@@ -934,13 +1262,17 @@
       "module": "Sections",
       "en": "Original Malt",
       "ar": "الشعير الأصلي",
+      "fr": "Original Malt",
+      "ru": "Original Malt",
       "fields": {
         "path": "drinks/malt/original-malt",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "A non-alcoholic malt beverage in the original blue-and-gold Mivan packaging.",
-          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي."
+          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي.",
+          "fr": "Une boisson maltée sans alcool dans son emballage Mivan original bleu et or.",
+          "ru": "Безалкогольный солодовый напиток в оригинальной сине-золотой упаковке Mivan."
         }
       },
       "asset": "/media/cut-original.webp"
@@ -950,13 +1282,17 @@
       "module": "Sections",
       "en": "Malt",
       "ar": "شعير",
+      "fr": "Malt",
+      "ru": "Солод",
       "fields": {
         "path": "drinks/malt/original-malt",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "Non-alcoholic malt",
-          "ar": "شراب شعير غير كحولي"
+          "ar": "شراب شعير غير كحولي",
+          "fr": "Boisson maltée sans alcool",
+          "ru": "Безалкогольный солодовый напиток"
         }
       },
       "asset": ""
@@ -966,13 +1302,17 @@
       "module": "Sections",
       "en": "Limona",
       "ar": "ليمونا",
+      "fr": "Limona",
+      "ru": "Limona",
       "fields": {
         "path": "drinks/sparkling/limona",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "A sparkling lemon-flavoured drink in a glass bottle.",
-          "ar": "مشروب غازي بنكهة الليمون في زجاجة."
+          "ar": "مشروب غازي بنكهة الليمون في زجاجة.",
+          "fr": "Une boisson pétillante au citron dans une bouteille en verre.",
+          "ru": "Газированный напиток со вкусом лимона в стеклянной бутылке."
         }
       },
       "asset": "/media/cut-limona.webp"
@@ -982,13 +1322,17 @@
       "module": "Sections",
       "en": "Lemon",
       "ar": "ليمون",
+      "fr": "Citron",
+      "ru": "Лимон",
       "fields": {
         "path": "drinks/sparkling/limona",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "Sparkling lemonade",
-          "ar": "ليمونادة غازية"
+          "ar": "ليمونادة غازية",
+          "fr": "Limonade pétillante",
+          "ru": "Газированный лимонад"
         }
       },
       "asset": ""
@@ -998,13 +1342,17 @@
       "module": "Sections",
       "en": "Menta",
       "ar": "منتا",
+      "fr": "Menta",
+      "ru": "Menta",
       "fields": {
         "path": "drinks/sparkling/menta",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "A sparkling mint and citrus drink inspired by a classic mojito.",
-          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي."
+          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي.",
+          "fr": "Une boisson pétillante à la menthe et aux agrumes, inspirée du mojito classique.",
+          "ru": "Газированный напиток со вкусом мяты и цитрусовых, вдохновлённый классическим мохито."
         }
       },
       "asset": "/media/cut-menta.webp"
@@ -1014,13 +1362,17 @@
       "module": "Sections",
       "en": "Mint · Citrus",
       "ar": "نعناع · حمضيات",
+      "fr": "Menthe · Agrumes",
+      "ru": "Мята · Цитрусовые",
       "fields": {
         "path": "drinks/sparkling/menta",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "Non-alcoholic sparkling mojito",
-          "ar": "موهيتو غازي غير كحولي"
+          "ar": "موهيتو غازي غير كحولي",
+          "fr": "Mojito pétillant sans alcool",
+          "ru": "Безалкогольный газированный мохито"
         }
       },
       "asset": ""
@@ -1030,13 +1382,17 @@
       "module": "Sections",
       "en": "Colamo",
       "ar": "كولامو",
+      "fr": "Colamo",
+      "ru": "Colamo",
       "fields": {
         "path": "drinks/sparkling/colamo",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "A sparkling cola with a lemon twist.",
-          "ar": "كولا غازية بلمسة من الليمون."
+          "ar": "كولا غازية بلمسة من الليمون.",
+          "fr": "Un cola pétillant avec une touche de citron.",
+          "ru": "Газированный напиток со вкусом колы и ноткой лимона."
         }
       },
       "asset": "/media/cut-colamo.webp"
@@ -1046,13 +1402,17 @@
       "module": "Sections",
       "en": "Cola · Lemon",
       "ar": "كولا · ليمون",
+      "fr": "Cola · Citron",
+      "ru": "Кола · Лимон",
       "fields": {
         "path": "drinks/sparkling/colamo",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "Cola and lemon",
-          "ar": "كولا وليمون"
+          "ar": "كولا وليمون",
+          "fr": "Cola et citron",
+          "ru": "Кола и лимон"
         }
       },
       "asset": ""
@@ -1062,13 +1422,17 @@
       "module": "Sections",
       "en": "VitaVan",
       "ar": "فيتافان",
+      "fr": "VitaVan",
+      "ru": "VitaVan",
       "fields": {
         "path": "drinks/sparkling/vitavan",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "The multivitamin sparkling beverage in the Mivan collection.",
-          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان."
+          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان.",
+          "fr": "La boisson pétillante multivitaminée de la collection Mivan.",
+          "ru": "Мультивитаминный газированный напиток коллекции Mivan."
         }
       },
       "asset": "/media/cut-vitavan.webp"
@@ -1078,13 +1442,17 @@
       "module": "Sections",
       "en": "Multivitamin",
       "ar": "متعدد الفيتامينات",
+      "fr": "Multivitaminé",
+      "ru": "Мультивитаминный",
       "fields": {
         "path": "drinks/sparkling/vitavan",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "Multivitamin sparkling drink",
-          "ar": "مشروب غازي متعدد الفيتامينات"
+          "ar": "مشروب غازي متعدد الفيتامينات",
+          "fr": "Boisson pétillante multivitaminée",
+          "ru": "Газированный мультивитаминный напиток"
         }
       },
       "asset": ""
@@ -1094,13 +1462,17 @@
       "module": "Sections",
       "en": "Malt or sparkling? A guide to the Mivan range",
       "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+      "fr": "Malt ou pétillant ? Guide de la gamme Mivan",
+      "ru": "Солодовый или газированный? Гид по линейке Mivan",
       "fields": {
         "path": "articles/malt-and-sparkling-drinks",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Start with the flavour you’re looking for, from the grain character of Original Malt to the citrus notes of Limona.",
-          "ar": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا."
+          "ar": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا.",
+          "fr": "Commencez par la saveur que vous recherchez, du caractère céréalier d’Original Malt aux notes d’agrumes de Limona.",
+          "ru": "Начните с вкуса, который ищете: от зерновых нот Original Malt до цитрусовых нот Limona."
         }
       },
       "asset": "/media/mivan-original-editorial.webp"
@@ -1110,13 +1482,17 @@
       "module": "Sections",
       "en": "How to serve sparkling drinks",
       "ar": "كيف تقدّم المشروبات الغازية؟",
+      "fr": "Comment servir les boissons pétillantes",
+      "ru": "Как подавать газированные напитки",
       "fields": {
         "path": "articles/serving-sparkling-drinks",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "A chilled drink, a clean glass and a simple garnish are all you need.",
-          "ar": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه."
+          "ar": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه.",
+          "fr": "Une boisson fraîche, un verre propre et une garniture simple : voilà tout ce qu’il vous faut.",
+          "ru": "Охлаждённый напиток, чистый стакан и простое украшение — вот всё, что вам нужно."
         }
       },
       "asset": "/media/film-collection.webp"
@@ -1126,13 +1502,17 @@
       "module": "Sections",
       "en": "What to consider when choosing a beverage range",
       "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+      "fr": "Les critères à considérer pour choisir une gamme de boissons",
+      "ru": "Что учитывать при выборе ассортимента напитков",
       "fields": {
         "path": "articles/beverage-range-for-distributors",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "For distributors, a short review of flavours, pack formats and storage needs can make the first conversation more useful.",
-          "ar": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع."
+          "ar": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع.",
+          "fr": "Pour un distributeur, faire rapidement le point sur les saveurs, les formats d’emballage et les besoins de stockage peut rendre le premier échange plus utile.",
+          "ru": "Дистрибьюторам полезно заранее оценить вкусы, форматы упаковки и потребности в хранении — это сделает первый разговор с поставщиком более предметным."
         }
       },
       "asset": "/media/film-trade.webp"
@@ -1142,18 +1522,24 @@
       "module": "Sections",
       "en": "Gallery",
       "ar": "معرض الصور",
+      "fr": "Galerie",
+      "ru": "Галерея",
       "fields": {
         "path": "gallery",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "The Mivan collection in pictures",
-          "ar": "مجموعة ميوان بالصور"
+          "ar": "مجموعة ميوان بالصور",
+          "fr": "La collection Mivan en images",
+          "ru": "Коллекция Mivan в фотографиях"
         },
         "ctaPath": "drinks",
         "cta": {
           "en": "Drinks",
-          "ar": "المشروبات"
+          "ar": "المشروبات",
+          "fr": "Boissons",
+          "ru": "Напитки"
         }
       },
       "asset": "/media/film-collection.webp"
@@ -1163,39 +1549,71 @@
       "module": "Sections",
       "en": "Quality & certificates",
       "ar": "الجودة والشهادات",
+      "fr": "Qualité et certificats",
+      "ru": "Качество и сертификаты",
       "fields": {
         "path": "quality",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "For quality documentation, specify the product, packaging and destination market in your request.",
-          "ar": "لطلب وثائق الجودة، حدّد المنتج والعبوة والسوق المستهدفة."
+          "ar": "لطلب وثائق الجودة، حدّد المنتج والعبوة والسوق المستهدفة.",
+          "fr": "Pour toute demande de documents relatifs à la qualité, précisez le produit, son emballage et le marché de destination.",
+          "ru": "Запрашивая документацию о качестве, укажите продукт, формат упаковки и рынок назначения."
         },
         "ctaPath": "contact",
         "cta": {
           "en": "Contact",
-          "ar": "التواصل"
+          "ar": "التواصل",
+          "fr": "Contact",
+          "ru": "Контакты"
         }
       },
       "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:quality:2",
+      "module": "Sections",
+      "en": "What to include",
+      "ar": "ما الذي يجب ذكره؟",
+      "fr": "Informations à fournir",
+      "ru": "Что указать в запросе",
+      "fields": {
+        "path": "quality",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Include the name of the drink, the pack format and the market where it will be sold. For a question about an existing pack, include the batch code printed on it.",
+          "ar": "اذكر اسم المشروب ونوع العبوة والسوق المستهدفة. إذا كان سؤالك عن عبوة لديك، فأضف رمز الدفعة المطبوع عليها.",
+          "fr": "Indiquez le nom de la boisson, le format de l’emballage et le marché sur lequel elle sera commercialisée. Pour toute question concernant un emballage existant, précisez le numéro de lot qui y figure.",
+          "ru": "Укажите название напитка, формат упаковки и рынок, на котором он будет продаваться. Если вопрос касается имеющейся упаковки, укажите напечатанный на ней код партии."
+        }
+      },
+      "asset": ""
     },
     {
       "key": "Sections:catalogs:1",
       "module": "Sections",
       "en": "Catalog downloads",
       "ar": "تحميل الكتالوجات",
+      "fr": "Téléchargement des catalogues",
+      "ru": "Скачать каталоги",
       "fields": {
         "path": "catalogs",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Browse the online collection while the downloadable catalog is being prepared.",
-          "ar": "تصفّح المجموعة عبر الإنترنت إلى حين توفر الكتالوج للتحميل."
+          "ar": "تصفّح المجموعة عبر الإنترنت إلى حين توفر الكتالوج للتحميل.",
+          "fr": "Parcourez la collection en ligne pendant la préparation du catalogue téléchargeable.",
+          "ru": "Пока каталог для скачивания готовится, познакомьтесь с коллекцией онлайн."
         },
         "ctaPath": "drinks",
         "cta": {
           "en": "Drinks",
-          "ar": "المشروبات"
+          "ar": "المشروبات",
+          "fr": "Boissons",
+          "ru": "Напитки"
         }
       },
       "asset": "/media/mivan-original-editorial.webp"
@@ -1205,81 +1623,206 @@
       "module": "Sections",
       "en": "The company behind Mivan",
       "ar": "الشركة وراء ميوان",
+      "fr": "L’entreprise derrière Mivan",
+      "ru": "Компания, стоящая за Mivan",
       "fields": {
         "path": "story",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "Golden Wave Food Industries LLC introduces the Mivan range of non-alcoholic malt and sparkling beverages.",
-          "ar": "تقدّم شركة الموج الذهبي للصناعات الغذائية مجموعة ميوان من مشروبات الشعير غير الكحولية والمشروبات الغازية."
+          "ar": "تقدّم شركة الموج الذهبي للصناعات الغذائية مجموعة ميوان من مشروبات الشعير غير الكحولية والمشروبات الغازية.",
+          "fr": "Golden Wave Food Industries LLC présente la gamme Mivan de boissons maltées sans alcool et de boissons pétillantes.",
+          "ru": "Golden Wave Food Industries LLC представляет линейку Mivan — безалкогольные солодовые и газированные напитки."
         },
         "ctaPath": "production",
         "cta": {
           "en": "Explore production",
-          "ar": "استكشف الإنتاج"
+          "ar": "استكشف الإنتاج",
+          "fr": "Découvrir la production",
+          "ru": "Узнать о производстве"
         }
       },
       "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Sections:story:2",
+      "module": "Sections",
+      "en": "Malt beverages",
+      "ar": "مشروبات الشعير",
+      "fr": "Boissons maltées",
+      "ru": "Солодовые напитки",
+      "fields": {
+        "path": "story",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Explore Mivan Original Malt, our non-alcoholic malt drink, in a bottle or a can.",
+          "ar": "تعرّف على مشروب ميوان بالشعير الأصلي الخالي من الكحول، في زجاجة أو علبة.",
+          "fr": "Découvrez Mivan Original Malt, notre boisson maltée sans alcool, en bouteille ou en canette.",
+          "ru": "Откройте для себя Mivan Original Malt — наш безалкогольный солодовый напиток в бутылке или банке."
+        },
+        "ctaPath": "drinks/malt",
+        "cta": {
+          "en": "Drinks",
+          "ar": "المشروبات",
+          "fr": "Boissons",
+          "ru": "Напитки"
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
+    },
+    {
+      "key": "Sections:story:3",
+      "module": "Sections",
+      "en": "Sparkling drinks",
+      "ar": "المشروبات الغازية",
+      "fr": "Boissons pétillantes",
+      "ru": "Газированные напитки",
+      "fields": {
+        "path": "story",
+        "position": 3,
+        "blockType": "editorial",
+        "body": {
+          "en": "Explore the sparkling range, from Limona’s lemon and Menta’s mint to Colamo and VitaVan.",
+          "ar": "اكتشف مشروباتنا الغازية، من ليمون ليمونا ونعناع منتا إلى كولامو وفيتافان.",
+          "fr": "Découvrez la gamme pétillante, du citron de Limona et de la menthe de Menta à Colamo et VitaVan.",
+          "ru": "Познакомьтесь с линейкой газированных напитков: от лимонной Limona и мятной Menta до Colamo и VitaVan."
+        },
+        "ctaPath": "drinks/sparkling",
+        "cta": {
+          "en": "Drinks",
+          "ar": "المشروبات",
+          "fr": "Boissons",
+          "ru": "Напитки"
+        }
+      },
+      "asset": "/media/mivan-citrus-editorial.webp"
     },
     {
       "key": "Sections:production:1",
       "module": "Sections",
       "en": "From flavour to bottle",
       "ar": "من النكهة إلى العبوة",
+      "fr": "De la saveur à la bouteille",
+      "ru": "От вкуса до бутылки",
       "fields": {
         "path": "production",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "A look at beverage production: flavour development, blending, filling and packaging.",
-          "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف."
+          "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف.",
+          "fr": "Un aperçu de la production de boissons : élaboration des saveurs, mélange, remplissage et conditionnement.",
+          "ru": "Обзор производства напитков: разработка вкусов, смешивание, розлив и упаковка."
         },
         "ctaPath": "drinks",
         "cta": {
           "en": "Explore the range",
-          "ar": "اكتشف المجموعة"
+          "ar": "اكتشف المجموعة",
+          "fr": "Découvrir la gamme",
+          "ru": "Узнать больше о линейке"
         }
       },
       "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:production:2",
+      "module": "Sections",
+      "en": "From blending to packaging",
+      "ar": "من الخلط إلى التغليف",
+      "fr": "Du mélange au conditionnement",
+      "ru": "От смешивания до упаковки",
+      "fields": {
+        "path": "production",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "Blending brings the ingredients together. The drink is then filled into its bottle or can and packaged. For a specific format, check the individual product page.",
+          "ar": "تبدأ العملية بخلط المكونات، ثم يُعبّأ المشروب في الزجاجة أو العلبة ويُغلّف. لمعرفة نوع العبوة، راجع صفحة كل منتج.",
+          "fr": "Le mélange permet d’associer les ingrédients. La boisson est ensuite mise en bouteille ou en canette, puis conditionnée. Pour connaître un format précis, consultez la fiche du produit.",
+          "ru": "При смешивании соединяются ингредиенты. Затем напиток разливают в бутылки или банки и упаковывают. Информацию о конкретном формате упаковки смотрите на странице продукта."
+        }
+      },
+      "asset": ""
     },
     {
       "key": "Sections:trade:1",
       "module": "Sections",
       "en": "Trade & distribution",
       "ar": "التعاون والتوزيع",
+      "fr": "Commerce et distribution",
+      "ru": "Торговля и дистрибуция",
       "fields": {
         "path": "trade",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "For distributors and trade partners interested in the Mivan range.",
-          "ar": "لموزّعي وشركاء الأعمال المهتمين بمجموعة ميوان."
+          "ar": "لموزّعي وشركاء الأعمال المهتمين بمجموعة ميوان.",
+          "fr": "Pour les distributeurs et partenaires commerciaux intéressés par la gamme Mivan.",
+          "ru": "Для дистрибьюторов и торговых партнёров, заинтересованных в линейке Mivan."
         },
         "ctaPath": "contact",
         "cta": {
           "en": "Trade contact",
-          "ar": "التواصل التجاري"
+          "ar": "التواصل التجاري",
+          "fr": "Contact commercial",
+          "ru": "Контакты для партнёров"
         }
       },
       "asset": "/media/film-trade.webp"
+    },
+    {
+      "key": "Sections:trade:2",
+      "module": "Sections",
+      "en": "Drinks",
+      "ar": "المشروبات",
+      "fr": "Boissons",
+      "ru": "Напитки",
+      "fields": {
+        "path": "trade",
+        "position": 2,
+        "blockType": "editorial",
+        "body": {
+          "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه.",
+          "fr": "La gamme Mivan réunit deux familles. Original Malt est présenté en bouteille ou en canette. Nos boissons pétillantes déclinent des saveurs de citron, de menthe, de cola et de fruits.",
+          "ru": "Линейка Mivan объединяет две категории. Original Malt представлен в бутылке или банке. Наши газированные напитки раскрывают вкусы лимона, мяты, колы и фруктов."
+        },
+        "ctaPath": "drinks",
+        "cta": {
+          "en": "Explore the range",
+          "ar": "اكتشف المجموعة",
+          "fr": "Découvrir la gamme",
+          "ru": "Узнать больше о линейке"
+        }
+      },
+      "asset": "/media/mivan-original-editorial.webp"
     },
     {
       "key": "Sections:contact:1",
       "module": "Sections",
       "en": "Contact Golden Wave",
       "ar": "تواصل مع الموج الذهبي",
+      "fr": "Contacter Golden Wave",
+      "ru": "Связаться с Golden Wave",
       "fields": {
         "path": "contact",
         "position": 1,
         "blockType": "editorial",
         "body": {
           "en": "For product questions, include the drink name and packaging format.",
-          "ar": "للاستفسارات عن المنتجات، اذكر اسم المشروب ونوع العبوة."
+          "ar": "للاستفسارات عن المنتجات، اذكر اسم المشروب ونوع العبوة.",
+          "fr": "Pour toute question sur un produit, indiquez le nom de la boisson et le format de l’emballage.",
+          "ru": "Если у вас вопрос о продукции, укажите название напитка и формат упаковки."
         },
         "ctaPath": "drinks",
         "cta": {
           "en": "Explore the range",
-          "ar": "اكتشف المجموعة"
+          "ar": "اكتشف المجموعة",
+          "fr": "Découvrir la gamme",
+          "ru": "Узнать больше о линейке"
         }
       },
       "asset": "/media/mivan-citrus-editorial.webp"
@@ -1289,13 +1832,17 @@
       "module": "Sections",
       "en": "Privacy",
       "ar": "الخصوصية",
+      "fr": "Confidentialité",
+      "ru": "Конфиденциальность",
       "fields": {
         "path": "privacy",
         "position": 1,
         "blockType": "editorial",
         "body": {
-          "en": "This preview stores form drafts in this browser only. Clear site data to erase them.",
-          "ar": "تُحفظ مسودات النماذج في هذا المتصفح فقط. امسح بيانات الموقع لحذفها."
+          "en": "The inquiry form allows you to contact Golden Wave. Share only information relevant to your inquiry.",
+          "ar": "يتيح لك نموذج الاستفسار التواصل مع الموج الذهبي. شارك المعلومات المتعلقة باستفسارك فقط.",
+          "fr": "Le formulaire de demande vous permet de contacter Golden Wave. Ne communiquez que les informations utiles à votre demande.",
+          "ru": "Форма запроса позволяет связаться с Golden Wave. Предоставляйте только сведения, относящиеся к вашему запросу."
         }
       },
       "asset": ""
@@ -1305,13 +1852,17 @@
       "module": "Sections",
       "en": "Form data",
       "ar": "بيانات النموذج",
+      "fr": "Données du formulaire",
+      "ru": "Данные формы",
       "fields": {
         "path": "privacy",
         "position": 2,
         "blockType": "editorial",
         "body": {
-          "en": "The form saves your name, email address, topic and message on this device. Anyone using the same browser profile can see the draft. Use sample information only.",
-          "ar": "يحفظ النموذج الاسم والبريد الإلكتروني والموضوع والرسالة على هذا الجهاز. يستطيع كل من يستخدم ملف المتصفح نفسه الاطلاع على المسودة. استخدم بيانات تجريبية فقط."
+          "en": "The inquiry form processes the name, email address, topic and message you submit. Please provide only information relevant to your inquiry. Contact Golden Wave for questions about your information.",
+          "ar": "يعالج نموذج الاستفسار الاسم والبريد الإلكتروني والموضوع والرسالة التي ترسلها. يرجى تقديم المعلومات المتعلقة باستفسارك فقط. تواصل مع الموج الذهبي لأي أسئلة حول معلوماتك.",
+          "fr": "Le formulaire de demande traite le nom, l’adresse e-mail, le sujet et le message que vous transmettez. Veuillez ne fournir que les informations pertinentes pour votre demande. Contactez Golden Wave pour toute question concernant vos informations.",
+          "ru": "Форма запроса обрабатывает отправленные вами имя, адрес электронной почты, тему и сообщение. Указывайте только сведения, относящиеся к вашему запросу. С вопросами о своих данных обращайтесь в Golden Wave."
         }
       },
       "asset": ""
@@ -1321,13 +1872,17 @@
       "module": "Sections",
       "en": "Terms",
       "ar": "الشروط",
+      "fr": "Conditions",
+      "ru": "Условия",
       "fields": {
         "path": "terms",
         "position": 1,
         "blockType": "editorial",
         "body": {
-          "en": "This preview is for product discovery. Confirm specifications and availability with Golden Wave before making trade decisions.",
-          "ar": "هذه المعاينة للتعرّف على المنتجات. تحقّق من المواصفات والتوفر مع الموج الذهبي قبل اتخاذ قرارات تجارية."
+          "en": "This website is for product discovery. Confirm specifications and availability with Golden Wave before making trade decisions.",
+          "ar": "هذا الموقع للتعرّف على المنتجات. تحقّق من المواصفات والتوفر مع الموج الذهبي قبل اتخاذ قرارات تجارية.",
+          "fr": "Ce site permet de découvrir les produits. Avant toute décision commerciale, confirmez les caractéristiques et la disponibilité auprès de Golden Wave.",
+          "ru": "Этот сайт предназначен для знакомства с продукцией. Перед принятием коммерческих решений уточняйте характеристики и наличие у Golden Wave."
         }
       },
       "asset": ""
@@ -1337,13 +1892,17 @@
       "module": "Sections",
       "en": "Product information",
       "ar": "معلومات المنتج",
+      "fr": "Informations produit",
+      "ru": "Информация о продуктах",
       "fields": {
         "path": "terms",
         "position": 2,
         "blockType": "editorial",
         "body": {
           "en": "The collection shows the packaging pictured for each drink. The website does not accept orders or payments. Check the current label for ingredients and nutritional information.",
-          "ar": "تعرض المجموعة العبوات المصوّرة لكل مشروب. لا يستقبل الموقع الطلبات أو المدفوعات. راجع ملصق العبوة الحالي للمكونات والقيم الغذائية."
+          "ar": "تعرض المجموعة العبوات المصوّرة لكل مشروب. لا يستقبل الموقع الطلبات أو المدفوعات. راجع ملصق العبوة الحالي للمكونات والقيم الغذائية.",
+          "fr": "La collection présente les emballages illustrés pour chaque boisson. Le site ne permet ni de passer commande ni d’effectuer un paiement. Consultez l’étiquette actuelle pour connaître les ingrédients et les informations nutritionnelles.",
+          "ru": "В коллекции представлены изображения упаковок каждого напитка. Сайт не принимает заказы и платежи. Состав и пищевую ценность уточняйте по актуальной этикетке."
         }
       },
       "asset": ""
@@ -1353,13 +1912,17 @@
       "module": "Sections",
       "en": "Cookies",
       "ar": "ملفات تعريف الارتباط",
+      "fr": "Cookies",
+      "ru": "Файлы cookie",
       "fields": {
         "path": "cookies",
         "position": 1,
         "blockType": "editorial",
         "body": {
-          "en": "The preview uses browser storage for local drafts and dashboard preferences. No advertising cookies are configured.",
-          "ar": "تستخدم المعاينة تخزين المتصفح للمسودات وتفضيلات لوحة التحكم. لم تُضبط ملفات تعريف ارتباط إعلانية."
+          "en": "This website uses essential browser cookies for session and security functionality.",
+          "ar": "يستخدم هذا الموقع ملفات تعريف الارتباط الأساسية للجلسة ووظائف الأمان.",
+          "fr": "Ce site utilise des cookies essentiels du navigateur pour les fonctions de session et de sécurité.",
+          "ru": "На этом сайте используются необходимые файлы cookie браузера для поддержки сеансов и функций безопасности."
         }
       },
       "asset": ""
@@ -1369,13 +1932,17 @@
       "module": "Sections",
       "en": "Browser storage",
       "ar": "التخزين في المتصفح",
+      "fr": "Stockage dans le navigateur",
+      "ru": "Хранилище браузера",
       "fields": {
         "path": "cookies",
         "position": 2,
         "blockType": "editorial",
         "body": {
-          "en": "Clearing site data in your browser removes locally saved drafts and changes made in the preview dashboard. This action cannot be undone.",
-          "ar": "يؤدي مسح بيانات الموقع في المتصفح إلى حذف المسودات المحفوظة محلياً والتغييرات التي أجريتها في لوحة المعاينة. لا يمكن التراجع عن هذا الإجراء."
+          "en": "Essential session and security cookies support the dashboard and protect form submissions. Clearing your browser cookies can sign you out.",
+          "ar": "تساعد ملفات تعريف الارتباط الأساسية للجلسة والأمان في تشغيل لوحة التحكم وحماية إرسال النماذج. قد يؤدي حذف ملفات تعريف الارتباط في المتصفح إلى تسجيل خروجك.",
+          "fr": "Les cookies essentiels de session et de sécurité permettent le fonctionnement du tableau de bord et protègent l’envoi des formulaires. La suppression des cookies de votre navigateur peut vous déconnecter.",
+          "ru": "Необходимые файлы cookie для сеанса и безопасности обеспечивают работу панели управления и защищают отправку форм. Очистка файлов cookie браузера может привести к выходу из учётной записи."
         }
       },
       "asset": ""
@@ -1385,6 +1952,8 @@
       "module": "Articles",
       "en": "Malt or sparkling? A guide to the Mivan range",
       "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان",
+      "fr": "Malt ou pétillant ? Guide de la gamme Mivan",
+      "ru": "Солодовый или газированный? Гид по линейке Mivan",
       "fields": {
         "slug": "malt-and-sparkling-drinks",
         "image": "/media/mivan-original-editorial.webp",
@@ -1426,6 +1995,44 @@
             ]
           ]
         },
+        "fr": {
+          "topic": "Guide des boissons",
+          "title": "Malt ou pétillant ? Guide de la gamme Mivan",
+          "intro": "Commencez par la saveur que vous recherchez, du caractère céréalier d’Original Malt aux notes d’agrumes de Limona.",
+          "sections": [
+            [
+              "Original Malt",
+              "Mivan Original Malt est une boisson maltée sans alcool. Choisissez-la si vous recherchez des notes de céréales plutôt qu’un profil citronné ou mentholé. La gamme présente deux formats : bouteille et canette."
+            ],
+            [
+              "Saveurs pétillantes",
+              "Limona met le citron à l’honneur. Menta associe la menthe aux agrumes, tandis que Colamo offre une saveur de cola rehaussée d’une touche de citron. VitaVan est la boisson pétillante multivitaminée de la gamme."
+            ],
+            [
+              "Que vérifier sur l’emballage ?",
+              "Les fiches produits présentent chaque saveur et l’emballage illustré. Pour connaître les ingrédients actuels, les informations nutritionnelles et les autres caractéristiques de l’emballage, consultez l’étiquette du produit."
+            ]
+          ]
+        },
+        "ru": {
+          "topic": "Гид по напиткам",
+          "title": "Солодовый или газированный? Гид по линейке Mivan",
+          "intro": "Начните с вкуса, который ищете: от зерновых нот Original Malt до цитрусовых нот Limona.",
+          "sections": [
+            [
+              "Original Malt",
+              "Mivan Original Malt — безалкогольный солодовый напиток. Выберите его, если вам ближе зерновой вкус, а не лимонный или мятный. В линейке представлены два формата: бутылка и банка."
+            ],
+            [
+              "Газированные напитки и их вкусы",
+              "В Limona главную роль играет лимон. Menta сочетает мяту и цитрусовые, а Colamo предлагает вкус колы с ноткой лимона. VitaVan — мультивитаминный газированный напиток этой линейки."
+            ],
+            [
+              "Что проверить на упаковке",
+              "На страницах продуктов представлены вкусы и изображения упаковок. Актуальный состав, пищевую ценность и другие сведения об упаковке уточняйте по этикетке продукта."
+            ]
+          ]
+        },
         "link": "drinks"
       },
       "asset": "/media/mivan-original-editorial.webp"
@@ -1435,6 +2042,8 @@
       "module": "Articles",
       "en": "How to serve sparkling drinks",
       "ar": "كيف تقدّم المشروبات الغازية؟",
+      "fr": "Comment servir les boissons pétillantes",
+      "ru": "Как подавать газированные напитки",
       "fields": {
         "slug": "serving-sparkling-drinks",
         "image": "/media/film-collection.webp",
@@ -1476,6 +2085,44 @@
             ]
           ]
         },
+        "fr": {
+          "topic": "Idées de service",
+          "title": "Comment servir les boissons pétillantes",
+          "intro": "Une boisson fraîche, un verre propre et une garniture simple : voilà tout ce qu’il vous faut.",
+          "sections": [
+            [
+              "Rafraîchir avant d’ouvrir",
+              "Placez la bouteille au frais avant de servir. Pour préserver davantage de bulles, versez délicatement la boisson dans un verre propre."
+            ],
+            [
+              "Choisir une seule garniture",
+              "Une fine rondelle de citron accompagne naturellement Limona. Essayez un petit brin de menthe avec Menta, ou servez la boisson seule pour en apprécier la saveur."
+            ],
+            [
+              "Adapter les glaçons au service",
+              "Si la boisson est déjà fraîche, les glaçons ne sont pas forcément nécessaires. Pour une dégustation plus longue, privilégiez un gros glaçon : il fondra plus lentement que plusieurs petits."
+            ]
+          ]
+        },
+        "ru": {
+          "topic": "Идеи подачи",
+          "title": "Как подавать газированные напитки",
+          "intro": "Охлаждённый напиток, чистый стакан и простое украшение — вот всё, что вам нужно.",
+          "sections": [
+            [
+              "Охладите перед открытием",
+              "Охладите бутылку перед подачей. Если хотите сохранить больше пузырьков, аккуратно налейте напиток в чистый стакан."
+            ],
+            [
+              "Выберите одно украшение",
+              "Тонкий кружок лимона хорошо сочетается с Limona. Попробуйте добавить к Menta небольшую веточку мяты или подайте напиток без украшений, чтобы оценить его собственный вкус."
+            ],
+            [
+              "Добавляйте лёд по ситуации",
+              "Если напиток уже холодный, лёд может не понадобиться. Если вы собираетесь пить его долго, используйте один крупный кубик: он растает медленнее нескольких маленьких."
+            ]
+          ]
+        },
         "link": "drinks/sparkling"
       },
       "asset": "/media/film-collection.webp"
@@ -1485,6 +2132,8 @@
       "module": "Articles",
       "en": "What to consider when choosing a beverage range",
       "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟",
+      "fr": "Les critères à considérer pour choisir une gamme de boissons",
+      "ru": "Что учитывать при выборе ассортимента напитков",
       "fields": {
         "slug": "beverage-range-for-distributors",
         "image": "/media/film-trade.webp",
@@ -1526,6 +2175,44 @@
             ]
           ]
         },
+        "fr": {
+          "topic": "Commerce",
+          "title": "Les critères à considérer pour choisir une gamme de boissons",
+          "intro": "Pour un distributeur, faire rapidement le point sur les saveurs, les formats d’emballage et les besoins de stockage peut rendre le premier échange plus utile.",
+          "sections": [
+            [
+              "Choisir les saveurs adaptées à votre marché",
+              "Commencez par le canal de vente. Un café, un supermarché et un commerce de proximité peuvent chacun avoir besoin d’une combinaison différente de saveurs familières et originales."
+            ],
+            [
+              "Adapter le conditionnement au canal de vente",
+              "Examinez les emballages présentés dans le catalogue. Pour passer commande, confirmez auprès du fournisseur les formats disponibles, les quantités par carton et la durée de conservation, plutôt que de vous fier à une photo du produit."
+            ],
+            [
+              "Préparer les informations pour votre demande",
+              "Indiquez le marché de destination, les canaux de vente envisagés et les volumes estimés. Renseignez-vous sur la disponibilité actuelle, l’étiquetage et les documents requis pour ce marché."
+            ]
+          ]
+        },
+        "ru": {
+          "topic": "Торговля",
+          "title": "Что учитывать при выборе ассортимента напитков",
+          "intro": "Дистрибьюторам полезно заранее оценить вкусы, форматы упаковки и потребности в хранении — это сделает первый разговор с поставщиком более предметным.",
+          "sections": [
+            [
+              "Выбирайте вкусы для своего рынка",
+              "Начните с канала продаж. Кафе, супермаркету и магазину у дома может потребоваться разное сочетание привычных и оригинальных вкусов."
+            ],
+            [
+              "Подбирайте упаковку под канал продаж",
+              "Изучите упаковки, представленные в каталоге. При заказе уточняйте у поставщика доступные форматы, количество единиц в коробке и срок годности, а не полагайтесь только на фотографию продукта."
+            ],
+            [
+              "Подготовьте сведения для запроса",
+              "Сообщите рынок назначения, предполагаемые каналы продаж и примерные объёмы. Уточните актуальное наличие, особенности маркировки и документацию, необходимую для этого рынка."
+            ]
+          ]
+        },
         "link": "trade"
       },
       "asset": "/media/film-trade.webp"
@@ -1535,6 +2222,8 @@
       "module": "Menus",
       "en": "Header",
       "ar": "الرأس",
+      "fr": "En-tête",
+      "ru": "Верхнее меню",
       "fields": {
         "location": "header",
         "links": [
@@ -1566,6 +2255,8 @@
       "module": "Menus",
       "en": "Footer",
       "ar": "التذييل",
+      "fr": "Pied de page",
+      "ru": "Нижнее меню",
       "fields": {
         "location": "footer",
         "links": [
@@ -1592,10 +2283,14 @@
       "module": "Settings",
       "en": "Golden Wave Food Industries LLC",
       "ar": "الموج الذهبی للصناعات الغذائیة ش م م",
+      "fr": "Golden Wave Food Industries LLC",
+      "ru": "Golden Wave Food Industries LLC",
       "fields": {
         "brand": {
           "en": "Golden Wave Food Industries LLC",
-          "ar": "الموج الذهبی للصناعات الغذائیة ش م م"
+          "ar": "الموج الذهبی للصناعات الغذائیة ش م م",
+          "fr": "Golden Wave Food Industries LLC",
+          "ru": "Golden Wave Food Industries LLC"
         },
         "labels": {
           "en": {
@@ -1625,6 +2320,34 @@
             "language": "English",
             "preview": "معاينة تصميم خاصة",
             "other": "اكتشف المزيد"
+          },
+          "fr": {
+            "menu": "Menu",
+            "close": "Fermer",
+            "drinks": "Boissons",
+            "story": "Notre histoire",
+            "articles": "Articles",
+            "trade": "Commerce",
+            "contact": "Contact",
+            "explore": "Découvrir la gamme",
+            "all": "Voir toutes les boissons",
+            "language": "English",
+            "preview": "Aperçu privé du design",
+            "other": "Découvrir davantage"
+          },
+          "ru": {
+            "menu": "Меню",
+            "close": "Закрыть",
+            "drinks": "Напитки",
+            "story": "Наша история",
+            "articles": "Статьи",
+            "trade": "Партнёрам",
+            "contact": "Контакты",
+            "explore": "Узнать больше о линейке",
+            "all": "Все напитки",
+            "language": "English",
+            "preview": "Закрытый предварительный просмотр дизайна",
+            "other": "Узнать больше"
           }
         },
         "logo": "/media/mivan-crest.webp",
@@ -1637,8 +2360,16 @@
       "module": "Factory",
       "en": "A look at beverage production: flavour development, blending, filling and packaging.",
       "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف.",
+      "fr": "Un aperçu de la production de boissons : élaboration des saveurs, mélange, remplissage et conditionnement.",
+      "ru": "Обзор производства напитков: разработка вкусов, смешивание, розлив и упаковка.",
       "fields": {
         "path": "production",
+        "body": {
+          "en": "Blending brings the ingredients together. The drink is then filled into its bottle or can and packaged. For a specific format, check the individual product page.",
+          "ar": "تبدأ العملية بخلط المكونات، ثم يُعبّأ المشروب في الزجاجة أو العلبة ويُغلّف. لمعرفة نوع العبوة، راجع صفحة كل منتج.",
+          "fr": "Le mélange permet d’associer les ingrédients. La boisson est ensuite mise en bouteille ou en canette, puis conditionnée. Pour connaître un format précis, consultez la fiche du produit.",
+          "ru": "При смешивании соединяются ингредиенты. Затем напиток разливают в бутылки или банки и упаковывают. Информацию о конкретном формате упаковки смотрите на странице продукта."
+        },
         "stages": []
       },
       "asset": ""
@@ -1648,8 +2379,16 @@
       "module": "Production",
       "en": "A look at beverage production: flavour development, blending, filling and packaging.",
       "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف.",
+      "fr": "Un aperçu de la production de boissons : élaboration des saveurs, mélange, remplissage et conditionnement.",
+      "ru": "Обзор производства напитков: разработка вкусов, смешивание, розлив и упаковка.",
       "fields": {
         "path": "production",
+        "body": {
+          "en": "Blending brings the ingredients together. The drink is then filled into its bottle or can and packaged. For a specific format, check the individual product page.",
+          "ar": "تبدأ العملية بخلط المكونات، ثم يُعبّأ المشروب في الزجاجة أو العلبة ويُغلّف. لمعرفة نوع العبوة، راجع صفحة كل منتج.",
+          "fr": "Le mélange permet d’associer les ingrédients. La boisson est ensuite mise en bouteille ou en canette, puis conditionnée. Pour connaître un format précis, consultez la fiche du produit.",
+          "ru": "При смешивании соединяются ингредиенты. Затем напиток разливают в бутылки или банки и упаковывают. Информацию о конкретном формате упаковки смотрите на странице продукта."
+        },
         "stages": []
       },
       "asset": ""
@@ -1659,11 +2398,15 @@
       "module": "SEO",
       "en": "Bring Mivan to your market | Golden Wave",
       "ar": "ميوان في أسواقكم | Golden Wave",
+      "fr": "Introduisez Mivan sur votre marché | Golden Wave",
+      "ru": "Представьте Mivan на своём рынке | Golden Wave",
       "fields": {
         "path": "trade/distribution",
         "description": {
           "en": "Introduce your business, the territory you cover and your sales channels. List the drinks and packaging you would like to discuss.",
-          "ar": "عرّفنا بنشاطك التجاري والمناطق التي تغطيها وقنوات البيع لديك، وحدّد المشروبات والعبوات التي تودّ مناقشتها."
+          "ar": "عرّفنا بنشاطك التجاري والمناطق التي تغطيها وقنوات البيع لديك، وحدّد المشروبات والعبوات التي تودّ مناقشتها.",
+          "fr": "Présentez votre entreprise, le territoire que vous couvrez et vos canaux de vente. Indiquez les boissons et les formats d’emballage dont vous souhaitez discuter.",
+          "ru": "Расскажите о своей компании, территории работы и каналах продаж. Перечислите напитки и форматы упаковки, которые хотите обсудить."
         },
         "canonicalPath": "trade/distribution",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1676,11 +2419,15 @@
       "module": "SEO",
       "en": "Export inquiries | Golden Wave",
       "ar": "استفسارات التصدير | Golden Wave",
+      "fr": "Demandes à l’exportation | Golden Wave",
+      "ru": "Запросы по экспорту | Golden Wave",
       "fields": {
         "path": "trade/export",
         "description": {
           "en": "Tell us the destination country, preferred pack format and expected order volume. List any labelling or documentation requirements for your market.",
-          "ar": "حدّد بلد الوجهة ونوع العبوة والكمية المتوقعة، واذكر متطلبات الملصقات أو المستندات الخاصة بسوقك."
+          "ar": "حدّد بلد الوجهة ونوع العبوة والكمية المتوقعة، واذكر متطلبات الملصقات أو المستندات الخاصة بسوقك.",
+          "fr": "Précisez le pays de destination, le format d’emballage souhaité et le volume de commande estimé. Indiquez les éventuelles exigences de votre marché en matière d’étiquetage ou de documents.",
+          "ru": "Сообщите страну назначения, предпочтительный формат упаковки и предполагаемый объём заказа. Перечислите требования вашего рынка к маркировке и документации."
         },
         "canonicalPath": "trade/export",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1693,11 +2440,15 @@
       "module": "SEO",
       "en": "Thank you | Golden Wave",
       "ar": "شكراً لك | Golden Wave",
+      "fr": "Merci | Golden Wave",
+      "ru": "Спасибо | Golden Wave",
       "fields": {
         "path": "trade/thank-you",
         "description": {
-          "en": "Your draft is saved in this browser. No message has been sent to Golden Wave.",
-          "ar": "حُفظت المسودة في هذا المتصفح ولم تُرسل أي رسالة إلى الموج الذهبي."
+          "en": "Thank you for your interest in Mivan. To contact Golden Wave, use the inquiry form.",
+          "ar": "شكراً لاهتمامكم بميوان. للتواصل مع الموج الذهبي، استخدموا نموذج الاستفسار.",
+          "fr": "Merci de votre intérêt pour Mivan. Pour contacter Golden Wave, utilisez le formulaire de demande.",
+          "ru": "Спасибо за интерес к Mivan. Чтобы связаться с Golden Wave, воспользуйтесь формой запроса."
         },
         "canonicalPath": "trade/thank-you",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1710,11 +2461,15 @@
       "module": "SEO",
       "en": "Find your flavour | Golden Wave",
       "ar": "اختر نكهتك | Golden Wave",
+      "fr": "Trouvez votre saveur | Golden Wave",
+      "ru": "Найдите свой вкус | Golden Wave",
       "fields": {
         "path": "experience",
         "description": {
           "en": "Choose a flavour to explore the Mivan collection, from original malt to sparkling citrus.",
-          "ar": "اكتشف مجموعة ميوان باختيار نكهتك، من الشعير الأصلي إلى الحمضيات الفوّارة."
+          "ar": "اكتشف مجموعة ميوان باختيار نكهتك، من الشعير الأصلي إلى الحمضيات الفوّارة.",
+          "fr": "Choisissez une saveur et explorez la collection Mivan, du malt original aux agrumes pétillants.",
+          "ru": "Выберите вкус и познакомьтесь с коллекцией Mivan — от оригинального солодового напитка до газированных цитрусовых напитков."
         },
         "canonicalPath": "experience",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1727,11 +2482,15 @@
       "module": "SEO",
       "en": "Mivan | Golden Wave",
       "ar": "Mivan | Golden Wave",
+      "fr": "Mivan | Golden Wave",
+      "ru": "Mivan | Golden Wave",
       "fields": {
         "path": "",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه.",
+          "fr": "La gamme Mivan réunit deux familles. Original Malt est présenté en bouteille ou en canette. Nos boissons pétillantes déclinent des saveurs de citron, de menthe, de cola et de fruits.",
+          "ru": "Линейка Mivan объединяет две категории. Original Malt представлен в бутылке или банке. Наши газированные напитки раскрывают вкусы лимона, мяты, колы и фруктов."
         },
         "canonicalPath": "",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1744,11 +2503,15 @@
       "module": "SEO",
       "en": "Drinks | Golden Wave",
       "ar": "المشروبات | Golden Wave",
+      "fr": "Boissons | Golden Wave",
+      "ru": "Напитки | Golden Wave",
       "fields": {
         "path": "drinks",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "The Mivan range brings together two families. Original Malt comes in a bottle or can. Our sparkling drinks explore lemon, mint, cola and fruit flavours.",
+          "ar": "تضم مجموعة ميوان عائلتين. يتوفر مشروب الشعير الأصلي في زجاجة أو علبة، وتتنوع نكهات المشروبات الغازية بين الليمون والنعناع والكولا والفواكه.",
+          "fr": "La gamme Mivan réunit deux familles. Original Malt est présenté en bouteille ou en canette. Nos boissons pétillantes déclinent des saveurs de citron, de menthe, de cola et de fruits.",
+          "ru": "Линейка Mivan объединяет две категории. Original Malt представлен в бутылке или банке. Наши газированные напитки раскрывают вкусы лимона, мяты, колы и фруктов."
         },
         "canonicalPath": "drinks",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1761,11 +2524,15 @@
       "module": "SEO",
       "en": "Malt beverages | Golden Wave",
       "ar": "مشروبات الشعير | Golden Wave",
+      "fr": "Boissons maltées | Golden Wave",
+      "ru": "Солодовые напитки | Golden Wave",
       "fields": {
         "path": "drinks/malt",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "Explore Mivan Original Malt, our non-alcoholic malt drink, in a bottle or a can.",
+          "ar": "تعرّف على مشروب ميوان بالشعير الأصلي الخالي من الكحول، في زجاجة أو علبة.",
+          "fr": "Découvrez Mivan Original Malt, notre boisson maltée sans alcool, en bouteille ou en canette.",
+          "ru": "Откройте для себя Mivan Original Malt — наш безалкогольный солодовый напиток в бутылке или банке."
         },
         "canonicalPath": "drinks/malt",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1778,11 +2545,15 @@
       "module": "SEO",
       "en": "Sparkling drinks | Golden Wave",
       "ar": "المشروبات الغازية | Golden Wave",
+      "fr": "Boissons pétillantes | Golden Wave",
+      "ru": "Газированные напитки | Golden Wave",
       "fields": {
         "path": "drinks/sparkling",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "Explore the sparkling range, from Limona’s lemon and Menta’s mint to Colamo and VitaVan.",
+          "ar": "اكتشف مشروباتنا الغازية، من ليمون ليمونا ونعناع منتا إلى كولامو وفيتافان.",
+          "fr": "Découvrez la gamme pétillante, du citron de Limona et de la menthe de Menta à Colamo et VitaVan.",
+          "ru": "Познакомьтесь с линейкой газированных напитков: от лимонной Limona и мятной Menta до Colamo и VitaVan."
         },
         "canonicalPath": "drinks/sparkling",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1795,11 +2566,15 @@
       "module": "SEO",
       "en": "Original Malt | Golden Wave",
       "ar": "الشعير الأصلي | Golden Wave",
+      "fr": "Original Malt | Golden Wave",
+      "ru": "Original Malt | Golden Wave",
       "fields": {
         "path": "drinks/malt/original-malt",
         "description": {
           "en": "A non-alcoholic malt beverage in the original blue-and-gold Mivan packaging.",
-          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي."
+          "ar": "مشروب شعير غير كحولي في عبوة ميوان الأصلية باللونين الأزرق والذهبي.",
+          "fr": "Une boisson maltée sans alcool dans son emballage Mivan original bleu et or.",
+          "ru": "Безалкогольный солодовый напиток в оригинальной сине-золотой упаковке Mivan."
         },
         "canonicalPath": "drinks/malt/original-malt",
         "socialImage": "/media/cut-original.webp",
@@ -1812,11 +2587,15 @@
       "module": "SEO",
       "en": "Limona | Golden Wave",
       "ar": "ليمونا | Golden Wave",
+      "fr": "Limona | Golden Wave",
+      "ru": "Limona | Golden Wave",
       "fields": {
         "path": "drinks/sparkling/limona",
         "description": {
           "en": "A sparkling lemon-flavoured drink in a glass bottle.",
-          "ar": "مشروب غازي بنكهة الليمون في زجاجة."
+          "ar": "مشروب غازي بنكهة الليمون في زجاجة.",
+          "fr": "Une boisson pétillante au citron dans une bouteille en verre.",
+          "ru": "Газированный напиток со вкусом лимона в стеклянной бутылке."
         },
         "canonicalPath": "drinks/sparkling/limona",
         "socialImage": "/media/cut-limona.webp",
@@ -1829,11 +2608,15 @@
       "module": "SEO",
       "en": "Menta | Golden Wave",
       "ar": "منتا | Golden Wave",
+      "fr": "Menta | Golden Wave",
+      "ru": "Menta | Golden Wave",
       "fields": {
         "path": "drinks/sparkling/menta",
         "description": {
           "en": "A sparkling mint and citrus drink inspired by a classic mojito.",
-          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي."
+          "ar": "مشروب غازي بالنعناع والحمضيات، مستوحى من الموهيتو الكلاسيكي.",
+          "fr": "Une boisson pétillante à la menthe et aux agrumes, inspirée du mojito classique.",
+          "ru": "Газированный напиток со вкусом мяты и цитрусовых, вдохновлённый классическим мохито."
         },
         "canonicalPath": "drinks/sparkling/menta",
         "socialImage": "/media/cut-menta.webp",
@@ -1846,11 +2629,15 @@
       "module": "SEO",
       "en": "Colamo | Golden Wave",
       "ar": "كولامو | Golden Wave",
+      "fr": "Colamo | Golden Wave",
+      "ru": "Colamo | Golden Wave",
       "fields": {
         "path": "drinks/sparkling/colamo",
         "description": {
           "en": "A sparkling cola with a lemon twist.",
-          "ar": "كولا غازية بلمسة من الليمون."
+          "ar": "كولا غازية بلمسة من الليمون.",
+          "fr": "Un cola pétillant avec une touche de citron.",
+          "ru": "Газированный напиток со вкусом колы и ноткой лимона."
         },
         "canonicalPath": "drinks/sparkling/colamo",
         "socialImage": "/media/cut-colamo.webp",
@@ -1863,11 +2650,15 @@
       "module": "SEO",
       "en": "VitaVan | Golden Wave",
       "ar": "فيتافان | Golden Wave",
+      "fr": "VitaVan | Golden Wave",
+      "ru": "VitaVan | Golden Wave",
       "fields": {
         "path": "drinks/sparkling/vitavan",
         "description": {
           "en": "The multivitamin sparkling beverage in the Mivan collection.",
-          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان."
+          "ar": "المشروب الغازي متعدد الفيتامينات ضمن مجموعة ميوان.",
+          "fr": "La boisson pétillante multivitaminée de la collection Mivan.",
+          "ru": "Мультивитаминный газированный напиток коллекции Mivan."
         },
         "canonicalPath": "drinks/sparkling/vitavan",
         "socialImage": "/media/cut-vitavan.webp",
@@ -1880,11 +2671,15 @@
       "module": "SEO",
       "en": "Articles | Golden Wave",
       "ar": "المقالات | Golden Wave",
+      "fr": "Articles | Golden Wave",
+      "ru": "Статьи | Golden Wave",
       "fields": {
         "path": "articles",
         "description": {
           "en": "",
-          "ar": ""
+          "ar": "",
+          "fr": "",
+          "ru": ""
         },
         "canonicalPath": "articles",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1897,11 +2692,15 @@
       "module": "SEO",
       "en": "Malt or sparkling? A guide to the Mivan range | Golden Wave",
       "ar": "مشروبات الشعير أم المشروبات الغازية؟ دليل مجموعة ميوان | Golden Wave",
+      "fr": "Malt ou pétillant ? Guide de la gamme Mivan | Golden Wave",
+      "ru": "Солодовый или газированный? Гид по линейке Mivan | Golden Wave",
       "fields": {
         "path": "articles/malt-and-sparkling-drinks",
         "description": {
           "en": "Start with the flavour you’re looking for, from the grain character of Original Malt to the citrus notes of Limona.",
-          "ar": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا."
+          "ar": "ابدأ بالنكهة التي تفضّلها: من طابع الحبوب في الشعير الأصلي إلى نكهة الليمون في ليمونا.",
+          "fr": "Commencez par la saveur que vous recherchez, du caractère céréalier d’Original Malt aux notes d’agrumes de Limona.",
+          "ru": "Начните с вкуса, который ищете: от зерновых нот Original Malt до цитрусовых нот Limona."
         },
         "canonicalPath": "articles/malt-and-sparkling-drinks",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1914,11 +2713,15 @@
       "module": "SEO",
       "en": "How to serve sparkling drinks | Golden Wave",
       "ar": "كيف تقدّم المشروبات الغازية؟ | Golden Wave",
+      "fr": "Comment servir les boissons pétillantes | Golden Wave",
+      "ru": "Как подавать газированные напитки | Golden Wave",
       "fields": {
         "path": "articles/serving-sparkling-drinks",
         "description": {
           "en": "A chilled drink, a clean glass and a simple garnish are all you need.",
-          "ar": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه."
+          "ar": "مشروب بارد وكأس نظيفة ولمسة بسيطة للتزيين: هذا كل ما تحتاج إليه.",
+          "fr": "Une boisson fraîche, un verre propre et une garniture simple : voilà tout ce qu’il vous faut.",
+          "ru": "Охлаждённый напиток, чистый стакан и простое украшение — вот всё, что вам нужно."
         },
         "canonicalPath": "articles/serving-sparkling-drinks",
         "socialImage": "/media/film-collection.webp",
@@ -1931,11 +2734,15 @@
       "module": "SEO",
       "en": "What to consider when choosing a beverage range | Golden Wave",
       "ar": "ما الذي ينبغي مراعاته عند اختيار مجموعة مشروبات؟ | Golden Wave",
+      "fr": "Les critères à considérer pour choisir une gamme de boissons | Golden Wave",
+      "ru": "Что учитывать при выборе ассортимента напитков | Golden Wave",
       "fields": {
         "path": "articles/beverage-range-for-distributors",
         "description": {
           "en": "For distributors, a short review of flavours, pack formats and storage needs can make the first conversation more useful.",
-          "ar": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع."
+          "ar": "يمكن لمراجعة سريعة للنكهات والعبوات واحتياجات التخزين أن تجعل الحوار الأول مع المورد أكثر فائدة للموزّع.",
+          "fr": "Pour un distributeur, faire rapidement le point sur les saveurs, les formats d’emballage et les besoins de stockage peut rendre le premier échange plus utile.",
+          "ru": "Дистрибьюторам полезно заранее оценить вкусы, форматы упаковки и потребности в хранении — это сделает первый разговор с поставщиком более предметным."
         },
         "canonicalPath": "articles/beverage-range-for-distributors",
         "socialImage": "/media/film-trade.webp",
@@ -1948,11 +2755,15 @@
       "module": "SEO",
       "en": "Gallery | Golden Wave",
       "ar": "معرض الصور | Golden Wave",
+      "fr": "Galerie | Golden Wave",
+      "ru": "Галерея | Golden Wave",
       "fields": {
         "path": "gallery",
         "description": {
           "en": "The Mivan collection in pictures",
-          "ar": "مجموعة ميوان بالصور"
+          "ar": "مجموعة ميوان بالصور",
+          "fr": "La collection Mivan en images",
+          "ru": "Коллекция Mivan в фотографиях"
         },
         "canonicalPath": "gallery",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1965,11 +2776,15 @@
       "module": "SEO",
       "en": "Quality & certificates | Golden Wave",
       "ar": "الجودة والشهادات | Golden Wave",
+      "fr": "Qualité et certificats | Golden Wave",
+      "ru": "Качество и сертификаты | Golden Wave",
       "fields": {
         "path": "quality",
         "description": {
           "en": "For quality documentation, specify the product, packaging and destination market in your request.",
-          "ar": "لطلب وثائق الجودة، حدّد المنتج والعبوة والسوق المستهدفة."
+          "ar": "لطلب وثائق الجودة، حدّد المنتج والعبوة والسوق المستهدفة.",
+          "fr": "Pour toute demande de documents relatifs à la qualité, précisez le produit, son emballage et le marché de destination.",
+          "ru": "Запрашивая документацию о качестве, укажите продукт, формат упаковки и рынок назначения."
         },
         "canonicalPath": "quality",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1982,11 +2797,15 @@
       "module": "SEO",
       "en": "Catalog downloads | Golden Wave",
       "ar": "تحميل الكتالوجات | Golden Wave",
+      "fr": "Téléchargement des catalogues | Golden Wave",
+      "ru": "Скачать каталоги | Golden Wave",
       "fields": {
         "path": "catalogs",
         "description": {
           "en": "Browse the online collection while the downloadable catalog is being prepared.",
-          "ar": "تصفّح المجموعة عبر الإنترنت إلى حين توفر الكتالوج للتحميل."
+          "ar": "تصفّح المجموعة عبر الإنترنت إلى حين توفر الكتالوج للتحميل.",
+          "fr": "Parcourez la collection en ligne pendant la préparation du catalogue téléchargeable.",
+          "ru": "Пока каталог для скачивания готовится, познакомьтесь с коллекцией онлайн."
         },
         "canonicalPath": "catalogs",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -1999,11 +2818,15 @@
       "module": "SEO",
       "en": "Story | Golden Wave",
       "ar": "القصة | Golden Wave",
+      "fr": "Notre histoire | Golden Wave",
+      "ru": "Наша история | Golden Wave",
       "fields": {
         "path": "story",
         "description": {
           "en": "Golden Wave Food Industries LLC introduces the Mivan range of non-alcoholic malt and sparkling beverages.",
-          "ar": "تقدّم شركة الموج الذهبي للصناعات الغذائية مجموعة ميوان من مشروبات الشعير غير الكحولية والمشروبات الغازية."
+          "ar": "تقدّم شركة الموج الذهبي للصناعات الغذائية مجموعة ميوان من مشروبات الشعير غير الكحولية والمشروبات الغازية.",
+          "fr": "Golden Wave Food Industries LLC présente la gamme Mivan de boissons maltées sans alcool et de boissons pétillantes.",
+          "ru": "Golden Wave Food Industries LLC представляет линейку Mivan — безалкогольные солодовые и газированные напитки."
         },
         "canonicalPath": "story",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2016,11 +2839,15 @@
       "module": "SEO",
       "en": "Production | Golden Wave",
       "ar": "الإنتاج | Golden Wave",
+      "fr": "Production | Golden Wave",
+      "ru": "Производство | Golden Wave",
       "fields": {
         "path": "production",
         "description": {
           "en": "A look at beverage production: flavour development, blending, filling and packaging.",
-          "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف."
+          "ar": "نظرة على مراحل إنتاج المشروبات: تطوير النكهة والخلط والتعبئة والتغليف.",
+          "fr": "Un aperçu de la production de boissons : élaboration des saveurs, mélange, remplissage et conditionnement.",
+          "ru": "Обзор производства напитков: разработка вкусов, смешивание, розлив и упаковка."
         },
         "canonicalPath": "production",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2033,11 +2860,15 @@
       "module": "SEO",
       "en": "Trade | Golden Wave",
       "ar": "التعاون التجاري | Golden Wave",
+      "fr": "Commerce | Golden Wave",
+      "ru": "Партнёрам | Golden Wave",
       "fields": {
         "path": "trade",
         "description": {
           "en": "For distributors and trade partners interested in the Mivan range.",
-          "ar": "لموزّعي وشركاء الأعمال المهتمين بمجموعة ميوان."
+          "ar": "لموزّعي وشركاء الأعمال المهتمين بمجموعة ميوان.",
+          "fr": "Pour les distributeurs et partenaires commerciaux intéressés par la gamme Mivan.",
+          "ru": "Для дистрибьюторов и торговых партнёров, заинтересованных в линейке Mivan."
         },
         "canonicalPath": "trade",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2050,11 +2881,15 @@
       "module": "SEO",
       "en": "Contact | Golden Wave",
       "ar": "التواصل | Golden Wave",
+      "fr": "Contact | Golden Wave",
+      "ru": "Контакты | Golden Wave",
       "fields": {
         "path": "contact",
         "description": {
           "en": "For product questions, include the drink name and packaging format.",
-          "ar": "للاستفسارات عن المنتجات، اذكر اسم المشروب ونوع العبوة."
+          "ar": "للاستفسارات عن المنتجات، اذكر اسم المشروب ونوع العبوة.",
+          "fr": "Pour toute question sur un produit, indiquez le nom de la boisson et le format de l’emballage.",
+          "ru": "Если у вас вопрос о продукции, укажите название напитка и формат упаковки."
         },
         "canonicalPath": "contact",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2067,11 +2902,15 @@
       "module": "SEO",
       "en": "Privacy | Golden Wave",
       "ar": "الخصوصية | Golden Wave",
+      "fr": "Confidentialité | Golden Wave",
+      "ru": "Конфиденциальность | Golden Wave",
       "fields": {
         "path": "privacy",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "The inquiry form allows you to contact Golden Wave. Share only information relevant to your inquiry.",
+          "ar": "يتيح لك نموذج الاستفسار التواصل مع الموج الذهبي. شارك المعلومات المتعلقة باستفسارك فقط.",
+          "fr": "Le formulaire de demande vous permet de contacter Golden Wave. Ne communiquez que les informations utiles à votre demande.",
+          "ru": "Форма запроса позволяет связаться с Golden Wave. Предоставляйте только сведения, относящиеся к вашему запросу."
         },
         "canonicalPath": "privacy",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2084,11 +2923,15 @@
       "module": "SEO",
       "en": "Terms | Golden Wave",
       "ar": "الشروط | Golden Wave",
+      "fr": "Conditions | Golden Wave",
+      "ru": "Условия | Golden Wave",
       "fields": {
         "path": "terms",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "This website is for product discovery. Confirm specifications and availability with Golden Wave before making trade decisions.",
+          "ar": "هذا الموقع للتعرّف على المنتجات. تحقّق من المواصفات والتوفر مع الموج الذهبي قبل اتخاذ قرارات تجارية.",
+          "fr": "Ce site permet de découvrir les produits. Avant toute décision commerciale, confirmez les caractéristiques et la disponibilité auprès de Golden Wave.",
+          "ru": "Этот сайт предназначен для знакомства с продукцией. Перед принятием коммерческих решений уточняйте характеристики и наличие у Golden Wave."
         },
         "canonicalPath": "terms",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2101,11 +2944,15 @@
       "module": "SEO",
       "en": "Cookies | Golden Wave",
       "ar": "ملفات تعريف الارتباط | Golden Wave",
+      "fr": "Cookies | Golden Wave",
+      "ru": "Файлы cookie | Golden Wave",
       "fields": {
         "path": "cookies",
         "description": {
-          "en": "",
-          "ar": ""
+          "en": "This website uses essential browser cookies for session and security functionality.",
+          "ar": "يستخدم هذا الموقع ملفات تعريف الارتباط الأساسية للجلسة ووظائف الأمان.",
+          "fr": "Ce site utilise des cookies essentiels du navigateur pour les fonctions de session et de sécurité.",
+          "ru": "На этом сайте используются необходимые файлы cookie браузера для поддержки сеансов и функций безопасности."
         },
         "canonicalPath": "cookies",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2118,11 +2965,15 @@
       "module": "SEO",
       "en": "Sitemap | Golden Wave",
       "ar": "خريطة الموقع | Golden Wave",
+      "fr": "Plan du site | Golden Wave",
+      "ru": "Карта сайта | Golden Wave",
       "fields": {
         "path": "sitemap",
         "description": {
           "en": "",
-          "ar": ""
+          "ar": "",
+          "fr": "",
+          "ru": ""
         },
         "canonicalPath": "sitemap",
         "socialImage": "/media/mivan-original-editorial.webp",
@@ -2135,122 +2986,182 @@
     {
       "path": "/media/cut-colamo.webp",
       "bytes": 33978,
+      "sha256": "5414a5fbeaeeb19b450ddc5c9424af67d873b51b08528daaf88c1a09be23c57a",
       "en": "Colamo",
-      "ar": "كولامو"
+      "ar": "كولامو",
+      "fr": "Colamo",
+      "ru": "Colamo"
     },
     {
       "path": "/media/cut-limona.webp",
       "bytes": 35048,
+      "sha256": "021c49f53152e4cec930b2bb8280b5f02a646e28ed545e79e443fe6ef79063a1",
       "en": "Limona",
-      "ar": "ليمونا"
+      "ar": "ليمونا",
+      "fr": "Limona",
+      "ru": "Limona"
     },
     {
       "path": "/media/cut-menta.webp",
       "bytes": 33854,
+      "sha256": "19013a1d4519e4f12e8c1462fc4845a3ac590e27077a109199c0f951d04c083e",
       "en": "Menta",
-      "ar": "منتا"
+      "ar": "منتا",
+      "fr": "Menta",
+      "ru": "Menta"
     },
     {
       "path": "/media/cut-original.webp",
       "bytes": 78082,
+      "sha256": "61582600646f1ed64609e65716812addc81b4f119ad83b124c371407ea8720f3",
       "en": "Original Malt",
-      "ar": "الشعير الأصلي"
+      "ar": "الشعير الأصلي",
+      "fr": "Original Malt",
+      "ru": "Original Malt"
     },
     {
       "path": "/media/cut-vitavan.webp",
       "bytes": 21744,
+      "sha256": "80247d7877965e5e54e587b21ea2dbd61d8829a3f7a3fd7c91f8cc0cb45dfcfd",
       "en": "VitaVan",
-      "ar": "فيتافان"
+      "ar": "فيتافان",
+      "fr": "VitaVan",
+      "ru": "VitaVan"
     },
     {
       "path": "/media/film-collection-mobile.mp4",
       "bytes": 1816641,
+      "sha256": "843a500723eab0090b8f11372a1f18945bee910cbcb7e56368cdf4a93dcf2f5e",
       "en": "Explore the Mivan collection",
-      "ar": "اكتشف مجموعة ميوان"
+      "ar": "اكتشف مجموعة ميوان",
+      "fr": "Découvrez la collection Mivan",
+      "ru": "Откройте коллекцию Mivan"
     },
     {
       "path": "/media/film-collection-mobile.webp",
       "bytes": 35230,
+      "sha256": "d0d05cef39bd8f654248357b50233b20323a71f5a0f0325e4d51efc1ab3a74d5",
       "en": "Explore the Mivan collection",
-      "ar": "اكتشف مجموعة ميوان"
+      "ar": "اكتشف مجموعة ميوان",
+      "fr": "Découvrez la collection Mivan",
+      "ru": "Откройте коллекцию Mivan"
     },
     {
       "path": "/media/film-collection.mp4",
       "bytes": 4862714,
+      "sha256": "9eff36be290116e45576cba963d353d09efd90d74be0bfe6d93894de60b0d05b",
       "en": "Explore the Mivan collection",
-      "ar": "اكتشف مجموعة ميوان"
+      "ar": "اكتشف مجموعة ميوان",
+      "fr": "Découvrez la collection Mivan",
+      "ru": "Откройте коллекцию Mivan"
     },
     {
       "path": "/media/film-collection.webp",
       "bytes": 62894,
+      "sha256": "3e2a6e2e4616c87f8595724f180c8ca9fdb3e7f245ccbd5b9a21bb4bcd93447b",
       "en": "Explore the Mivan collection",
-      "ar": "اكتشف مجموعة ميوان"
+      "ar": "اكتشف مجموعة ميوان",
+      "fr": "Découvrez la collection Mivan",
+      "ru": "Откройте коллекцию Mivan"
     },
     {
       "path": "/media/film-story-mobile.mp4",
       "bytes": 1584738,
+      "sha256": "bca9438576f11c7fdbeae18d741ec336101ea68bbd0525c694fede8457f4f5b8",
       "en": "Drinks with character",
-      "ar": "مشروبات بطابع مميّز"
+      "ar": "مشروبات بطابع مميّز",
+      "fr": "Des boissons de caractère",
+      "ru": "Напитки с характером"
     },
     {
       "path": "/media/film-story-mobile.webp",
       "bytes": 17288,
+      "sha256": "5a3510cc84f869daa23fd73f4bd383b220233260e8dde6512980369f2fbd158a",
       "en": "Drinks with character",
-      "ar": "مشروبات بطابع مميّز"
+      "ar": "مشروبات بطابع مميّز",
+      "fr": "Des boissons de caractère",
+      "ru": "Напитки с характером"
     },
     {
       "path": "/media/film-story.mp4",
       "bytes": 3780130,
+      "sha256": "e0fcc777df07ca92e9165eba7ef13aa809ae8540e84ba14d5f4c0c6533964253",
       "en": "Drinks with character",
-      "ar": "مشروبات بطابع مميّز"
+      "ar": "مشروبات بطابع مميّز",
+      "fr": "Des boissons de caractère",
+      "ru": "Напитки с характером"
     },
     {
       "path": "/media/film-story.webp",
       "bytes": 39204,
+      "sha256": "adb6bf604cbc1f60d99d0b14b16170a5cb4cbae4ae79bddef94c6be8a5bef39a",
       "en": "Drinks with character",
-      "ar": "مشروبات بطابع مميّز"
+      "ar": "مشروبات بطابع مميّز",
+      "fr": "Des boissons de caractère",
+      "ru": "Напитки с характером"
     },
     {
       "path": "/media/film-trade-mobile.mp4",
       "bytes": 678630,
+      "sha256": "312aeadf93caf4d60be0de0a30541c3f86a03fcd57523d6db7073859a4f9f2c1",
       "en": "Bring Mivan to your market",
-      "ar": "ميوان في أسواقكم"
+      "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке"
     },
     {
       "path": "/media/film-trade-mobile.webp",
       "bytes": 32864,
+      "sha256": "94b108d0fb02517130783ddf2be0c9e49e52e58c80c6d31e49f70ebcd666c6eb",
       "en": "Bring Mivan to your market",
-      "ar": "ميوان في أسواقكم"
+      "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке"
     },
     {
       "path": "/media/film-trade.mp4",
       "bytes": 916674,
+      "sha256": "58109aa50a02b615d53732283bfe2cb90da663ca3af469d54853fdf701d3422c",
       "en": "Bring Mivan to your market",
-      "ar": "ميوان في أسواقكم"
+      "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке"
     },
     {
       "path": "/media/film-trade.webp",
       "bytes": 43502,
+      "sha256": "2c300502a1681893c1a6199b4829f83d5cfced0555fe70f4c2b6074c7df1ee16",
       "en": "Bring Mivan to your market",
-      "ar": "ميوان في أسواقكم"
+      "ar": "ميوان في أسواقكم",
+      "fr": "Introduisez Mivan sur votre marché",
+      "ru": "Представьте Mivan на своём рынке"
     },
     {
       "path": "/media/mivan-citrus-editorial.webp",
       "bytes": 275944,
-      "en": "Drinks",
-      "ar": "المشروبات"
+      "sha256": "573fcec1978ed9267c4970e0992c84ade56c049fc1e7023b7285d97b6a19ae21",
+      "en": "Sparkling drinks",
+      "ar": "المشروبات الغازية",
+      "fr": "Boissons pétillantes",
+      "ru": "Газированные напитки"
     },
     {
       "path": "/media/mivan-crest.webp",
       "bytes": 28202,
+      "sha256": "2a81db780d3a7d747353c91e86dc71d0784480d4c18541a960e7ef124aab6e8b",
       "en": "Golden Wave Food Industries LLC",
-      "ar": "الموج الذهبی للصناعات الغذائیة ش م م"
+      "ar": "الموج الذهبی للصناعات الغذائیة ش م م",
+      "fr": "Golden Wave Food Industries LLC",
+      "ru": "Golden Wave Food Industries LLC"
     },
     {
       "path": "/media/mivan-original-editorial.webp",
       "bytes": 153986,
+      "sha256": "a5a8f71e8665b1d0c26c2cee2cb288e4e67b2bd14a640251fd8ee9a47b3677c5",
       "en": "Malt beverages",
-      "ar": "مشروبات الشعير"
+      "ar": "مشروبات الشعير",
+      "fr": "Boissons maltées",
+      "ru": "Солодовые напитки"
     }
   ]
 }

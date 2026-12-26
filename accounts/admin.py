@@ -69,7 +69,7 @@ class NativeSuperuserOnly:
 class AccountAddForm(BaseUserCreationForm):
     class Meta:
         model = Account
-        fields = ("email", "name_en", "name_ar", "roles", "is_active")
+        fields = ("email", "name_en", "name_ar", "name_fr", "name_ru", "roles", "is_active")
 
     def clean_roles(self):
         roles = self.cleaned_data["roles"]
@@ -81,7 +81,7 @@ class AccountAddForm(BaseUserCreationForm):
 class AccountChangeForm(UserChangeForm):
     class Meta:
         model = Account
-        fields = ("email", "name_en", "name_ar", "roles", "is_active", "password")
+        fields = ("email", "name_en", "name_ar", "name_fr", "name_ru", "roles", "is_active", "password")
 
     def clean_roles(self):
         roles = self.cleaned_data["roles"]
@@ -105,16 +105,16 @@ class AccountAdmin(NativeSuperuserOnly, UserAdmin):
     change_password_form = SafePasswordChangeForm
     ordering = ("email",)
     list_display = ("email", "name_en", "is_active", "is_superuser", "last_login")
-    search_fields = ("email", "name_en", "name_ar")
+    search_fields = ("email","name_en","name_ar","name_fr","name_ru")
     list_filter = ("is_active", "is_superuser", "roles")
     filter_horizontal = ("roles",)
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Account", {"fields": ("name_en", "name_ar", "roles", "is_active")}),
+        ("Account", {"fields": ("name_en", "name_ar", "name_fr", "name_ru", "roles", "is_active")}),
         ("Native administration", {"fields": ("is_staff", "is_superuser", "last_login", "updated_at")}),
     )
     add_fieldsets = (
-        (None, {"classes": ("wide",), "fields": ("email", "password1", "password2", "name_en", "name_ar", "roles", "is_active")}),
+        (None, {"classes": ("wide",), "fields": ("email", "password1", "password2", "name_en", "name_ar", "name_fr", "name_ru", "roles", "is_active")}),
     )
     readonly_fields = ("is_staff", "is_superuser", "last_login", "updated_at")
 
@@ -153,7 +153,7 @@ class RoleAdminForm(forms.ModelForm):
 
     class Meta:
         model = Role
-        fields = ("name", "name_ar", "permissions")
+        fields = ("name", "name_ar", "name_fr", "name_ru", "permissions")
 
     def clean_permissions(self):
         value = self.cleaned_data["permissions"]
@@ -165,8 +165,8 @@ class RoleAdminForm(forms.ModelForm):
 class RoleAdmin(NativeSuperuserOnly, admin.ModelAdmin):
     form = RoleAdminForm
     list_display = ("name", "name_ar", "is_builtin", "updated_at")
-    search_fields = ("name", "name_ar")
-    fields = ("name", "name_ar", "permissions", "is_builtin", "updated_at")
+    search_fields = ("name","name_ar","name_fr","name_ru")
+    fields = ("name", "name_ar", "name_fr", "name_ru", "permissions", "is_builtin", "updated_at")
     readonly_fields = ("is_builtin", "updated_at")
 
     def has_change_permission(self, request, obj=None):

@@ -1,11 +1,13 @@
+import hashlib
 import re
 import tempfile
 import uuid
 from django.conf import settings
 from django.core.files import File
 from django.db import transaction
-from django.http import FileResponse, StreamingHttpResponse, Http404
+from django.http import FileResponse, StreamingHttpResponse, Http404, HttpResponse, HttpResponseNotModified
 from django.shortcuts import get_object_or_404
+from django.utils.http import parse_etags
 from rest_framework import serializers, status
 from rest_framework.parsers import MultiPartParser
 from rest_framework.permissions import BasePermission, AllowAny
@@ -34,16 +36,30 @@ class UploadThrottle(AtomicWindowThrottle):
         return request.user.pk
 
 
+class MediaReadThrottle(AtomicWindowThrottle):
+    """Bounded independent rate for public media/byte ranges through a
+    shared SSR proxy. Never trust a client-supplied forwarding header.
+    """
+    scope = "media_read"
+    namespace = "mivan-media-read"
+
+    def identifier(self, request):
+        return request.META.get("REMOTE_ADDR","unknown")
+
+
 class UploadInput(serializers.Serializer):
     file = serializers.FileField(allow_empty_file=False)
     en = serializers.CharField(min_length=1, max_length=250)
     ar = serializers.CharField(min_length=1, max_length=250)
+    fr = serializers.CharField(required=False, allow_blank=True, max_length=250, default="")
+    ru = serializers.CharField(required=False, allow_blank=True, max_length=250, default="")
 
     def to_internal_value(self, data):
         if not hasattr(data, "getlist"):
             raise serializers.ValidationError("Expected multipart form data.")
-        if set(data.keys()) != set(self.fields.keys()) or any(len(data.getlist(key)) != 1 for key in self.fields):
-            raise serializers.ValidationError("Supply exactly one file, English label and Arabic label.")
+        keys=set(data.keys())
+        if not {"file","en","ar"}<=keys<=set(self.fields.keys()) or any(len(data.getlist(key))!=1 for key in keys):
+            raise serializers.ValidationError("Supply exactly one file, English/Arabic labels and optional French/Russian labels.")
         return super().to_internal_value(data)
 
 
@@ -88,7 +104,7 @@ class UploadView(NoStoreView):
                     )
                     fields = {
                         "mediaId": str(identifier), "storageKey": key, "mime": verified.mime,
-                        "bytes": verified.bytes, "alt": {"en": data["en"], "ar": data["ar"]},
+                        "bytes": verified.bytes, "alt": {l:data[l] for l in ("en","ar","fr","ru")},
                         "derivatives": [], "verified": True, "checksum": verified.checksum,
                     }
                     if verified.width is not None:
@@ -96,7 +112,7 @@ class UploadView(NoStoreView):
                     if verified.duration is not None:
                         fields["duration"] = verified.duration
                     entry = create_entry({
-                        "module": "Media", "en": data["en"], "ar": data["ar"],
+                        "module": "Media", **{l:data[l] for l in ("en","ar","fr","ru")},
                         "fields": fields, "asset": asset,
                     }, actor=request.user, trusted_media=True)
                     media.entry = entry
@@ -142,7 +158,20 @@ def stream_range(storage, key, start, length):
 
 class DownloadView(NoStoreView):
     permission_classes = [AllowAny]
+    throttle_classes = [MediaReadThrottle]
     http_method_names = ["get", "head", "options"]
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        response = super().finalize_response(request, response, *args, **kwargs)
+        # Revalidation is permitted only for an authorized, validated LIVE
+        # public asset. Every private, denied, range-error or throttle response
+        # remains no-store. Never cache a private preview.
+        if getattr(self,"_live_public_etag",None) and response.status_code in (200,206,304):
+            response["Cache-Control"]="public, max-age=0, must-revalidate"
+            response["ETag"]=self._live_public_etag
+            if "Pragma" in response:
+                del response["Pragma"]
+        return response
 
     def get(self, request, pk):
         obj = get_object_or_404(SecureMedia, pk=pk, entry__isnull=False)
@@ -167,13 +196,35 @@ class DownloadView(NoStoreView):
             physical = Path(storage.path(key))
             if physical.is_symlink() or not physical.resolve().is_relative_to(root) or not physical.is_file():
                 raise Http404
-            size = storage.size(key)
+            info = physical.stat()
+            size = info.st_size
         except (OSError, ValueError):
             raise Http404 from None
         if size != obj.byte_size or not size:
             raise Http404
         name = f"media-{obj.pk.hex}.{extension}"
+        if public:
+            # The verified storage key is immutable. Include file identity and
+            # mtime in addition to the verified digest so an on-disk replace
+            # cannot accidentally reuse a previous cache validator.
+            digest=hashlib.sha256(f"{obj.pk}:{obj.checksum}:{size}:{info.st_ino}:{info.st_mtime_ns}".encode()).hexdigest()
+            self._live_public_etag=f'"{digest}"'
+            supplied=parse_etags(request.headers.get("If-None-Match",""))
+            if "*" in supplied or any(tag.removeprefix("W/")==self._live_public_etag for tag in supplied):
+                # Crucially, public-live authorization, scanner and storage
+                # checks already ran above. An unpublished row must never
+                # return 304 to a browser holding an old validator.
+                r=HttpResponseNotModified()
+                r["Content-Security-Policy"]="default-src 'none'; sandbox"
+                r["Cross-Origin-Resource-Policy"]="same-site"
+                r["Accept-Ranges"]="bytes"
+                return r
         range_value = request.headers.get("Range")
+        if_range=request.headers.get("If-Range")
+        if range_value and if_range and if_range != getattr(self,"_live_public_etag",None):
+            # We publish a strong ETag, not Last-Modified; an unknown or
+            # stale validator must receive a complete representation.
+            range_value=None
         if range_value:
             interval = byte_interval(range_value, size)
             if interval is None:
@@ -182,12 +233,15 @@ class DownloadView(NoStoreView):
                 response["Accept-Ranges"] = "bytes"
                 return response
             start, end = interval
-            response = StreamingHttpResponse(stream_range(storage, key, start, end-start+1), status=206, content_type=obj.mime)
+            if request.method=="HEAD":
+                response=HttpResponse(status=206,content_type=obj.mime)
+            else:
+                response = StreamingHttpResponse(stream_range(storage, key, start, end-start+1), status=206, content_type=obj.mime)
             response["Content-Length"] = str(end-start+1)
             response["Content-Range"] = f"bytes {start}-{end}/{size}"
         else:
             try:
-                response = FileResponse(storage.open(key, "rb"), content_type=obj.mime)
+                response = HttpResponse(content_type=obj.mime) if request.method=="HEAD" else FileResponse(storage.open(key, "rb"), content_type=obj.mime)
             except (OSError, ValueError):
                 raise Http404 from None
             response["Content-Length"] = str(size)

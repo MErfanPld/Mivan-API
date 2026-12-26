@@ -8,8 +8,10 @@ from django.db.models import F
 from rest_framework.exceptions import NotFound
 from .models import ContentGeneration, Entry, EntryReference, PublishedEntry
 from .validation import API_MEDIA_RE, Invalid, Conflict, Validator, MEDIA_META, plain
+from .locales import LOCALES, LEGACY_LOCALES, EXTRA_LOCALES, expanded_fields, preserve_omitted_translations
 
-INPUT_KEYS={"module","en","ar","fields","asset"}
+INPUT_KEYS={"module","en","ar","fr","ru","fields","asset"}
+REQUIRED_INPUT_KEYS=INPUT_KEYS-set(EXTRA_LOCALES)
 
 
 def project(entry):
@@ -17,8 +19,8 @@ def project(entry):
     published=isinstance(entry,PublishedEntry)
     return {
         "id":str(entry.entry_id if published else entry.pk),
-        "module":entry.module, "en":entry.en, "ar":entry.ar,
-        "asset":entry.asset, "fields":copy.deepcopy(entry.fields),
+        "module":entry.module, **{lang:getattr(entry,lang) for lang in LOCALES},
+        "asset":entry.asset, "fields":expanded_fields(entry.module,entry.fields),
         "status":"published" if published else entry.status,
         "version":entry.version,
         "updatedAt":entry.updated_at.isoformat(),
@@ -57,7 +59,7 @@ def _shape(data, *, creating):
     if unexpected:
         raise Invalid(sorted(unexpected)[0],"Unsupported or read-only property.")
     if creating:
-        missing=INPUT_KEYS-set(data)
+        missing=REQUIRED_INPUT_KEYS-set(data)
         if missing:
             raise Invalid(sorted(missing)[0],"This field is required.")
     return data.copy()
@@ -76,12 +78,13 @@ def _prepare(data, *, entry=None, publishing=False):
         raise Invalid("module","Module cannot be changed.")
     if not isinstance(module,str):
         raise Invalid("module","Expected a supported module.")
-    en=plain(data.get("en",entry.en if entry else None),"en")
-    ar=plain(data.get("ar",entry.ar if entry else None),"ar")
+    translations={lang:plain(data.get(lang,getattr(entry,lang) if entry else "" if lang in EXTRA_LOCALES else None),lang,blank=lang in EXTRA_LOCALES) for lang in LOCALES}
     fields=data.get("fields",entry.fields if entry else None)
+    if entry and "fields" in data and isinstance(fields,dict):
+        fields=preserve_omitted_translations(fields,entry.fields,module)
     asset=data.get("asset",entry.asset if entry else None)
     val=Validator(module,fields,asset,publishing=publishing,entry=entry).validate()
-    return module,en,ar,val
+    return module,translations,val
 
 
 def _identity_available(module,val,entry=None):
@@ -117,9 +120,9 @@ def create_entry(data,actor=None,*,trusted_media=False,entry_id=None):
     data=_shape(data,creating=True)
     if data["module"]=="Media" and actor is not None and not trusted_media:
         raise Invalid("module","Create media through the validated upload endpoint.")
-    module,en,ar,val=_prepare(data)
+    module,translations,val=_prepare(data)
     _identity_available(module,val)
-    kwargs={"module":module,"en":en,"ar":ar}
+    kwargs={"module":module,**translations}
     if entry_id is not None:
         kwargs["id"]=uuid.UUID(str(entry_id))
     return _save(Entry(**kwargs),val)
@@ -129,6 +132,11 @@ def create_entry(data,actor=None,*,trusted_media=False,entry_id=None):
 def update_entry(pk,data,actor=None):
     _mutation_lock()
     entry=_entry(pk)
+    # Optional optimistic version for backward-compatible Studio clients;
+    # checked under the same row/global mutation lock.
+    if isinstance(data,dict) and "version" in data:
+        data=data.copy()
+        _check_version(entry,data.pop("version"))
     data=_shape(data,creating=False)
     if entry.module=="Media":
         if "asset" in data and data["asset"]!=entry.asset:
@@ -140,7 +148,7 @@ def update_entry(pk,data,actor=None):
             for k in MEDIA_META:
                 if data["fields"].get(k)!=entry.fields.get(k) or ((k in data["fields"]) != (k in entry.fields)):
                     raise Invalid("fields."+k,"Validated upload metadata is immutable.")
-    module,en,ar,val=_prepare(data,entry=entry)
+    module,translations,val=_prepare(data,entry=entry)
     identity_changed=(entry.path,entry.slug,entry.group)!=(val.path,val.slug,val.group)
     if identity_changed and (
         EntryReference.objects.filter(target=entry).exclude(source=entry).exists()
@@ -148,7 +156,8 @@ def update_entry(pk,data,actor=None):
     ):
         raise Conflict("Path/slug/group cannot change while this entry is live or referenced.")
     _identity_available(module,val,entry)
-    entry.en,entry.ar=en,ar
+    for lang,text in translations.items():
+        setattr(entry,lang,text)
     entry.version+=1
     entry.status="draft"
     return _save(entry,val)
@@ -178,8 +187,8 @@ def _verify_media(entry,val):
         raise Conflict("Validated media duration does not match upload.","fields.duration")
     if uploaded.mime not in {"image/jpeg","image/png","image/webp","application/pdf","video/mp4"}:
         raise Conflict("Unsupported media MIME type.","asset")
-    if set(val.f.get("alt",{}))!={"en","ar"}:
-        raise Conflict("Bilingual alternatives are required.","fields.alt")
+    if not all(val.f.get("alt",{}).get(l) for l in LEGACY_LOCALES):
+        raise Conflict("English and Arabic alternatives are required.","fields.alt")
     from pathlib import Path
     root=Path(settings.PRIVATE_MEDIA_ROOT).resolve()
     stored=(root/uploaded.storage_key).resolve()
@@ -245,7 +254,7 @@ def _published_requirements(entry,val,snaps):
         if not all(f.get("description",{}).get(l) for l in ("en","ar")):missing("description")
     if module in ("Certificates","Catalogs"):
         if not f.get("approved"):missing("approved","Document must be explicitly approved.")
-        if f.get("language") not in ("en","ar"):missing("language")
+        if f.get("language") not in LOCALES:missing("language")
         pdf_ids={pk for pk,field in val.refs if field in {"fields.pdf","asset"}}
         if not pdf_ids or not all(snaps[p].module=="Media" and snaps[p].fields.get("mime")=="application/pdf" for p in pdf_ids):
             missing("pdf","Publish a verified PDF first.")
@@ -299,7 +308,7 @@ def publish_entry(pk,version,actor=None):
     _mutation_lock()
     entry=_entry(pk)
     _check_version(entry,version)
-    _,_,_,val=_prepare({},entry=entry,publishing=True)
+    _,_,val=_prepare({},entry=entry,publishing=True)
     _identity_available(entry.module,val,entry)
     snaps=_published_dependencies(val)
     _published_requirements(entry,val,snaps)
@@ -308,7 +317,7 @@ def publish_entry(pk,version,actor=None):
     _save(entry,val)
     PublishedEntry.objects.filter(entry=entry,is_live=True).update(is_live=False)
     PublishedEntry.objects.create(
-        entry=entry,module=entry.module,en=entry.en,ar=entry.ar,
+        entry=entry,module=entry.module,**{lang:getattr(entry,lang) for lang in LOCALES},
         fields=_public_fields(entry.module,val.f),asset=val.asset,path=val.path,slug=val.slug,
         group=val.group,version=entry.version,is_live=True,
     )

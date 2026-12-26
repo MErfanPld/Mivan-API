@@ -118,7 +118,7 @@ REST_FRAMEWORK={
     "DEFAULT_AUTHENTICATION_CLASSES":["accounts.authentication.SessionAuthentication401"],
     "DEFAULT_PERMISSION_CLASSES":["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_THROTTLE_CLASSES":["rest_framework.throttling.AnonRateThrottle","rest_framework.throttling.UserRateThrottle"],
-    "DEFAULT_THROTTLE_RATES":{"anon":"120/min","user":"300/min","login":"10/min","inquiry":"5/hour","upload":"20/hour"},
+    "DEFAULT_THROTTLE_RATES":{"anon":"120/min","user":"300/min","login":"10/min","inquiry":"5/hour","upload":"20/hour","public_content":os.getenv("MIVAN_PUBLIC_CONTENT_RATE","1200/min"),"media_read":os.getenv("MIVAN_MEDIA_READ_RATE","2400/min")},
     "NUM_PROXIES":int(os.getenv("DRF_NUM_PROXIES","0")),
     "DEFAULT_RENDERER_CLASSES":["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES":["rest_framework.parsers.JSONParser"],

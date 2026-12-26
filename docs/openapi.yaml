@@ -2,7 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Golden Wave / MIVAN DRF",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "description": " Four-locale editorial content (en/ar/fr/ru); missing FR/RU is explicitly blank. Existing EN/AR clients compatible."
   },
   "servers": [
     {
@@ -368,7 +369,18 @@
             "name": "ordering",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "enum": [
+                "en",
+                "ar",
+                "fr",
+                "ru",
+                "-en",
+                "-ar",
+                "-fr",
+                "-ru",
+                "-updatedAt"
+              ]
             }
           },
           {
@@ -378,7 +390,9 @@
               "type": "string",
               "enum": [
                 "en",
-                "ar"
+                "ar",
+                "fr",
+                "ru"
               ]
             }
           },
@@ -630,7 +644,18 @@
             "name": "ordering",
             "schema": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "enum": [
+                "en",
+                "ar",
+                "fr",
+                "ru",
+                "-en",
+                "-ar",
+                "-fr",
+                "-ru",
+                "-updatedAt"
+              ]
             }
           },
           {
@@ -933,7 +958,7 @@
       },
       "patch": {
         "summary": "Update Entry",
-        "description": "Studio · module.change",
+        "description": "Studio · module.change Optional optimistic version and four locale fields; omitted translations preserved.",
         "security": [
           {
             "session": []
@@ -1071,6 +1096,19 @@
                   "asset": {
                     "type": "string",
                     "description": "Media path or empty string"
+                  },
+                  "fr": {
+                    "type": "string",
+                    "description": "Optional translated label; blank explicitly clears it."
+                  },
+                  "ru": {
+                    "type": "string",
+                    "description": "Optional translated label; blank explicitly clears it."
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Optional optimistic current version. A stale revision returns 409."
                   }
                 },
                 "minProperties": 1
@@ -1224,6 +1262,19 @@
             "schema": {
               "type": "string",
               "minLength": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ar",
+                "fr",
+                "ru"
+              ]
             }
           }
         ],
@@ -2259,6 +2310,14 @@
           "asset": {
             "type": "string",
             "description": "Media path or empty string"
+          },
+          "fr": {
+            "type": "string",
+            "description": "Optional translated label; blank means unavailable."
+          },
+          "ru": {
+            "type": "string",
+            "description": "Optional translated label; blank means unavailable."
           }
         },
         "required": [
@@ -2332,6 +2391,14 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "fr": {
+            "type": "string",
+            "description": "Optional translated label; blank means unavailable."
+          },
+          "ru": {
+            "type": "string",
+            "description": "Optional translated label; blank means unavailable."
           }
         },
         "required": [
@@ -2343,7 +2410,9 @@
           "id",
           "status",
           "version",
-          "updatedAt"
+          "updatedAt",
+          "fr",
+          "ru"
         ]
       },
       "InquiryInput": {
@@ -2370,7 +2439,9 @@
             "type": "string",
             "enum": [
               "en",
-              "ar"
+              "ar",
+              "fr",
+              "ru"
             ]
           },
           "message": {
@@ -2411,7 +2482,9 @@
             "type": "string",
             "enum": [
               "en",
-              "ar"
+              "ar",
+              "fr",
+              "ru"
             ]
           },
           "message": {
@@ -2528,6 +2601,16 @@
           "ar": {
             "type": "string",
             "minLength": 1
+          },
+          "fr": {
+            "type": "string",
+            "description": "Optional translated label; blank means unavailable.",
+            "maxLength": 250
+          },
+          "ru": {
+            "type": "string",
+            "description": "Optional translated label; blank means unavailable.",
+            "maxLength": 250
           }
         },
         "required": [

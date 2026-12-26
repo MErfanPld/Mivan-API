@@ -13,6 +13,8 @@ class Inquiry(models.Model):
     class Language(models.TextChoices):
         EN = "en"
         AR = "ar"
+        FR = "fr"
+        RU = "ru"
 
     class Status(models.TextChoices):
         NEW = "new"
@@ -39,7 +41,7 @@ class Inquiry(models.Model):
         indexes = [models.Index(fields=["status", "-created_at"]), models.Index(fields=["topic", "-created_at"])]
         constraints = [
             models.CheckConstraint(condition=models.Q(topic__in=["contact","trade","distribution"]), name="inquiry_valid_topic"),
-            models.CheckConstraint(condition=models.Q(language__in=["en","ar"]), name="inquiry_valid_language"),
+            models.CheckConstraint(condition=models.Q(language__in=["en","ar","fr","ru"]), name="inquiry_valid_language"),
             models.CheckConstraint(condition=models.Q(status__in=["new","assigned","closed"]), name="inquiry_valid_status"),
         ]
 

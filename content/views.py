@@ -8,11 +8,13 @@ from django.db.models import Q, Exists, OuterRef
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
+from inquiries.throttle import AtomicWindowThrottle
 from rest_framework.exceptions import PermissionDenied,NotFound
 from accounts.permissions import has_grant
 from .models import Entry, PublishedEntry, PUBLIC_MODULES
 from .services import create_entry,update_entry,delete_entry,publish_entry,unpublish_entry,project,public_generation
 from .validation import Invalid,path_value,slug
+from .locales import LOCALES
 
 
 ACCOUNT_MODULES={"Users","Roles"}
@@ -47,8 +49,8 @@ def query(request,*,public):
             raise Invalid(name,"Out-of-range page or page size.") from None
         return value
     q={"page":integer("page",1),"page_size":integer("page_size",8,100),"ordering":params.get("ordering","-updatedAt")}
-    if q["ordering"] not in ("en","-en","-updatedAt"):
-        raise Invalid("ordering","Expected en, -en or -updatedAt.")
+    if q["ordering"] not in {"-updatedAt",*[l for l in LOCALES],*["-"+l for l in LOCALES]}:
+        raise Invalid("ordering","Expected a locale (en, ar, fr, ru), its descending form or -updatedAt.")
     if "module" in params:
         q["module"]=params["module"]
         if q["module"] not in set(PUBLIC_MODULES)|(set() if public else ACCOUNT_MODULES):
@@ -60,8 +62,8 @@ def query(request,*,public):
         q["search"]=value
     if public:
         q["language"]=params.get("language","en")
-        if q["language"] not in ("en","ar"):
-            raise Invalid("language","Expected en or ar.")
+        if q["language"] not in LOCALES:
+            raise Invalid("language","Expected en, ar, fr or ru.")
         if "path" in params:q["path"]=path_value(params["path"],"path")
         if "slug" in params:q["slug"]=slug(params["slug"],"slug")
         if "group" in params:
@@ -99,8 +101,8 @@ def result_list(q,*,public,include_settings=True):
         qs=qs.filter(group=group) if group is not None else qs
     if "search" in q:
         value=q["search"]
-        qs=qs.filter(Q(en__icontains=value)|Q(ar__icontains=value))
-    order={"en":"en","-en":"-en","-updatedAt":"-updated_at"}[q["ordering"]]
+        qs=qs.filter(Q(en__icontains=value)|Q(ar__icontains=value)|Q(fr__icontains=value)|Q(ru__icontains=value))
+    order="-updated_at" if q["ordering"]=="-updatedAt" else q["ordering"]
     qs=qs.order_by(order,"entry_id" if public else "id")
     count=qs.count()
     start=(q["page"]-1)*q["page_size"]
@@ -108,17 +110,28 @@ def result_list(q,*,public,include_settings=True):
     return {"count":count,"results":[project(row) for row in qs[start:start+q["page_size"]]]}
 
 
+class PublicContentThrottle(AtomicWindowThrottle):
+    """High-capacity read-only feed for server-rendered frontends. Never key
+    on a client-supplied forwarding header. Keep all write limits unchanged."""
+    scope="public_content"
+    namespace="mivan-public-content"
+
+    def identifier(self,request):
+        return request.META.get("REMOTE_ADDR","unknown")
+
+
 class PublicContent(APIView):
     permission_classes=[AllowAny]
     authentication_classes=[]
+    throttle_classes=[PublicContentThrottle]
     def get(self,request):
         q=query(request,public=True)
         # Shared DB generation changes atomically with the live snapshot. Cached old
         # generations cannot be used after publish/unpublish, even across workers.
         generation=public_generation()
         digest=hashlib.sha256(json.dumps(q,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-        key=f"content-public-v1:{generation}:{digest}"
-        tag=f'"{generation}-{digest}"'
+        key=f"content-public-v2:{generation}:{digest}"
+        tag=f'"v2-{generation}-{digest}"'
         headers={"ETag":tag,"Cache-Control":"public, max-age=0, must-revalidate"}
         validators=[x.strip().removeprefix("W/") for x in request.headers.get("If-None-Match","").split(",")]
         if tag in validators or "*" in validators:

@@ -76,7 +76,7 @@ class AdminInquiryList(NoStoreView):
         if ordering not in allowed_order:
             raise ValidationError({"ordering": ["Unsupported ordering."]})
         query = Inquiry.objects.all()
-        for field, choices in [("status", Inquiry.Status.values), ("topic", Inquiry.Topic.values)]:
+        for field, choices in [("status", Inquiry.Status.values), ("topic", Inquiry.Topic.values), ("language", Inquiry.Language.values)]:
             if field in params:
                 value = params[field]
                 if value not in choices:

@@ -13,10 +13,10 @@ class ReadOnlyContent(admin.ModelAdmin):
 class EntryAdmin(ReadOnlyContent):
     list_display=("module","en","status","version","updated_at")
     list_filter=("module","status")
-    search_fields=("en","ar","slug","path")
+    search_fields=("en","ar","fr","ru","slug","path")
 
 @admin.register(PublishedEntry)
 class PublishedEntryAdmin(ReadOnlyContent):
     list_display=("module","en","version","is_live","updated_at")
     list_filter=("module","is_live")
-    search_fields=("en","ar","slug","path")
+    search_fields=("en","ar","fr","ru","slug","path")

@@ -8,6 +8,7 @@ from django.http import HttpResponse, JsonResponse, HttpResponseNotModified
 from django.views.decorators.http import require_safe
 from django.utils.http import parse_etags
 import json
+from content.locales import LOCALES, LEGACY_LOCALES, EXTRA_LOCALES, is_translation_map
 
 SITEMAP_NS="http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML_NS="http://www.w3.org/1999/xhtml"
@@ -20,22 +21,62 @@ def route(l,path):
 def localized(value,lang,fallback=""):
     if isinstance(value,dict):
         x=value.get(lang)
-        return x if isinstance(x,str) else fallback
+        return x if isinstance(x,str) and x.strip() else fallback
     return value if isinstance(value,str) else fallback
+
+def _translated(value, lang):
+    """Do not list an English fallback as a French/Russian search result."""
+    if isinstance(value,dict):
+        if is_translation_map(value):
+            if isinstance(value["en"],str):
+                return not (value["en"] or value["ar"]) or bool(isinstance(value.get(lang),str) and value[lang].strip())
+            # Other structured locale content has its own completeness checks.
+        return all(_translated(v,lang) for v in value.values())
+    if isinstance(value,list):
+        return all(_translated(v,lang) for v in value)
+    return True
+
+
+def _entry_translated(entry,lang):
+    fields=entry.fields
+    if not getattr(entry,lang).strip() or not _translated(fields,lang):
+        return False
+    if entry.module=="Videos" and "en" in fields:
+        values=fields.get(lang)
+        return bool(isinstance(values,list) and len(values)==3 and all(isinstance(v,str) and v.strip() for v in values))
+    if entry.module=="Articles" and "en" in fields:
+        values=fields.get(lang,{})
+        return bool(isinstance(values,dict) and all(values.get(k) for k in ("topic","title","intro","sections"))
+                    and all(isinstance(pair,list) and len(pair)==2 and all(isinstance(v,str) and v.strip() for v in pair) for pair in values["sections"]))
+    return True
+
 
 def manifest():
     from content.models import PublishedEntry
     from content.services import public_generation
     generation=public_generation()
     sitekey=sha256(settings.SITE_URL.encode()).hexdigest()[:10]
-    key=f"seo-manifest:{generation}:{sitekey}"
+    key=f"seo-manifest-v2:{generation}:{sitekey}"
     result=cache.get(key)
     if result is not None:
         return result
-    snapshots=list(PublishedEntry.objects.filter(is_live=True,module__in=["Pages","SEO","Media"]).order_by("module","path","entry_id"))
+    localized_modules={"Sections","Products","Categories","Articles","Videos","Banners","Sliders","Factory","Production"}
+    snapshots=list(PublishedEntry.objects.filter(is_live=True,module__in={"Pages","SEO","Media"}|localized_modules).order_by("module","path","entry_id"))
     pages={x.path:x for x in snapshots if x.module=="Pages"}
     meta={x.path:x for x in snapshots if x.module=="SEO"}
     media_urls={str(x.entry_id):x.asset for x in snapshots if x.module=="Media"}
+    by_path={}
+    for entry in snapshots:
+        if entry.module in localized_modules:
+            by_path.setdefault(entry.path,[]).append(entry)
+    available={}
+    for path,p in pages.items():
+        s=meta.get(path)
+        langset=set(LEGACY_LOCALES)
+        for lang in EXTRA_LOCALES:
+            if _entry_translated(p,lang) and (not s or _entry_translated(s,lang)) and all(_entry_translated(e,lang) for e in by_path.get(path,[])):
+                langset.add(lang)
+        available[path]=langset
     result=[]
     for path,p in sorted(pages.items()):
         s=meta.get(path)
@@ -50,16 +91,22 @@ def manifest():
         lastmod=max(p.updated_at,s.updated_at) if s else p.updated_at
         modified=lastmod.astimezone(timezone.utc).isoformat().replace("+00:00","Z")
         entries={}
-        for lang in ("en","ar"):
-            title=localized(fields.get("title"),lang,getattr(s,lang) if s else getattr(p,lang))
-            description=localized(fields.get("description"),lang,localized(pf.get("description"),lang))
+        canonical_langs=available.get(canonical,set(LEGACY_LOCALES))
+        for lang in LOCALES:
+            translated=lang in available[path] and lang in canonical_langs
+            display_lang=lang if translated else "en"
+            title=localized(fields.get("title"),display_lang,getattr(s,display_lang) if s else getattr(p,display_lang))
+            description=localized(fields.get("description"),display_lang,localized(pf.get("description"),display_lang))
             image=fields.get("socialImage") or (s.asset if s else "") or p.asset or ""
             if isinstance(image,str) and image in media_urls: image=media_urls[image]
             image=settings.API_BASE_URL+image if isinstance(image,str) and image.startswith("/api/v1/media/") else ""
-            entries[lang]={"url":route(lang,path),"canonical":route(lang,canonical),"title":title,
-                "description":description,"socialImage":image}
+            entries[lang]={"url":route(lang,path),"canonical":route(lang if translated else "en",canonical),"title":title,
+                "description":description,"socialImage":image,"translated":translated,
+                "fallbackLanguage":None if translated else "en","indexable":bool(indexable and translated)}
+        alternates={lang:route(lang,canonical) for lang in LOCALES if lang in canonical_langs}
+        alternates["x-default"]=route("en",canonical)
         result.append({"path":path,"indexable":indexable,"lastModified":modified,
-            "alternates":{"en":route("en",canonical),"ar":route("ar",canonical),"x-default":route("en",canonical)},
+            "alternates":alternates,
             "robots":{"index":indexable,"follow":fields.get("robots",{}).get("follow",True)},"languages":entries})
     value={"site":settings.SITE_URL,"generation":generation,"pages":result}
     cache.set(key,value,900)
@@ -89,7 +136,9 @@ def seo_sitemap(request):
     for page in manifest()["pages"]:
         if not page["indexable"]:
             continue
-        for lang in ("en","ar"):
+        for lang in LOCALES:
+            if not page["languages"][lang]["indexable"]:
+                continue
             node=ET.SubElement(root,f"{{{SITEMAP_NS}}}url")
             ET.SubElement(node,f"{{{SITEMAP_NS}}}loc").text=page["languages"][lang]["url"]
             ET.SubElement(node,f"{{{SITEMAP_NS}}}lastmod").text=page["lastModified"]
