@@ -72,8 +72,8 @@ def query(request,*,public):
             try:q["group"]=str(uuid.UUID(val))
             except (ValueError,TypeError):q["group"]=slug(val,"group")
     elif "status" in params:
-        if params["status"] not in ("draft","published"):
-            raise Invalid("status","Expected draft or published.")
+        if params["status"] not in ("draft","published","archived"):
+            raise Invalid("status","Expected draft, published or archived.")
         q["status"]=params["status"]
     return q
 
@@ -88,8 +88,9 @@ def result_list(q,*,public,include_settings=True):
         # the public feed until the Page itself is explicitly published.
         live_parent=PublishedEntry.objects.filter(is_live=True,module="Pages",path=OuterRef("path"))
         qs=qs.alias(has_live_parent=Exists(live_parent)).filter(~Q(module="Sections")|Q(has_live_parent=True))
-    elif not include_settings:
-        qs=qs.exclude(module="Settings")
+    else:
+        if q.get("status") is None:qs=qs.exclude(status="archived")
+        if not include_settings:qs=qs.exclude(module="Settings")
     for k in ("module","path","slug","status"):
         if k in q:qs=qs.filter(**{k:q[k]})
     if public and "path" in q:

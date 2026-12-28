@@ -328,6 +328,7 @@ def publish_entry(pk,version,actor=None):
     _mutation_lock()
     entry=_entry(pk)
     _check_version(entry,version)
+    if entry.status=="archived":raise Conflict("Restore archived content to a draft before publishing.")
     _,_,val=_prepare({},entry=entry,publishing=True)
     _identity_available(entry.module,val,entry)
     snaps=_published_dependencies(val)

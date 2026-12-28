@@ -26,7 +26,7 @@ class Entry(models.Model):
     path = models.CharField(max_length=255, blank=True, default="")
     slug = models.CharField(max_length=128, blank=True, default="")
     group = models.CharField(max_length=128, blank=True, default="")
-    status = models.CharField(max_length=10, choices=[("draft", "draft"), ("published", "published")], default="draft")
+    status = models.CharField(max_length=10, choices=[("draft", "draft"), ("published", "published"), ("archived", "archived")], default="draft")
     version = models.PositiveBigIntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
