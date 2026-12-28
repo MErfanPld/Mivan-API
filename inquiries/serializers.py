@@ -26,16 +26,71 @@ def safe_text(value, *, multiline=False):
     return value
 
 
+class PublicTradeDetails(StrictSerializerMixin, serializers.Serializer):
+    companyName = serializers.CharField(min_length=1, max_length=160)
+    position = serializers.CharField(min_length=1, max_length=100)
+    countryMarket = serializers.CharField(min_length=1, max_length=100)
+    businessType = serializers.CharField(min_length=1, max_length=120)
+    phoneNumber = serializers.CharField(min_length=3, max_length=40)
+    estimatedOrderQuantity = serializers.CharField(min_length=1, max_length=100)
+    productId = serializers.UUIDField()
+    skuId = serializers.UUIDField()
+
+    def to_internal_value(self, data):
+        if not isinstance(data, dict):
+            raise serializers.ValidationError("Expected an object.")
+        if any(not isinstance(value, str) for value in data.values()):
+            raise serializers.ValidationError("All fields must be strings.")
+        return super().to_internal_value(data)
+
+    def validate(self, attrs):
+        from content.catalog import visible_catalog_ids
+        from content.models import PublishedEntry
+
+        for key in ("companyName", "position", "countryMarket", "businessType", "phoneNumber", "estimatedOrderQuantity"):
+            attrs[key] = safe_text(attrs[key])
+        phone = attrs["phoneNumber"]
+        if sum(ch.isdecimal() for ch in phone) < 3 or any(
+            not ch.isdecimal() and ch not in "+-(). /" for ch in phone
+        ):
+            raise serializers.ValidationError({"phoneNumber": ["Enter a valid telephone number."]})
+        product_id, sku_id = (str(attrs[k]) for k in ("productId", "skuId"))
+        records = {
+            str(row.entry_id): row for row in PublishedEntry.objects.filter(
+                is_live=True, entry_id__in=[product_id, sku_id],
+                module__in=["CatalogProducts", "CatalogSKUs"],
+            )
+        }
+        product, sku = records.get(product_id), records.get(sku_id)
+        visible = visible_catalog_ids()
+        if (not product or product.module != "CatalogProducts" or not sku or
+            sku.module != "CatalogSKUs" or sku.fields.get("product") != product_id or
+            not {product_id, sku_id} <= visible or
+            product.fields.get("modules", {}).get("enquiry") == "hide" or
+            sku.fields.get("modules", {}).get("enquiry") == "hide"):
+            raise serializers.ValidationError({"skuId": ["Choose a currently available product and packaging."]})
+        # The inquiry is a historical receipt, not a mutable or client supplied product reference.
+        # Keep names in all four locales and the approved packaging / volume at time of collection.
+        attrs.update(productId=product_id, skuId=sku_id,
+            productName={lang: getattr(product, lang) for lang in Inquiry.Language.values},
+            skuName={lang: getattr(sku, lang) for lang in Inquiry.Language.values},
+            skuCode=sku.slug, packaging=sku.fields.get("packaging", {}),
+            volume=sku.fields.get("volume"),
+        )
+        return attrs
+
+
 class PublicInquirySerializer(StrictSerializerMixin, serializers.ModelSerializer):
     name = serializers.CharField(min_length=1, max_length=90)
     email = serializers.EmailField(max_length=254)
     topic = serializers.ChoiceField(choices=Inquiry.Topic.choices)
     language = serializers.ChoiceField(choices=Inquiry.Language.choices)
     message = serializers.CharField(min_length=5, max_length=2000)
+    tradeDetails = PublicTradeDetails(source="trade_details", required=False)
 
     class Meta:
         model = Inquiry
-        fields = ["name", "email", "topic", "language", "message"]
+        fields = ["name", "email", "topic", "language", "message", "tradeDetails"]
 
     def to_internal_value(self, data):
         if hasattr(data, "items"):
@@ -43,6 +98,11 @@ class PublicInquirySerializer(StrictSerializerMixin, serializers.ModelSerializer
                 if key in {"name", "email", "topic", "language", "message", "notes", "status"} and not isinstance(value, str):
                     raise serializers.ValidationError({key: ["Expected a string."]})
         return super().to_internal_value(data)
+
+    def validate(self, attrs):
+        if "trade_details" in attrs and attrs.get("topic") != Inquiry.Topic.TRADE:
+            raise serializers.ValidationError({"tradeDetails": ["Available for trade enquiries only."]})
+        return attrs
 
     def validate_name(self, value):
         return safe_text(value)
@@ -55,6 +115,7 @@ class PublicInquirySerializer(StrictSerializerMixin, serializers.ModelSerializer
 
 
 class AdminInquirySerializer(PublicInquirySerializer):
+    tradeDetails = serializers.JSONField(source="trade_details", read_only=True)
     id = serializers.UUIDField(read_only=True)
     status = serializers.ChoiceField(choices=Inquiry.Status.choices, required=False)
     notes = serializers.CharField(max_length=5000, allow_blank=True, required=False)
@@ -79,6 +140,8 @@ class AdminInquirySerializer(PublicInquirySerializer):
         return value
 
     def validate(self, attrs):
+        if self.instance is not None and self.instance.trade_details and attrs.get("topic", self.instance.topic) != Inquiry.Topic.TRADE:
+            raise serializers.ValidationError({"topic": ["Structured trade enquiries cannot change topic."]})
         if self.instance is not None and not attrs:
             raise serializers.ValidationError("Supply at least one editable field.")
         if "assignee" in attrs and "status" not in attrs:

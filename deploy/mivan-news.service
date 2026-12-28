@@ -1,0 +1,10 @@
+[Unit]
+Description=Publish approved and due MIVAN news
+After=postgresql.service redis-server.service
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/mivan-api
+EnvironmentFile=/etc/mivan/backend.env
+ExecStart=/var/www/mivan-api/.venv/bin/python manage.py publish_scheduled_news

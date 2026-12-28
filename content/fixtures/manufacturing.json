@@ -1,0 +1,106 @@
+{
+  "source": "MIVAN_Manufacturing_and_Technology_AR.pdf; EN/FR/RU draft translations, English source not supplied",
+  "pages": {
+    "manufacturing-technology": {
+      "title": {
+        "en": "Manufacturing & Technology",
+        "ar": "التصنيع والتكنولوجيا",
+        "fr": "Fabrication et technologie",
+        "ru": "Производство и технологии"
+      },
+      "description": {
+        "en": "Advanced manufacturing, production automation, research and development, laboratories and global market capabilities.",
+        "ar": "التصنيع المتقدم والأتمتة الصناعية والبحث والتطوير والمختبرات والقدرات للأسواق العالمية.",
+        "fr": "Fabrication avancée, automatisation industrielle, recherche, laboratoires et capacités mondiales.",
+        "ru": "Передовое производство, автоматизация, исследования, лаборатории и возможности для мировых рынков."
+      },
+      "sections": [
+        {
+          "heading": {
+            "en": "Advanced Manufacturing Driven by Technology and Engineering",
+            "ar": "التصنيع المتقدم القائم على التكنولوجيا والهندسة",
+            "fr": "Fabrication avancée portée par la technologie et l’ingénierie",
+            "ru": "Передовое производство на основе технологий и инженерии"
+          },
+          "body": {
+            "en": "MIVAN's beverage manufacturing facility in the Sultanate of Oman combines integrated process engineering, industrial automation and modern production technologies within an industrial system that employs advanced manufacturing technologies.\n\nOur manufacturing infrastructure is designed for operational precision, production consistency and flexibility, while supporting the development of innovative beverages for domestic and international markets.",
+            "ar": "تجمع منشأة ميوان لتصنيع المشروبات في سلطنة عُمان بين هندسة العمليات المتكاملة والأتمتة الصناعية وتقنيات الإنتاج الحديثة، ضمن منظومة صناعية توظّف التقنيات التصنيعية المتقدمة.\n\nصُممت بنيتنا التحتية التصنيعية لتحقيق الدقة التشغيلية واتساق الإنتاج والمرونة، مع دعم تطوير مشروبات مبتكرة للأسواق المحلية والدولية.",
+            "fr": "L’usine de fabrication de boissons MIVAN, au Sultanat d’Oman, associe l’ingénierie intégrée des procédés, l’automatisation industrielle et les technologies modernes de production dans un système industriel qui met en œuvre des technologies de fabrication avancées.\n\nNotre infrastructure est conçue pour la précision opérationnelle, la régularité de la production et la flexibilité, tout en soutenant le développement de boissons innovantes pour les marchés locaux et internationaux.",
+            "ru": "Предприятие MIVAN по производству напитков в Султанате Оман объединяет комплексное проектирование технологических процессов, промышленную автоматизацию и современные производственные технологии в единой системе, использующей передовые методы производства.\n\nНаша производственная инфраструктура рассчитана на точность операций, стабильность производства и гибкость, а также поддерживает разработку инновационных напитков для местных и международных рынков."
+          }
+        },
+        {
+          "heading": {
+            "en": "Production Technology & Industrial Automation",
+            "ar": "تكنولوجيا الإنتاج والأتمتة الصناعية",
+            "fr": "Technologie de production et automatisation industrielle",
+            "ru": "Производственные технологии и промышленная автоматизация"
+          },
+          "body": {
+            "en": "Advanced automated production lines for bottled and canned beverages, supported by sophisticated process control systems, form the cornerstone of MIVAN's manufacturing capabilities.\n\nOur manufacturing infrastructure integrates beverage formulation engineering and development with advanced automated water treatment, carbonation and pasteurisation systems in a coherent, integrated production environment.\n\nPrecise control and monitoring of key production parameters contribute to process stability, product uniformity and consistent quality on an industrial scale.",
+            "ar": "تشكّل خطوط الإنتاج المتقدمة والمؤتمتة للمشروبات المعبأة في الزجاجات والعلب، والمدعومة بأنظمة متطورة للتحكم في العمليات، الركيزة الأساسية لقدرات ميوان التصنيعية.\n\nتدمج بنيتنا التحتية التصنيعية هندسة تركيبات المشروبات وتطويرها مع الأنظمة المتقدمة والمؤتمتة لمعالجة المياه والكربنة والبسترة، ضمن بيئة إنتاجية متناسقة ومتكاملة.\n\nيسهم التحكم الدقيق في معايير الإنتاج الرئيسية ومراقبتها في تحقيق استقرار العمليات وتجانس المنتجات وثبات الجودة على نطاق صناعي.",
+            "fr": "Des lignes de production automatisées et avancées de boissons en bouteilles et en canettes, soutenues par des systèmes évolués de contrôle des procédés, constituent le pilier des capacités de fabrication de MIVAN.\n\nNotre infrastructure intègre l’ingénierie et le développement des formulations aux systèmes automatisés avancés de traitement de l’eau, de carbonatation et de pasteurisation, au sein d’un environnement de production cohérent et intégré.\n\nLe contrôle précis et le suivi des paramètres clés de production contribuent à la stabilité des procédés, à l’homogénéité des produits et à une qualité constante à l’échelle industrielle.",
+            "ru": "Основой производственных возможностей MIVAN являются передовые автоматизированные линии выпуска напитков в бутылках и банках, оснащённые современными системами управления технологическими процессами.\n\nНаша инфраструктура объединяет проектирование и разработку рецептур напитков с передовыми автоматизированными системами водоподготовки, карбонизации и пастеризации в согласованной интегрированной производственной среде.\n\nТочный контроль и мониторинг основных производственных параметров способствуют стабильности процессов, однородности продукции и постоянству качества в промышленных масштабах."
+          }
+        },
+        {
+          "heading": {
+            "en": "Research & Development",
+            "ar": "البحث والتطوير",
+            "fr": "Recherche et développement",
+            "ru": "Исследования и разработки"
+          },
+          "body": {
+            "en": "MIVAN's research and development is based on the integration of beverage science, formulation engineering and consumer-focused innovation.\n\nDrawing on international expertise and advanced beverage formulations from Austria, Germany and the United States, we develop products with distinctive flavours, carefully considered sensory characteristics and consistent quality.\n\nAll stages of product development follow a structured scientific methodology, from formulation design and laboratory evaluation, through optimisation, to industrial-scale production.\n\nMIVAN is committed to playing a leading role in beverage innovation in the Sultanate of Oman by anticipating emerging global trends, developing innovative flavours and introducing new concepts for next-generation beverages.\n\nOur ambition extends beyond meeting current market demand: we seek to anticipate changing consumer expectations and create distinctive beverage experiences reflecting the evolving needs of future markets.\n\nHealth and nutrition considerations are an integral part of our product development philosophy. By combining nutrition science, production technology and formulation engineering innovation, we seek to create beverages with exceptional taste and high quality that respond to changing dietary preferences and diverse lifestyles and support consumers in making informed choices.\n\nThis philosophy reflects our commitment to responsible innovation and meeting the aspirations of current and future generations of consumers.",
+            "ar": "يستند البحث والتطوير في ميوان إلى التكامل بين علوم المشروبات وهندسة التركيبات والابتكار المرتكز على احتياجات المستهلك.\n\nبالاستناد إلى الخبرات الدولية والتركيبات المتقدمة للمشروبات من النمسا وألمانيا والولايات المتحدة الأمريكية، نطوّر منتجات تتميز بنكهات متميزة وخصائص حسية مدروسة بعناية وجودة ثابتة.\n\nتتبع جميع مراحل تطوير المنتجات منهجية علمية منظمة، بدءًا من تصميم التركيبات وتقييمها مخبريًا، مرورًا بتحسينها، وصولًا إلى الإنتاج على نطاق صناعي.\n\nتلتزم ميوان بأداء دور ريادي في ابتكار المشروبات في سلطنة عُمان، من خلال استشراف الاتجاهات العالمية الناشئة، وتطوير نكهات مبتكرة، وتقديم مفاهيم جديدة لمشروبات الجيل القادم.\n\nولا يقتصر طموحنا على تلبية الطلب الحالي في الأسواق، بل نسعى إلى استشراف توقعات المستهلكين المتغيرة وابتكار تجارب متميزة في عالم المشروبات، تعكس الاحتياجات المتجددة لأسواق المستقبل.\n\nتُعّد مراعاة الصحة والتغذية جزءًا لا يتجزأ من فلسفتنا في تطوير المنتجات. ومن خلال الجمع بين علوم التغذية وتكنولوجيا الإنتاج والابتكار في هندسة التركيبات، نسعى إلى ابتكار مشروبات تتميز بمذاق استثنائي وجودة عالية، وتواكب التفضيلات الغذائية المتغيرة وأنماط الحياة المتنوعة، وتدعم المستهلكين في اتخاذ خيارات مدروسة.\n\nوتعكس هذه الفلسفة التزامنا بالابتكار المسؤول وتلبية تطلعات الأجيال الحالية والمستقبلية من المستهلكين.",
+            "fr": "La recherche et développement chez MIVAN repose sur l’intégration des sciences des boissons, de l’ingénierie des formulations et de l’innovation axée sur les besoins des consommateurs.\n\nForts d’une expertise internationale et de formulations avancées provenant d’Autriche, d’Allemagne et des États-Unis, nous développons des produits aux saveurs distinctives, aux caractéristiques sensorielles étudiées avec soin et à la qualité constante.\n\nToutes les étapes du développement suivent une méthodologie scientifique structurée, de la conception des formulations et de leur évaluation en laboratoire à leur optimisation puis à la production industrielle.\n\nMIVAN s’engage à jouer un rôle moteur dans l’innovation des boissons au Sultanat d’Oman en anticipant les nouvelles tendances mondiales, en développant des saveurs innovantes et en introduisant de nouveaux concepts de boissons de nouvelle génération.\n\nNotre ambition dépasse la satisfaction de la demande actuelle : nous cherchons à anticiper les attentes changeantes des consommateurs et à créer des expériences distinctives reflétant les besoins renouvelés des marchés futurs.\n\nLa prise en compte de la santé et de la nutrition fait partie intégrante de notre philosophie de développement. En combinant sciences de la nutrition, technologies de production et innovation dans l’ingénierie des formulations, nous souhaitons créer des boissons au goût exceptionnel et de haute qualité, adaptées à l’évolution des préférences alimentaires et à la diversité des modes de vie, qui aident les consommateurs à faire des choix éclairés.\n\nCette philosophie traduit notre engagement envers l’innovation responsable et les aspirations des générations actuelles et futures de consommateurs.",
+            "ru": "Исследования и разработки MIVAN основаны на объединении науки о напитках, проектирования рецептур и инноваций, ориентированных на потребности потребителей.\n\nОпираясь на международный опыт и передовые рецептуры напитков из Австрии, Германии и США, мы разрабатываем продукцию с отличительными вкусами, тщательно продуманными сенсорными характеристиками и стабильным качеством.\n\nВсе этапы разработки продукции следуют структурированной научной методологии: от проектирования рецептур и их лабораторной оценки через оптимизацию до промышленного производства.\n\nMIVAN стремится играть ведущую роль в инновациях в сфере напитков в Султанате Оман, предвосхищая новые мировые тенденции, разрабатывая инновационные вкусы и представляя новые концепции напитков следующего поколения.\n\nНаши устремления не ограничиваются удовлетворением текущего рыночного спроса: мы стремимся предвидеть меняющиеся ожидания потребителей и создавать уникальные впечатления от напитков, отвечающие обновляющимся потребностям будущих рынков.\n\nУчет вопросов здоровья и питания является неотъемлемой частью нашей философии разработки продукции. Объединяя науку о питании, производственные технологии и инновации в проектировании рецептур, мы стремимся создавать напитки с исключительным вкусом и высоким качеством, отвечающие меняющимся пищевым предпочтениям и разнообразному образу жизни и помогающие потребителям делать осознанный выбор.\n\nЭта философия отражает нашу приверженность ответственным инновациям и удовлетворению устремлений нынешнего и будущих поколений потребителей."
+          }
+        },
+        {
+          "heading": {
+            "en": "Specialised Laboratory Infrastructure",
+            "ar": "البنية التحتية للمختبرات المتخصصة",
+            "fr": "Infrastructure de laboratoires spécialisés",
+            "ru": "Инфраструктура специализированных лабораторий"
+          },
+          "body": {
+            "en": "MIVAN's specialised chemistry, microbiology and quality control laboratories form an integral part of its engineering and research infrastructure.\n\nThrough physical, chemical and microbiological analyses, product stability assessment and the study of production parameters, these laboratories provide essential support for science-based product development and industrial manufacturing processes.",
+            "ar": "تشكّل مختبرات ميوان المتخصصة في الكيمياء والأحياء الدقيقة ومراقبة الجودة جزءًا أساسيًا من بنيتها التحتية الهندسية والبحثية.\n\nومن خلال التحاليل الفيزيائية والكيميائية والميكروبيولوجية، وتقييم ثبات المنتجات، ودراسة معايير الإنتاج، توفر هذه المختبرات دعمًا أساسيًا لتطوير المنتجات وفق أسس علمية ولعمليات التصنيع الصناعي.",
+            "fr": "Les laboratoires spécialisés de MIVAN en chimie, microbiologie et contrôle qualité font partie intégrante de son infrastructure d’ingénierie et de recherche.\n\nGrâce aux analyses physiques, chimiques et microbiologiques, à l’évaluation de la stabilité des produits et à l’étude des paramètres de production, ces laboratoires apportent un soutien essentiel au développement scientifique des produits et à la fabrication industrielle.",
+            "ru": "Специализированные лаборатории MIVAN по химии, микробиологии и контролю качества являются неотъемлемой частью инженерной и исследовательской инфраструктуры компании.\n\nПроводя физические, химические и микробиологические анализы, оценку стабильности продукции и изучение производственных параметров, эти лаборатории оказывают важную поддержку научно обоснованной разработке продукции и промышленному производству."
+          }
+        },
+        {
+          "heading": {
+            "en": "Manufacturing Capabilities for Global Markets",
+            "ar": "القدرات التصنيعية للأسواق العالمية",
+            "fr": "Capacités de fabrication pour les marchés mondiaux",
+            "ru": "Производственные возможности для мировых рынков"
+          },
+          "body": {
+            "en": "MIVAN's manufacturing infrastructure is designed for scalability, operational flexibility and the production of a diverse range of non-alcoholic beverages in various packaging formats.\n\nBy combining international expertise, advanced manufacturing technologies and Omani industrial capabilities, MIVAN lays the foundations for sustainable growth, continuous innovation and long-term competitiveness in the global beverage industry.\n\nProudly made in Oman.",
+            "ar": "صُممت البنية التحتية التصنيعية لميوان بما يتيح التوسع والمرونة التشغيلية وإنتاج مجموعة متنوعة من المشروبات غير الكحولية بمختلف أشكال التعبئة والتغليف.\n\nومن خلال الجمع بين الخبرات الدولية وتقنيات التصنيع المتقدمة والقدرات الصناعية العُمانية، ترسّخ ميوان أسس النمو المستدام والابتكار المستمر والقدرة التنافسية طويلة الأمد في قطاع المشروبات العالمي.\n\nصُنع في عُمان بكل فخر.",
+            "fr": "L’infrastructure de fabrication de MIVAN est conçue pour permettre l’extension des capacités, la flexibilité opérationnelle et la production d’une gamme variée de boissons sans alcool dans différents formats d’emballage.\n\nEn réunissant l’expertise internationale, les technologies de fabrication avancées et les capacités industrielles omanaises, MIVAN pose les bases d’une croissance durable, d’une innovation continue et d’une compétitivité à long terme dans le secteur mondial des boissons.\n\nFièrement fabriqué à Oman.",
+            "ru": "Производственная инфраструктура MIVAN спроектирована с учетом возможности масштабирования, операционной гибкости и выпуска широкого ассортимента безалкогольных напитков в различных форматах упаковки.\n\nОбъединяя международный опыт, передовые производственные технологии и промышленные возможности Омана, MIVAN закладывает основы устойчивого роста, непрерывных инноваций и долгосрочной конкурентоспособности в мировой отрасли напитков.\n\nС гордостью произведено в Омане."
+          }
+        }
+      ]
+    },
+    "quality-certifications": {
+      "title": {
+        "en": "Quality & Certifications",
+        "ar": "الجودة والشهادات",
+        "fr": "Qualité et certifications",
+        "ru": "Качество и сертификаты"
+      },
+      "description": {
+        "en": "Quality and certifications",
+        "ar": "الجودة والشهادات",
+        "fr": "Qualité et certifications",
+        "ru": "Качество и сертификаты"
+      },
+      "sections": []
+    }
+  }
+}

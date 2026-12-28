@@ -16,6 +16,7 @@ GRANTS = (
     "accounts.manage",
     "inquiries.manage",
     "media.upload",
+    "catalog.restricted",
 )
 BUILTIN_ROLES = {
     "Admin": ("مدير", list(GRANTS)),

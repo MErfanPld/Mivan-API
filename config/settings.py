@@ -28,7 +28,7 @@ if PRODUCTION and (not SITE_URL.startswith("https://") or not API_BASE_URL.start
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "corsheaders", "rest_framework", "accounts", "content", "inquiries", "mediafiles",
+    "corsheaders", "rest_framework", "accounts", "content", "inquiries", "mediafiles", "editorial",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -137,7 +137,11 @@ EMAIL_HOST_PASSWORD=os.getenv("EMAIL_HOST_PASSWORD","")
 EMAIL_TIMEOUT=10
 DEFAULT_FROM_EMAIL=os.getenv("DEFAULT_FROM_EMAIL","noreply@example.invalid")
 MIVAN_INQUIRY_RECIPIENTS=csv("MIVAN_INQUIRY_RECIPIENTS")
+MIVAN_TRADE_INQUIRY_RECIPIENTS=csv("MIVAN_TRADE_INQUIRY_RECIPIENTS")
 MIVAN_CLAMAV_COMMAND=os.getenv("MIVAN_CLAMAV_COMMAND","")
 MIVAN_REQUIRE_SCAN=PRODUCTION or boolean("MIVAN_REQUIRE_SCAN",False)
 if PRODUCTION and not MIVAN_CLAMAV_COMMAND and MIVAN_REQUIRE_SCAN:
     raise ImproperlyConfigured("Production requires an approved malware scanner command.")
+
+# External AI/editorial automation is disabled unless an administrator provisions a token hash.
+MIVAN_EDITORIAL_TOKEN_SHA256=os.getenv("MIVAN_EDITORIAL_TOKEN_SHA256","")

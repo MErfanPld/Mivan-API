@@ -23,6 +23,7 @@ urlpatterns=[
     path("api/v1/seo/robots.txt",frontend_robots),
     path("api/v1/auth/",include("accounts.urls")),
     path("api/v1/",include("content.urls")),
+    path("api/v1/",include("editorial.urls")),
     path("api/v1/",include("inquiries.urls")),
     path("api/v1/",include("mediafiles.urls")),
 ]

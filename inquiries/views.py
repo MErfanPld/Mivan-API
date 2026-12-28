@@ -43,7 +43,8 @@ class SubmitInquiry(NoStoreView):
         inquiry = serializer.save()
         # A committed receipt is never rolled back just because mail is unavailable.
         # The outbox contains only the receipt FK, not a second copy of personal data.
-        if getattr(settings, "MIVAN_INQUIRY_RECIPIENTS", None):
+        recipient_setting = "MIVAN_TRADE_INQUIRY_RECIPIENTS" if inquiry.trade_details else "MIVAN_INQUIRY_RECIPIENTS"
+        if getattr(settings, recipient_setting, None):
             InquiryNotice.objects.create(inquiry=inquiry)
         return Response({"id": str(inquiry.pk)}, status=status.HTTP_201_CREATED)
 
@@ -86,7 +87,9 @@ class AdminInquiryList(NoStoreView):
             term = params["search"].strip()
             if not term or len(term) > 200 or "\x00" in term:
                 raise ValidationError({"search": ["Enter a valid search term."]})
-            query = query.filter(Q(name__icontains=term) | Q(email__icontains=term) | Q(message__icontains=term))
+            query = query.filter(Q(name__icontains=term) | Q(email__icontains=term) | Q(message__icontains=term)
+                                 | Q(trade_details__companyName__icontains=term)
+                                 | Q(trade_details__skuCode__icontains=term))
         total = query.count()
         offset = (page - 1) * size
         records = query.order_by(allowed_order[ordering], "id")[offset:offset+size]

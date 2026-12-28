@@ -54,7 +54,11 @@ SCHEMAS = {
     "Media": {"mediaId", "storageKey", "mime", "bytes", "width", "height", "duration", "alt", "derivatives", "credit", "source", "verified", "checksum"},
     "SEO": {"path", "title", "description", "canonical", "canonicalPath", "socialImage", "indexable", "robots"},
 }
+from .catalog import CATALOG_SCHEMAS, validate_catalog
+SCHEMAS.update(CATALOG_SCHEMAS)
+
 MEDIA_META = {"mediaId", "storageKey", "mime", "bytes", "width", "height", "duration", "derivatives", "verified", "checksum"}
+FIXED_MENU_SHELLS={"products","manufacturing-technology","quality-certifications","news","cookie-settings","privacy","terms","cookies"}
 LABELS = {
     "menu", "close", "drinks", "story", "articles", "trade", "contact", "explore", "all", "language",
     "preview", "other", "home", "back", "readMore", "previous", "next", "discover", "collection",
@@ -339,14 +343,17 @@ class Validator:
         result = []
         for item in array(value, field):
             if isinstance(item, str):
-                result.append(self.route(item, field))
+                p=path_value(item,field)
+                result.append(p if self.module=="Menus" and p in FIXED_MENU_SHELLS else self.route(item, field))
             else:
-                obj = mapping(item, field, {"path", "page", "product", "label", "position"})
+                obj = mapping(item, field, {"path", "page", "product", "label", "position", "enabled"})
                 keys = [k for k in ("path","page","product") if k in obj]
                 if len(keys) != 1:
                     raise Invalid(field, "Each link requires one page path, page ID, or product ID.")
                 key = keys[0]
-                obj[key] = self.route(obj[key], field) if key == "path" else str(self.ref("Pages" if key=="page" else "Products", obj[key], field, by="path" if key=="page" else "slug").pk)
+                obj[key] = (path_value(obj[key],field) if self.module=="Menus" and path_value(obj[key],field) in FIXED_MENU_SHELLS else self.route(obj[key], field)) if key == "path" else str(self.ref("Pages" if key=="page" else "Products", obj[key], field, by="path" if key=="page" else "slug").pk)
+                if "enabled" in obj:
+                    obj["enabled"]=flag(obj["enabled"],field+".enabled")
                 if "label" in obj:
                     obj["label"] = localized(obj["label"], field + ".label")
                 if "position" in obj:
@@ -380,6 +387,8 @@ class Validator:
             self.asset = self.media(self.asset, "asset")
         if "position" in f:
             self.ensure("position", number, integer=True, maximum=100000)
+        if module in CATALOG_SCHEMAS:
+            return validate_catalog(self)
         if module == "Pages":
             required(f,"path",present=True)
             self.ensure("path",path_value)

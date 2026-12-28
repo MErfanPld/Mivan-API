@@ -67,6 +67,13 @@ class ModuleMatrix(TestCase):
         self.add("Catalogs",{"language":"ar","approved":True,"products":[product["id"]],"pdf":pdf["id"]})
         self.add("Articles",{"slug":"sample-article","publicationDate":"2026-01-01","image":image["id"],"link":"production","en":{"topic":"Test","title":"Test","intro":"Test","sections":[["Heading","Body"]]},"ar":{"topic":"اختبار","title":"اختبار","intro":"اختبار","sections":[["عنوان","نص"]]}})
         self.add("SEO",{"path":"production","title":L,"description":L,"socialImage":image["id"],"indexable":True})
+        group=self.add("CatalogGroups",{"slug":"test-functional","approved":True})
+        sub=self.add("CatalogSubgroups",{"slug":"test-vitamin","group":group["id"],"approved":True})
+        brand=self.add("CatalogBrands",{"slug":"test-brand","group":group["id"],"subgroup":sub["id"],"approved":True})
+        cp=self.add("CatalogProducts",{"slug":"test-only-product","group":group["id"],"subgroup":sub["id"],"brand":brand["id"],"approved":True,"description":L})
+        field=self.add("CatalogFields",{"slug":"test-vitamin-amount","unit":"mg","approved":True})
+        sku=self.add("CatalogSKUs",{"slug":"test-only-sku","product":cp["id"],"skuCode":"TEST-ONLY-250","volume":250,"servingSize":250,"servingsPerContainer":1,"packaging":L,"ingredients":L,"allergens":L,"warnings":L,"country":L,"approved":True,"nutrition":[{"name":L,"unit":"g","per100":2,"perServing":5}],"specifications":[{"field":field["id"],"value":L}]})
+        self.add("CatalogDocuments",{"slug":"test-only-doc","sku":sku["id"],"document":pdf["id"],"access":"public","approved":True})
         self.assertEqual(self.covered,set(PUBLIC_MODULES))
         for module in PUBLIC_MODULES:
             res=self.anon.get("/api/v1/content/",{"module":module,"language":"ar"})

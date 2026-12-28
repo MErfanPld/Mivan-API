@@ -182,6 +182,9 @@ class DownloadView(NoStoreView):
             entry_id=obj.entry_id, module="Media", is_live=True, asset=asset,
         ).exists()
         authorized = has_grant(request.user, "media.upload") or has_grant(request.user, "content.read")
+        if not public and not authorized and has_grant(request.user,"catalog.restricted"):
+            from content.catalog import restricted_media_allowed
+            authorized=restricted_media_allowed(obj.entry_id)
         if not public and not authorized:
             raise Http404
         allowed = {"image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf", "video/mp4":"mp4"}

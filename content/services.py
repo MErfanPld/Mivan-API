@@ -10,6 +10,8 @@ from .models import ContentGeneration, Entry, EntryReference, PublishedEntry
 from .validation import API_MEDIA_RE, Invalid, Conflict, Validator, MEDIA_META, plain
 from .locales import LOCALES, LEGACY_LOCALES, EXTRA_LOCALES, expanded_fields, preserve_omitted_translations
 
+from .catalog import CATALOG_MODULES, validate_public_catalog
+
 INPUT_KEYS={"module","en","ar","fr","ru","fields","asset"}
 REQUIRED_INPUT_KEYS=INPUT_KEYS-set(EXTRA_LOCALES)
 
@@ -91,7 +93,7 @@ def _identity_available(module,val,entry=None):
     if module in ("Pages","SEO"):
         qs=Entry.objects.filter(module=module,path=val.path)
         live=PublishedEntry.objects.filter(module=module,path=val.path,is_live=True)
-    elif module in ("Categories","Products","Articles","Settings"):
+    elif module in ("Categories","Products","Articles","Settings",*CATALOG_MODULES):
         qs=Entry.objects.filter(module=module,slug=val.slug)
         live=PublishedEntry.objects.filter(module=module,slug=val.slug,is_live=True)
     else:
@@ -216,11 +218,15 @@ def _verify_media(entry,val):
 def _structural_section_owner(val, field, pk=None):
     return val.module=="Sections" and (field in {"fields.page","fields.path"} or (field in {"fields.link","fields.ctaPath"} and str(pk)==val.f.get("page")))
 
+def _private_catalog_document_ref(val, field):
+    return val.module=="CatalogDocuments" and val.f.get("access")!="public" and field=="fields.document"
+
+
 def _published_dependencies(val):
-    ids={pk for pk,field in val.refs if not _structural_section_owner(val,field,pk)}
+    ids={pk for pk,field in val.refs if not _structural_section_owner(val,field,pk) and not _private_catalog_document_ref(val,field)}
     snaps={item.entry_id:item for item in PublishedEntry.objects.filter(entry_id__in=ids,is_live=True)}
     for pk,field in val.refs:
-        if _structural_section_owner(val,field,pk):
+        if _structural_section_owner(val,field,pk) or _private_catalog_document_ref(val,field):
             continue
         if pk not in snaps:
             raise Conflict("Publish referenced entries before this entry.",field)
@@ -233,7 +239,21 @@ def _published_requirements(entry,val,snaps):
 
     def missing(field,msg="Complete and verify this field before publication."):
         raise Conflict(msg,"fields."+field)
+    if module in CATALOG_MODULES:
+        validate_public_catalog(val,snaps)
+        if module=="CatalogDocuments":
+            if f.get("access")!="public":
+                private=Entry.objects.get(pk=f["document"],module="Media")
+                if PublishedEntry.objects.filter(entry=private,is_live=True).exists():
+                    missing("document","Private document cannot be public media.")
+                _verify_media(private,Validator("Media",private.fields,private.asset,publishing=True,entry=private).validate())
+            else:
+                snap=next((x for x in snaps.values() if str(x.entry_id)==f.get("document")),None)
+                if not snap or snap.fields.get("mime")!="application/pdf":missing("document","Verified PDF required.")
     if module=="Media":
+        # Never publish an asset explicitly assigned to a confidential catalog document.
+        if Entry.objects.filter(module="CatalogDocuments",fields__document=str(entry.pk),fields__access__in=["restricted","hidden"]).exists() or PublishedEntry.objects.filter(module="CatalogDocuments",is_live=True,fields__document=str(entry.pk),fields__access__in=["restricted","hidden"]).exists():
+            missing("asset","Restricted catalog media cannot be public.")
         _verify_media(entry,val)
     if module=="Products":
         for k in ("n","sub","desc","pack","color"):
@@ -281,7 +301,7 @@ def _published_requirements(entry,val,snaps):
         if module in ("Banners","Sliders","Articles","Products","Categories"):
             required_types["asset"]="image/"
     for pk,field in val.refs:
-        if _structural_section_owner(val,field,pk):
+        if _structural_section_owner(val,field,pk) or _private_catalog_document_ref(val,field):
             continue
         expected=required_types.get(field)
         if expected and snaps[pk].module=="Media" and not str(snaps[pk].fields.get("mime","")).startswith(expected):

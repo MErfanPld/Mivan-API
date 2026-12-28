@@ -15,6 +15,7 @@ from .models import Entry, PublishedEntry, PUBLIC_MODULES
 from .services import create_entry,update_entry,delete_entry,publish_entry,unpublish_entry,project,public_generation
 from .validation import Invalid,path_value,slug
 from .locales import LOCALES
+from .catalog import CATALOG_MODULES,visible_catalog_ids,public_catalog_projection
 
 
 ACCOUNT_MODULES={"Users","Roles"}
@@ -79,7 +80,10 @@ def query(request,*,public):
 
 def result_list(q,*,public,include_settings=True):
     qs=PublishedEntry.objects.filter(is_live=True) if public else Entry.objects.all()
+    visible=None
     if public:
+        visible=visible_catalog_ids()
+        qs=qs.filter(~Q(module__in=CATALOG_MODULES)|Q(entry_id__in=visible))
         # A Section can be staged before its owning Page, but it does not enter
         # the public feed until the Page itself is explicitly published.
         live_parent=PublishedEntry.objects.filter(is_live=True,module="Pages",path=OuterRef("path"))
@@ -89,12 +93,12 @@ def result_list(q,*,public,include_settings=True):
     for k in ("module","path","slug","status"):
         if k in q:qs=qs.filter(**{k:q[k]})
     if public and "path" in q:
-        qs=qs.filter(module__in=PATH_MODULES)
+        qs=qs.filter(module__in=PATH_MODULES|set(CATALOG_MODULES))
     if "group" in q:
         group=q["group"]
         try:
             parsed=uuid.UUID(group)
-            group=PublishedEntry.objects.filter(is_live=True,module="Categories",entry_id=parsed).values_list("slug",flat=True).first()
+            group=PublishedEntry.objects.filter(is_live=True,module__in=("Categories","CatalogGroups"),entry_id=parsed).values_list("slug",flat=True).first()
             if group is None:qs=qs.none()
         except ValueError:
             pass
@@ -107,7 +111,12 @@ def result_list(q,*,public,include_settings=True):
     count=qs.count()
     start=(q["page"]-1)*q["page_size"]
     if start>=count:return {"count":count,"results":[]}
-    return {"count":count,"results":[project(row) for row in qs[start:start+q["page_size"]]]}
+    results=[project(row) for row in qs[start:start+q["page_size"]]]
+    if public:
+        cert_ids={x for row in results if row["module"] in ("CatalogProducts","CatalogSKUs") for x in row["fields"].get("certificates",[])}
+        approved_certs=set(str(x) for x in PublishedEntry.objects.filter(module="Certificates",is_live=True,entry_id__in=cert_ids,fields__approved=True).values_list("entry_id",flat=True)) if cert_ids else set()
+        for row in results:public_catalog_projection(row["fields"],row["module"],visible,approved_certs)
+    return {"count":count,"results":results}
 
 
 class PublicContentThrottle(AtomicWindowThrottle):
@@ -258,3 +267,16 @@ class AdminPublish(AdminEntryTransition):
 
 class AdminUnpublish(AdminEntryTransition):
     action="unpublish"
+
+class RestrictedCatalogDocuments(AdminView):
+    """Qualified partner access is explicit and limited to approved private documents."""
+    def get(self,request):
+        denied=require(request,"catalog.restricted")
+        if denied:return denied
+        from .catalog import restricted_catalog_documents
+        rows=list(restricted_catalog_documents().order_by("entry_id"))
+        # No privileged Media fields exposed to partners; only opaque download URL.
+        media={str(x.pk):x.asset for x in Entry.objects.filter(module="Media",pk__in=[r.fields["document"] for r in rows])}
+        sku_codes={str(x.entry_id):x.fields.get("skuCode") for x in PublishedEntry.objects.filter(module="CatalogSKUs",is_live=True,entry_id__in=[r.fields["sku"] for r in rows])}
+        data=[{"id":str(r.entry_id),**{l:getattr(r,l) for l in LOCALES},"sku":r.fields["sku"],"skuCode":sku_codes.get(r.fields["sku"]),"url":media.get(r.fields["document"])} for r in rows]
+        return Response({"results":data},headers={"Cache-Control":"no-store"})

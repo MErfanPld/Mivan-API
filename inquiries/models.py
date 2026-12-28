@@ -27,6 +27,7 @@ class Inquiry(models.Model):
     topic = models.CharField(max_length=12, choices=Topic.choices)
     language = models.CharField(max_length=2, choices=Language.choices)
     message = models.TextField(max_length=2000)
+    trade_details = models.JSONField(default=dict, blank=True)
     status = models.CharField(max_length=8, choices=Status.choices, default=Status.NEW)
     notes = models.TextField(max_length=5000, blank=True, default="")
     assignee = models.ForeignKey(

@@ -2,12 +2,13 @@
 import uuid
 from django.db import models
 from django.db.models import Q
+from .catalog import CATALOG_MODULES
 
 PUBLIC_MODULES = (
     "Pages", "Sections", "Menus", "Settings", "Videos", "Banners", "Sliders",
     "Products", "Categories", "Flavors", "Packaging", "Specifications",
     "Factory", "Production", "Certificates", "Articles", "Media", "Catalogs", "SEO",
-)
+) + CATALOG_MODULES
 MODULE_CHOICES = [(name, name) for name in PUBLIC_MODULES]
 
 
@@ -41,6 +42,7 @@ class Entry(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["module", "path"], condition=Q(module__in=["Pages", "SEO"]), name="content_unique_page_path"),
             models.UniqueConstraint(fields=["module", "slug"], condition=Q(module__in=["Categories", "Products", "Articles"]), name="content_unique_slug"),
+            models.UniqueConstraint(fields=["module", "slug"], condition=Q(module__in=CATALOG_MODULES), name="content_unique_catalog_slug"),
             models.UniqueConstraint(fields=["module", "slug"], condition=Q(module="Settings"), name="content_settings_singleton"),
         ]
 
@@ -78,6 +80,7 @@ class PublishedEntry(models.Model):
             models.UniqueConstraint(fields=["entry", "version"], name="pub_entry_version"),
             models.UniqueConstraint(fields=["entry"], condition=Q(is_live=True), name="pub_one_live_entry"),
             models.UniqueConstraint(fields=["module", "path"], condition=Q(is_live=True, module__in=["Pages", "SEO"]), name="pub_unique_live_path"),
+            models.UniqueConstraint(fields=["module", "slug"], condition=Q(is_live=True,module__in=CATALOG_MODULES),name="pub_unique_catalog_slug"),
             models.UniqueConstraint(fields=["module", "slug"], condition=Q(is_live=True, module__in=["Categories", "Products", "Articles", "Settings"]), name="pub_unique_live_slug"),
         ]
 

@@ -18,7 +18,8 @@ class Command(BaseCommand):
         if not 1 <= limit <= 1000:
             raise CommandError("--limit must be between 1 and 1000.")
         recipients = list(getattr(settings, "MIVAN_INQUIRY_RECIPIENTS", []))
-        if not recipients:
+        trade_recipients = list(getattr(settings, "MIVAN_TRADE_INQUIRY_RECIPIENTS", []))
+        if not recipients and not trade_recipients:
             self.stdout.write("No notification recipients configured; queued notices remain pending.")
             return
         delivered = failed = 0
@@ -27,6 +28,12 @@ class Command(BaseCommand):
                 records = InquiryNotice.objects.filter(
                     delivered_at__isnull=True, next_attempt_at__lte=timezone.now(),
                 ).order_by("next_attempt_at", "pk")
+                # Do not reroute a trade inquiry to a general inbox when sales
+                # is unconfigured; retain pending notices for later configuration.
+                if not recipients:
+                    records = records.exclude(inquiry__trade_details={})
+                if not trade_recipients:
+                    records = records.filter(inquiry__trade_details={})
                 if connection.features.has_select_for_update_skip_locked:
                     records = records.select_for_update(skip_locked=True)
                 else:
@@ -40,7 +47,7 @@ class Command(BaseCommand):
                     count = send_mail(
                         "New MIVAN inquiry",
                         f"A new inquiry is available in the private inbox. Receipt: {notice.inquiry_id}",
-                        settings.DEFAULT_FROM_EMAIL, recipients, fail_silently=False,
+                        settings.DEFAULT_FROM_EMAIL, trade_recipients if notice.inquiry.trade_details else recipients, fail_silently=False,
                     )
                     if count != 1:
                         raise RuntimeError("Not delivered.")

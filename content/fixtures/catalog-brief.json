@@ -1,0 +1,4598 @@
+[
+  {
+    "module": "CatalogGroups",
+    "en": "Functional Drinks",
+    "ar": "المشروبات الوظيفية",
+    "fr": "Boissons fonctionnelles",
+    "ru": "Функциональные напитки",
+    "fields": {
+      "slug": "functional-drinks",
+      "position": 1,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogSubgroups",
+    "en": "Vitamin & Wellness Drinks",
+    "ar": "مشروبات الفيتامينات والعافية",
+    "fr": "Boissons vitaminées et bien-être",
+    "ru": "Витаминные и оздоровительные напитки",
+    "fields": {
+      "slug": "vitamin-wellness",
+      "position": 1,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSubgroups",
+    "en": "Hydration & Electrolyte Drinks",
+    "ar": "مشروبات الترطيب والإلكتروليتات",
+    "fr": "Boissons hydratantes et électrolytiques",
+    "ru": "Напитки для гидратации и с электролитами",
+    "fields": {
+      "slug": "hydration-electrolyte",
+      "position": 2,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSubgroups",
+    "en": "Protein Waters",
+    "ar": "المياه المعززة بالبروتين",
+    "fr": "Eaux protéinées",
+    "ru": "Протеиновые воды",
+    "fields": {
+      "slug": "protein-waters",
+      "position": 3,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogBrands",
+    "en": "VITAVAN",
+    "ar": "فيتافان",
+    "fr": "VITAVAN",
+    "ru": "VITAVAN",
+    "fields": {
+      "slug": "vitavan",
+      "position": 1,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogBrands",
+    "en": "VITAGEN",
+    "ar": "فيتاجين",
+    "fr": "VITAGEN",
+    "ru": "VITAGEN",
+    "fields": {
+      "slug": "vitagen",
+      "position": 2,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Multivitamin Sparkling Drink",
+    "ar": "مشروب فوّار متعدد الفيتامينات",
+    "fr": "Boisson pétillante multivitaminée",
+    "ru": "Игристый мультивитаминный напиток",
+    "fields": {
+      "slug": "multivitamin-sparkling",
+      "position": 1,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitavan"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Multivitamin Sparkling Drink — 120 ml",
+    "ar": "مشروب فوّار متعدد الفيتامينات — 120 مل",
+    "fr": "Boisson pétillante multivitaminée — 120 ml",
+    "ru": "Игристый мультивитаминный напиток — 120 ml",
+    "fields": {
+      "slug": "planned-multivitamin-sparkling-1-1",
+      "position": 1,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 120,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "multivitamin-sparkling"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Multivitamin Sparkling Drink — 240 ml",
+    "ar": "مشروب فوّار متعدد الفيتامينات — 240 مل",
+    "fr": "Boisson pétillante multivitaminée — 240 ml",
+    "ru": "Игристый мультивитаминный напиток — 240 ml",
+    "fields": {
+      "slug": "planned-multivitamin-sparkling-2-1",
+      "position": 2,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 240,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "multivitamin-sparkling"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Vitamin D3 Drink",
+    "ar": "مشروب فيتامين D3",
+    "fr": "Boisson à la vitamine D3",
+    "ru": "Напиток с витамином D3",
+    "fields": {
+      "slug": "vitamin-d3",
+      "position": 2,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitavan"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin D3 Drink — 120 ml",
+    "ar": "مشروب فيتامين D3 — 120 مل",
+    "fr": "Boisson à la vitamine D3 — 120 ml",
+    "ru": "Напиток с витамином D3 — 120 ml",
+    "fields": {
+      "slug": "planned-vitamin-d3-1-1",
+      "position": 3,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 120,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-d3"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin D3 Drink — 240 ml",
+    "ar": "مشروب فيتامين D3 — 240 مل",
+    "fr": "Boisson à la vitamine D3 — 240 ml",
+    "ru": "Напиток с витамином D3 — 240 ml",
+    "fields": {
+      "slug": "planned-vitamin-d3-2-1",
+      "position": 4,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 240,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-d3"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Vitamin B-Complex Drink",
+    "ar": "مشروب مجموعة فيتامينات B",
+    "fr": "Boisson au complexe de vitamines B",
+    "ru": "Напиток с комплексом витаминов B",
+    "fields": {
+      "slug": "vitamin-b-complex",
+      "position": 3,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitavan"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin B-Complex Drink — 120 ml",
+    "ar": "مشروب مجموعة فيتامينات B — 120 مل",
+    "fr": "Boisson au complexe de vitamines B — 120 ml",
+    "ru": "Напиток с комплексом витаминов B — 120 ml",
+    "fields": {
+      "slug": "planned-vitamin-b-complex-1-1",
+      "position": 5,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 120,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-b-complex"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin B-Complex Drink — 240 ml",
+    "ar": "مشروب مجموعة فيتامينات B — 240 مل",
+    "fr": "Boisson au complexe de vitamines B — 240 ml",
+    "ru": "Напиток с комплексом витаминов B — 240 ml",
+    "fields": {
+      "slug": "planned-vitamin-b-complex-2-1",
+      "position": 6,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 240,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-b-complex"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Vitamin B12 Drink",
+    "ar": "مشروب فيتامين B12",
+    "fr": "Boisson à la vitamine B12",
+    "ru": "Напиток с витамином B12",
+    "fields": {
+      "slug": "vitamin-b12",
+      "position": 4,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitavan"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin B12 Drink — 120 ml",
+    "ar": "مشروب فيتامين B12 — 120 مل",
+    "fr": "Boisson à la vitamine B12 — 120 ml",
+    "ru": "Напиток с витамином B12 — 120 ml",
+    "fields": {
+      "slug": "planned-vitamin-b12-1-1",
+      "position": 7,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 120,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-b12"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin B12 Drink — 240 ml",
+    "ar": "مشروب فيتامين B12 — 240 مل",
+    "fr": "Boisson à la vitamine B12 — 240 ml",
+    "ru": "Напиток с витамином B12 — 240 ml",
+    "fields": {
+      "slug": "planned-vitamin-b12-2-1",
+      "position": 8,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 240,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-b12"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Vitamin C Drink",
+    "ar": "مشروب فيتامين C",
+    "fr": "Boisson à la vitamine C",
+    "ru": "Напиток с витамином C",
+    "fields": {
+      "slug": "vitamin-c",
+      "position": 5,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitavan"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin C Drink — 120 ml",
+    "ar": "مشروب فيتامين C — 120 مل",
+    "fr": "Boisson à la vitamine C — 120 ml",
+    "ru": "Напиток с витамином C — 120 ml",
+    "fields": {
+      "slug": "planned-vitamin-c-1-1",
+      "position": 9,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 120,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-c"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin C Drink — 240 ml",
+    "ar": "مشروب فيتامين C — 240 مل",
+    "fr": "Boisson à la vitamine C — 240 ml",
+    "ru": "Напиток с витамином C — 240 ml",
+    "fields": {
+      "slug": "planned-vitamin-c-2-1",
+      "position": 10,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 240,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-c"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Vitamin C + D3 Drink",
+    "ar": "مشروب فيتامين C وD3",
+    "fr": "Boisson aux vitamines C et D3",
+    "ru": "Напиток с витаминами C и D3",
+    "fields": {
+      "slug": "vitamin-c-d3",
+      "position": 6,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitavan"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin C + D3 Drink — 120 ml",
+    "ar": "مشروب فيتامين C وD3 — 120 مل",
+    "fr": "Boisson aux vitamines C et D3 — 120 ml",
+    "ru": "Напиток с витаминами C и D3 — 120 ml",
+    "fields": {
+      "slug": "planned-vitamin-c-d3-1-1",
+      "position": 11,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 120,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-c-d3"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Vitamin C + D3 Drink — 240 ml",
+    "ar": "مشروب فيتامين C وD3 — 240 مل",
+    "fr": "Boisson aux vitamines C et D3 — 240 ml",
+    "ru": "Напиток с витаминами C и D3 — 240 ml",
+    "fields": {
+      "slug": "planned-vitamin-c-d3-2-1",
+      "position": 12,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 240,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "vitamin-c-d3"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Collagen Drink",
+    "ar": "مشروب الكولاجين",
+    "fr": "Boisson au collagène",
+    "ru": "Напиток с коллагеном",
+    "fields": {
+      "slug": "collagen-drink",
+      "position": 7,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "vitamin-wellness"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "vitagen"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Isotonic Drinks",
+    "ar": "المشروبات متساوية التوتر",
+    "fr": "Boissons isotoniques",
+    "ru": "Изотонические напитки",
+    "fields": {
+      "slug": "isotonic-drinks",
+      "position": 8,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "hydration-electrolyte"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Electrolyte Drinks",
+    "ar": "مشروبات الإلكتروليتات",
+    "fr": "Boissons électrolytiques",
+    "ru": "Электролитные напитки",
+    "fields": {
+      "slug": "electrolyte-drinks",
+      "position": 9,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "functional-drinks"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "hydration-electrolyte"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogGroups",
+    "en": "Non-Alcoholic Malt Drinks",
+    "ar": "مشروبات الشعير غير الكحولية",
+    "fr": "Boissons maltées sans alcool",
+    "ru": "Безалкогольные солодовые напитки",
+    "fields": {
+      "slug": "non-alcoholic-malt",
+      "position": 2,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Classic",
+    "ar": "الكلاسيكية",
+    "fr": "Classique",
+    "ru": "Классический",
+    "fields": {
+      "slug": "malt-classic",
+      "position": 10,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Classic",
+        "ar": "الكلاسيكية",
+        "fr": "Classique",
+        "ru": "Классический"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Classic — 330 ml",
+    "ar": "الكلاسيكية — 330 مل",
+    "fr": "Classique — 330 ml",
+    "ru": "Классический — 330 ml",
+    "fields": {
+      "slug": "planned-malt-classic-1-1",
+      "position": 13,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-classic"
+        ]
+      },
+      "flavour": {
+        "en": "Classic",
+        "ar": "الكلاسيكية",
+        "fr": "Classique",
+        "ru": "Классический"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Classic — 250 ml",
+    "ar": "الكلاسيكية — 250 مل",
+    "fr": "Classique — 250 ml",
+    "ru": "Классический — 250 ml",
+    "fields": {
+      "slug": "planned-malt-classic-2-1",
+      "position": 14,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-classic"
+        ]
+      },
+      "flavour": {
+        "en": "Classic",
+        "ar": "الكلاسيكية",
+        "fr": "Classique",
+        "ru": "Классический"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Lemon",
+    "ar": "الليمون",
+    "fr": "Citron",
+    "ru": "Лимон",
+    "fields": {
+      "slug": "malt-lemon",
+      "position": 11,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon",
+        "ar": "الليمون",
+        "fr": "Citron",
+        "ru": "Лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemon — 330 ml",
+    "ar": "الليمون — 330 مل",
+    "fr": "Citron — 330 ml",
+    "ru": "Лимон — 330 ml",
+    "fields": {
+      "slug": "planned-malt-lemon-1-1",
+      "position": 15,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-lemon"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon",
+        "ar": "الليمون",
+        "fr": "Citron",
+        "ru": "Лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemon — 250 ml",
+    "ar": "الليمون — 250 مل",
+    "fr": "Citron — 250 ml",
+    "ru": "Лимон — 250 ml",
+    "fields": {
+      "slug": "planned-malt-lemon-2-1",
+      "position": 16,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-lemon"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon",
+        "ar": "الليمون",
+        "fr": "Citron",
+        "ru": "Лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Apple",
+    "ar": "التفاح",
+    "fr": "Pomme",
+    "ru": "Яблоко",
+    "fields": {
+      "slug": "malt-apple",
+      "position": 12,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Apple",
+        "ar": "التفاح",
+        "fr": "Pomme",
+        "ru": "Яблоко"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Apple — 330 ml",
+    "ar": "التفاح — 330 مل",
+    "fr": "Pomme — 330 ml",
+    "ru": "Яблоко — 330 ml",
+    "fields": {
+      "slug": "planned-malt-apple-1-1",
+      "position": 17,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-apple"
+        ]
+      },
+      "flavour": {
+        "en": "Apple",
+        "ar": "التفاح",
+        "fr": "Pomme",
+        "ru": "Яблоко"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Apple — 250 ml",
+    "ar": "التفاح — 250 مل",
+    "fr": "Pomme — 250 ml",
+    "ru": "Яблоко — 250 ml",
+    "fields": {
+      "slug": "planned-malt-apple-2-1",
+      "position": 18,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-apple"
+        ]
+      },
+      "flavour": {
+        "en": "Apple",
+        "ar": "التفاح",
+        "fr": "Pomme",
+        "ru": "Яблоко"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Peach",
+    "ar": "الخوخ",
+    "fr": "Pêche",
+    "ru": "Персик",
+    "fields": {
+      "slug": "malt-peach",
+      "position": 13,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Peach",
+        "ar": "الخوخ",
+        "fr": "Pêche",
+        "ru": "Персик"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Peach — 330 ml",
+    "ar": "الخوخ — 330 مل",
+    "fr": "Pêche — 330 ml",
+    "ru": "Персик — 330 ml",
+    "fields": {
+      "slug": "planned-malt-peach-1-1",
+      "position": 19,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-peach"
+        ]
+      },
+      "flavour": {
+        "en": "Peach",
+        "ar": "الخوخ",
+        "fr": "Pêche",
+        "ru": "Персик"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Peach — 250 ml",
+    "ar": "الخوخ — 250 مل",
+    "fr": "Pêche — 250 ml",
+    "ru": "Персик — 250 ml",
+    "fields": {
+      "slug": "planned-malt-peach-2-1",
+      "position": 20,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-peach"
+        ]
+      },
+      "flavour": {
+        "en": "Peach",
+        "ar": "الخوخ",
+        "fr": "Pêche",
+        "ru": "Персик"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Strawberry",
+    "ar": "الفراولة",
+    "fr": "Fraise",
+    "ru": "Клубника",
+    "fields": {
+      "slug": "malt-strawberry",
+      "position": 14,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Strawberry",
+        "ar": "الفراولة",
+        "fr": "Fraise",
+        "ru": "Клубника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Strawberry — 330 ml",
+    "ar": "الفراولة — 330 مل",
+    "fr": "Fraise — 330 ml",
+    "ru": "Клубника — 330 ml",
+    "fields": {
+      "slug": "planned-malt-strawberry-1-1",
+      "position": 21,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-strawberry"
+        ]
+      },
+      "flavour": {
+        "en": "Strawberry",
+        "ar": "الفراولة",
+        "fr": "Fraise",
+        "ru": "Клубника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Strawberry — 250 ml",
+    "ar": "الفراولة — 250 مل",
+    "fr": "Fraise — 250 ml",
+    "ru": "Клубника — 250 ml",
+    "fields": {
+      "slug": "planned-malt-strawberry-2-1",
+      "position": 22,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-strawberry"
+        ]
+      },
+      "flavour": {
+        "en": "Strawberry",
+        "ar": "الفراولة",
+        "fr": "Fraise",
+        "ru": "Клубника"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Pomegranate",
+    "ar": "الرمان",
+    "fr": "Grenade",
+    "ru": "Гранат",
+    "fields": {
+      "slug": "malt-pomegranate",
+      "position": 15,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Pomegranate",
+        "ar": "الرمان",
+        "fr": "Grenade",
+        "ru": "Гранат"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Pomegranate — 330 ml",
+    "ar": "الرمان — 330 مل",
+    "fr": "Grenade — 330 ml",
+    "ru": "Гранат — 330 ml",
+    "fields": {
+      "slug": "planned-malt-pomegranate-1-1",
+      "position": 23,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-pomegranate"
+        ]
+      },
+      "flavour": {
+        "en": "Pomegranate",
+        "ar": "الرمان",
+        "fr": "Grenade",
+        "ru": "Гранат"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Pomegranate — 250 ml",
+    "ar": "الرمان — 250 مل",
+    "fr": "Grenade — 250 ml",
+    "ru": "Гранат — 250 ml",
+    "fields": {
+      "slug": "planned-malt-pomegranate-2-1",
+      "position": 24,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-pomegranate"
+        ]
+      },
+      "flavour": {
+        "en": "Pomegranate",
+        "ar": "الرمان",
+        "fr": "Grenade",
+        "ru": "Гранат"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Mango",
+    "ar": "المانجو",
+    "fr": "Mangue",
+    "ru": "Манго",
+    "fields": {
+      "slug": "malt-mango",
+      "position": 16,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Mango",
+        "ar": "المانجو",
+        "fr": "Mangue",
+        "ru": "Манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Mango — 330 ml",
+    "ar": "المانجو — 330 مل",
+    "fr": "Mangue — 330 ml",
+    "ru": "Манго — 330 ml",
+    "fields": {
+      "slug": "planned-malt-mango-1-1",
+      "position": 25,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-mango"
+        ]
+      },
+      "flavour": {
+        "en": "Mango",
+        "ar": "المانجو",
+        "fr": "Mangue",
+        "ru": "Манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Mango — 250 ml",
+    "ar": "المانجو — 250 مل",
+    "fr": "Mangue — 250 ml",
+    "ru": "Манго — 250 ml",
+    "fields": {
+      "slug": "planned-malt-mango-2-1",
+      "position": 26,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-mango"
+        ]
+      },
+      "flavour": {
+        "en": "Mango",
+        "ar": "المانجو",
+        "fr": "Mangue",
+        "ru": "Манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Pineapple",
+    "ar": "الأناناس",
+    "fr": "Ananas",
+    "ru": "Ананас",
+    "fields": {
+      "slug": "malt-pineapple",
+      "position": 17,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "non-alcoholic-malt"
+        ]
+      },
+      "flavour": {
+        "en": "Pineapple",
+        "ar": "الأناناس",
+        "fr": "Ananas",
+        "ru": "Ананас"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Pineapple — 330 ml",
+    "ar": "الأناناس — 330 مل",
+    "fr": "Ananas — 330 ml",
+    "ru": "Ананас — 330 ml",
+    "fields": {
+      "slug": "planned-malt-pineapple-1-1",
+      "position": 27,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-pineapple"
+        ]
+      },
+      "flavour": {
+        "en": "Pineapple",
+        "ar": "الأناناس",
+        "fr": "Ananas",
+        "ru": "Ананас"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Pineapple — 250 ml",
+    "ar": "الأناناس — 250 مل",
+    "fr": "Ananas — 250 ml",
+    "ru": "Ананас — 250 ml",
+    "fields": {
+      "slug": "planned-malt-pineapple-2-1",
+      "position": 28,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "malt-pineapple"
+        ]
+      },
+      "flavour": {
+        "en": "Pineapple",
+        "ar": "الأناناس",
+        "fr": "Ananas",
+        "ru": "Ананас"
+      }
+    }
+  },
+  {
+    "module": "CatalogGroups",
+    "en": "Energy Drinks",
+    "ar": "مشروبات الطاقة",
+    "fr": "Boissons énergisantes",
+    "ru": "Энергетические напитки",
+    "fields": {
+      "slug": "energy-drinks",
+      "position": 3,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogBrands",
+    "en": "RHAINO",
+    "ar": "راينو",
+    "fr": "RHAINO",
+    "ru": "RHAINO",
+    "fields": {
+      "slug": "rhaino",
+      "position": 3,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Original",
+    "ar": "الأصلي",
+    "fr": "Original",
+    "ru": "Оригинальный",
+    "fields": {
+      "slug": "energy-original",
+      "position": 18,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Original",
+        "ar": "الأصلي",
+        "fr": "Original",
+        "ru": "Оригинальный"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Original — 250 ml",
+    "ar": "الأصلي — 250 مل",
+    "fr": "Original — 250 ml",
+    "ru": "Оригинальный — 250 ml",
+    "fields": {
+      "slug": "planned-energy-original-1-1",
+      "position": 29,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-original"
+        ]
+      },
+      "flavour": {
+        "en": "Original",
+        "ar": "الأصلي",
+        "fr": "Original",
+        "ru": "Оригинальный"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Original — 250 ml",
+    "ar": "الأصلي — 250 مل",
+    "fr": "Original — 250 ml",
+    "ru": "Оригинальный — 250 ml",
+    "fields": {
+      "slug": "planned-energy-original-1-2",
+      "position": 30,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-original"
+        ]
+      },
+      "flavour": {
+        "en": "Original",
+        "ar": "الأصلي",
+        "fr": "Original",
+        "ru": "Оригинальный"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Blueberry",
+    "ar": "التوت الأزرق",
+    "fr": "Myrtille",
+    "ru": "Черника",
+    "fields": {
+      "slug": "energy-blueberry",
+      "position": 19,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Blueberry",
+        "ar": "التوت الأزرق",
+        "fr": "Myrtille",
+        "ru": "Черника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Blueberry — 250 ml",
+    "ar": "التوت الأزرق — 250 مل",
+    "fr": "Myrtille — 250 ml",
+    "ru": "Черника — 250 ml",
+    "fields": {
+      "slug": "planned-energy-blueberry-1-1",
+      "position": 31,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-blueberry"
+        ]
+      },
+      "flavour": {
+        "en": "Blueberry",
+        "ar": "التوت الأزرق",
+        "fr": "Myrtille",
+        "ru": "Черника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Blueberry — 250 ml",
+    "ar": "التوت الأزرق — 250 مل",
+    "fr": "Myrtille — 250 ml",
+    "ru": "Черника — 250 ml",
+    "fields": {
+      "slug": "planned-energy-blueberry-1-2",
+      "position": 32,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-blueberry"
+        ]
+      },
+      "flavour": {
+        "en": "Blueberry",
+        "ar": "التوت الأزرق",
+        "fr": "Myrtille",
+        "ru": "Черника"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Watermelon",
+    "ar": "البطيخ",
+    "fr": "Pastèque",
+    "ru": "Арбуз",
+    "fields": {
+      "slug": "energy-watermelon",
+      "position": 20,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Watermelon",
+        "ar": "البطيخ",
+        "fr": "Pastèque",
+        "ru": "Арбуз"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Watermelon — 250 ml",
+    "ar": "البطيخ — 250 مل",
+    "fr": "Pastèque — 250 ml",
+    "ru": "Арбуз — 250 ml",
+    "fields": {
+      "slug": "planned-energy-watermelon-1-1",
+      "position": 33,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-watermelon"
+        ]
+      },
+      "flavour": {
+        "en": "Watermelon",
+        "ar": "البطيخ",
+        "fr": "Pastèque",
+        "ru": "Арбуз"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Watermelon — 250 ml",
+    "ar": "البطيخ — 250 مل",
+    "fr": "Pastèque — 250 ml",
+    "ru": "Арбуз — 250 ml",
+    "fields": {
+      "slug": "planned-energy-watermelon-1-2",
+      "position": 34,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-watermelon"
+        ]
+      },
+      "flavour": {
+        "en": "Watermelon",
+        "ar": "البطيخ",
+        "fr": "Pastèque",
+        "ru": "Арбуз"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Tropical Fruits",
+    "ar": "الفواكه الاستوائية",
+    "fr": "Fruits tropicaux",
+    "ru": "Тропические фрукты",
+    "fields": {
+      "slug": "energy-tropical",
+      "position": 21,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Tropical Fruits",
+        "ar": "الفواكه الاستوائية",
+        "fr": "Fruits tropicaux",
+        "ru": "Тропические фрукты"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Tropical Fruits — 250 ml",
+    "ar": "الفواكه الاستوائية — 250 مل",
+    "fr": "Fruits tropicaux — 250 ml",
+    "ru": "Тропические фрукты — 250 ml",
+    "fields": {
+      "slug": "planned-energy-tropical-1-1",
+      "position": 35,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-tropical"
+        ]
+      },
+      "flavour": {
+        "en": "Tropical Fruits",
+        "ar": "الفواكه الاستوائية",
+        "fr": "Fruits tropicaux",
+        "ru": "Тропические фрукты"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Tropical Fruits — 250 ml",
+    "ar": "الفواكه الاستوائية — 250 مل",
+    "fr": "Fruits tropicaux — 250 ml",
+    "ru": "Тропические фрукты — 250 ml",
+    "fields": {
+      "slug": "planned-energy-tropical-1-2",
+      "position": 36,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-tropical"
+        ]
+      },
+      "flavour": {
+        "en": "Tropical Fruits",
+        "ar": "الفواكه الاستوائية",
+        "fr": "Fruits tropicaux",
+        "ru": "Тропические фрукты"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Mango & Passion Fruit",
+    "ar": "المانجو والباشن فروت",
+    "fr": "Mangue et fruit de la passion",
+    "ru": "Манго и маракуйя",
+    "fields": {
+      "slug": "energy-mango-passion",
+      "position": 22,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Mango & Passion Fruit",
+        "ar": "المانجو والباشن فروت",
+        "fr": "Mangue et fruit de la passion",
+        "ru": "Манго и маракуйя"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Mango & Passion Fruit — 250 ml",
+    "ar": "المانجو والباشن فروت — 250 مل",
+    "fr": "Mangue et fruit de la passion — 250 ml",
+    "ru": "Манго и маракуйя — 250 ml",
+    "fields": {
+      "slug": "planned-energy-mango-passion-1-1",
+      "position": 37,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-mango-passion"
+        ]
+      },
+      "flavour": {
+        "en": "Mango & Passion Fruit",
+        "ar": "المانجو والباشن فروت",
+        "fr": "Mangue et fruit de la passion",
+        "ru": "Манго и маракуйя"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Mango & Passion Fruit — 250 ml",
+    "ar": "المانجو والباشن فروت — 250 مل",
+    "fr": "Mangue et fruit de la passion — 250 ml",
+    "ru": "Манго и маракуйя — 250 ml",
+    "fields": {
+      "slug": "planned-energy-mango-passion-1-2",
+      "position": 38,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-mango-passion"
+        ]
+      },
+      "flavour": {
+        "en": "Mango & Passion Fruit",
+        "ar": "المانجو والباشن فروت",
+        "fr": "Mangue et fruit de la passion",
+        "ru": "Манго и маракуйя"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Mixed Berries",
+    "ar": "التوت المشكّل",
+    "fr": "Fruits rouges mélangés",
+    "ru": "Ягодный микс",
+    "fields": {
+      "slug": "energy-mixed-berries",
+      "position": 23,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Mixed Berries",
+        "ar": "التوت المشكّل",
+        "fr": "Fruits rouges mélangés",
+        "ru": "Ягодный микс"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Mixed Berries — 250 ml",
+    "ar": "التوت المشكّل — 250 مل",
+    "fr": "Fruits rouges mélangés — 250 ml",
+    "ru": "Ягодный микс — 250 ml",
+    "fields": {
+      "slug": "planned-energy-mixed-berries-1-1",
+      "position": 39,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-mixed-berries"
+        ]
+      },
+      "flavour": {
+        "en": "Mixed Berries",
+        "ar": "التوت المشكّل",
+        "fr": "Fruits rouges mélangés",
+        "ru": "Ягодный микс"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Mixed Berries — 250 ml",
+    "ar": "التوت المشكّل — 250 مل",
+    "fr": "Fruits rouges mélangés — 250 ml",
+    "ru": "Ягодный микс — 250 ml",
+    "fields": {
+      "slug": "planned-energy-mixed-berries-1-2",
+      "position": 40,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-mixed-berries"
+        ]
+      },
+      "flavour": {
+        "en": "Mixed Berries",
+        "ar": "التوت المشكّل",
+        "fr": "Fruits rouges mélangés",
+        "ru": "Ягодный микс"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Peach",
+    "ar": "الخوخ",
+    "fr": "Pêche",
+    "ru": "Персик",
+    "fields": {
+      "slug": "energy-peach",
+      "position": 24,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Peach",
+        "ar": "الخوخ",
+        "fr": "Pêche",
+        "ru": "Персик"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Peach — 250 ml",
+    "ar": "الخوخ — 250 مل",
+    "fr": "Pêche — 250 ml",
+    "ru": "Персик — 250 ml",
+    "fields": {
+      "slug": "planned-energy-peach-1-1",
+      "position": 41,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-peach"
+        ]
+      },
+      "flavour": {
+        "en": "Peach",
+        "ar": "الخوخ",
+        "fr": "Pêche",
+        "ru": "Персик"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Peach — 250 ml",
+    "ar": "الخوخ — 250 مل",
+    "fr": "Pêche — 250 ml",
+    "ru": "Персик — 250 ml",
+    "fields": {
+      "slug": "planned-energy-peach-1-2",
+      "position": 42,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-peach"
+        ]
+      },
+      "flavour": {
+        "en": "Peach",
+        "ar": "الخوخ",
+        "fr": "Pêche",
+        "ru": "Персик"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Green Apple",
+    "ar": "التفاح الأخضر",
+    "fr": "Pomme verte",
+    "ru": "Зелёное яблоко",
+    "fields": {
+      "slug": "energy-green-apple",
+      "position": 25,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Green Apple",
+        "ar": "التفاح الأخضر",
+        "fr": "Pomme verte",
+        "ru": "Зелёное яблоко"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Green Apple — 250 ml",
+    "ar": "التفاح الأخضر — 250 مل",
+    "fr": "Pomme verte — 250 ml",
+    "ru": "Зелёное яблоко — 250 ml",
+    "fields": {
+      "slug": "planned-energy-green-apple-1-1",
+      "position": 43,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-green-apple"
+        ]
+      },
+      "flavour": {
+        "en": "Green Apple",
+        "ar": "التفاح الأخضر",
+        "fr": "Pomme verte",
+        "ru": "Зелёное яблоко"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Green Apple — 250 ml",
+    "ar": "التفاح الأخضر — 250 مل",
+    "fr": "Pomme verte — 250 ml",
+    "ru": "Зелёное яблоко — 250 ml",
+    "fields": {
+      "slug": "planned-energy-green-apple-1-2",
+      "position": 44,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-green-apple"
+        ]
+      },
+      "flavour": {
+        "en": "Green Apple",
+        "ar": "التفاح الأخضر",
+        "fr": "Pomme verte",
+        "ru": "Зелёное яблоко"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Strawberry",
+    "ar": "الفراولة",
+    "fr": "Fraise",
+    "ru": "Клубника",
+    "fields": {
+      "slug": "energy-strawberry",
+      "position": 26,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Strawberry",
+        "ar": "الفراولة",
+        "fr": "Fraise",
+        "ru": "Клубника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Strawberry — 250 ml",
+    "ar": "الفراولة — 250 مل",
+    "fr": "Fraise — 250 ml",
+    "ru": "Клубника — 250 ml",
+    "fields": {
+      "slug": "planned-energy-strawberry-1-1",
+      "position": 45,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-strawberry"
+        ]
+      },
+      "flavour": {
+        "en": "Strawberry",
+        "ar": "الفراولة",
+        "fr": "Fraise",
+        "ru": "Клубника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Strawberry — 250 ml",
+    "ar": "الفراولة — 250 مل",
+    "fr": "Fraise — 250 ml",
+    "ru": "Клубника — 250 ml",
+    "fields": {
+      "slug": "planned-energy-strawberry-1-2",
+      "position": 46,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-strawberry"
+        ]
+      },
+      "flavour": {
+        "en": "Strawberry",
+        "ar": "الفراولة",
+        "fr": "Fraise",
+        "ru": "Клубника"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Pomegranate",
+    "ar": "الرمان",
+    "fr": "Grenade",
+    "ru": "Гранат",
+    "fields": {
+      "slug": "energy-pomegranate",
+      "position": 27,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Pomegranate",
+        "ar": "الرمان",
+        "fr": "Grenade",
+        "ru": "Гранат"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Pomegranate — 250 ml",
+    "ar": "الرمان — 250 مل",
+    "fr": "Grenade — 250 ml",
+    "ru": "Гранат — 250 ml",
+    "fields": {
+      "slug": "planned-energy-pomegranate-1-1",
+      "position": 47,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-pomegranate"
+        ]
+      },
+      "flavour": {
+        "en": "Pomegranate",
+        "ar": "الرمان",
+        "fr": "Grenade",
+        "ru": "Гранат"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Pomegranate — 250 ml",
+    "ar": "الرمان — 250 مل",
+    "fr": "Grenade — 250 ml",
+    "ru": "Гранат — 250 ml",
+    "fields": {
+      "slug": "planned-energy-pomegranate-1-2",
+      "position": 48,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-pomegranate"
+        ]
+      },
+      "flavour": {
+        "en": "Pomegranate",
+        "ar": "الرمان",
+        "fr": "Grenade",
+        "ru": "Гранат"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Lemon & Lime",
+    "ar": "الليمون والليمون الأخضر",
+    "fr": "Citron et citron vert",
+    "ru": "Лимон и лайм",
+    "fields": {
+      "slug": "energy-lemon-lime",
+      "position": 28,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "energy-drinks"
+        ],
+        "brand": [
+          "CatalogBrands",
+          "rhaino"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon & Lime",
+        "ar": "الليمون والليمون الأخضر",
+        "fr": "Citron et citron vert",
+        "ru": "Лимон и лайм"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemon & Lime — 250 ml",
+    "ar": "الليمون والليمون الأخضر — 250 مل",
+    "fr": "Citron et citron vert — 250 ml",
+    "ru": "Лимон и лайм — 250 ml",
+    "fields": {
+      "slug": "planned-energy-lemon-lime-1-1",
+      "position": 49,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-lemon-lime"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon & Lime",
+        "ar": "الليمون والليمون الأخضر",
+        "fr": "Citron et citron vert",
+        "ru": "Лимон и лайм"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemon & Lime — 250 ml",
+    "ar": "الليمون والليمون الأخضر — 250 مل",
+    "fr": "Citron et citron vert — 250 ml",
+    "ru": "Лимон и лайм — 250 ml",
+    "fields": {
+      "slug": "planned-energy-lemon-lime-1-2",
+      "position": 50,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Slim Can",
+        "ar": "علبة معدنية نحيفة",
+        "fr": "Canette fine",
+        "ru": "Узкая банка"
+      },
+      "volume": 250,
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "energy-lemon-lime"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon & Lime",
+        "ar": "الليمون والليمون الأخضر",
+        "fr": "Citron et citron vert",
+        "ru": "Лимон и лайм"
+      }
+    }
+  },
+  {
+    "module": "CatalogGroups",
+    "en": "Carbonated Soft Drinks",
+    "ar": "المشروبات الغازية",
+    "fr": "Boissons gazeuses",
+    "ru": "Газированные напитки",
+    "fields": {
+      "slug": "carbonated-soft-drinks",
+      "position": 4,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Cola",
+    "ar": "الكولا",
+    "fr": "Cola",
+    "ru": "Кола",
+    "fields": {
+      "slug": "soft-cola",
+      "position": 29,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "carbonated-soft-drinks"
+        ]
+      },
+      "flavour": {
+        "en": "Cola",
+        "ar": "الكولا",
+        "fr": "Cola",
+        "ru": "Кола"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Cola — 250 ml",
+    "ar": "الكولا — 250 مل",
+    "fr": "Cola — 250 ml",
+    "ru": "Кола — 250 ml",
+    "fields": {
+      "slug": "planned-soft-cola-1-1",
+      "position": 51,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soft-cola"
+        ]
+      },
+      "flavour": {
+        "en": "Cola",
+        "ar": "الكولا",
+        "fr": "Cola",
+        "ru": "Кола"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Cola — 250 ml",
+    "ar": "الكولا — 250 مل",
+    "fr": "Cola — 250 ml",
+    "ru": "Кола — 250 ml",
+    "fields": {
+      "slug": "planned-soft-cola-2-1",
+      "position": 52,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soft-cola"
+        ]
+      },
+      "flavour": {
+        "en": "Cola",
+        "ar": "الكولا",
+        "fr": "Cola",
+        "ru": "Кола"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Orange",
+    "ar": "البرتقال",
+    "fr": "Orange",
+    "ru": "Апельсин",
+    "fields": {
+      "slug": "soft-orange",
+      "position": 30,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "carbonated-soft-drinks"
+        ]
+      },
+      "flavour": {
+        "en": "Orange",
+        "ar": "البرتقال",
+        "fr": "Orange",
+        "ru": "Апельсин"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Orange — 250 ml",
+    "ar": "البرتقال — 250 مل",
+    "fr": "Orange — 250 ml",
+    "ru": "Апельсин — 250 ml",
+    "fields": {
+      "slug": "planned-soft-orange-1-1",
+      "position": 53,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soft-orange"
+        ]
+      },
+      "flavour": {
+        "en": "Orange",
+        "ar": "البرتقال",
+        "fr": "Orange",
+        "ru": "Апельсин"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Orange — 250 ml",
+    "ar": "البرتقال — 250 مل",
+    "fr": "Orange — 250 ml",
+    "ru": "Апельсин — 250 ml",
+    "fields": {
+      "slug": "planned-soft-orange-2-1",
+      "position": 54,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soft-orange"
+        ]
+      },
+      "flavour": {
+        "en": "Orange",
+        "ar": "البرتقال",
+        "fr": "Orange",
+        "ru": "Апельсин"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Lemon",
+    "ar": "الليمون",
+    "fr": "Citron",
+    "ru": "Лимон",
+    "fields": {
+      "slug": "soft-lemon",
+      "position": 31,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "carbonated-soft-drinks"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon",
+        "ar": "الليمون",
+        "fr": "Citron",
+        "ru": "Лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemon — 250 ml",
+    "ar": "الليمون — 250 مل",
+    "fr": "Citron — 250 ml",
+    "ru": "Лимон — 250 ml",
+    "fields": {
+      "slug": "planned-soft-lemon-1-1",
+      "position": 55,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soft-lemon"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon",
+        "ar": "الليمون",
+        "fr": "Citron",
+        "ru": "Лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemon — 250 ml",
+    "ar": "الليمون — 250 مل",
+    "fr": "Citron — 250 ml",
+    "ru": "Лимон — 250 ml",
+    "fields": {
+      "slug": "planned-soft-lemon-2-1",
+      "position": 56,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 250,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soft-lemon"
+        ]
+      },
+      "flavour": {
+        "en": "Lemon",
+        "ar": "الليمون",
+        "fr": "Citron",
+        "ru": "Лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogGroups",
+    "en": "Mocktails",
+    "ar": "الموكتيلات",
+    "fr": "Mocktails",
+    "ru": "Безалкогольные коктейли",
+    "fields": {
+      "slug": "mocktails",
+      "position": 5,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Virgin Mojito",
+    "ar": "موهيتو بدون كحول",
+    "fr": "Mojito sans alcool",
+    "ru": "Безалкогольный мохито",
+    "fields": {
+      "slug": "virgin-mojito",
+      "position": 32,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Virgin Mojito — 330 ml",
+    "ar": "موهيتو بدون كحول — 330 مل",
+    "fr": "Mojito sans alcool — 330 ml",
+    "ru": "Безалкогольный мохито — 330 ml",
+    "fields": {
+      "slug": "planned-virgin-mojito-1-1",
+      "position": 57,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "virgin-mojito"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Lemonade",
+    "ar": "ليمونادة",
+    "fr": "Limonade",
+    "ru": "Лимонад",
+    "fields": {
+      "slug": "lemonade",
+      "position": 33,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lemonade — 330 ml",
+    "ar": "ليمونادة — 330 مل",
+    "fr": "Limonade — 330 ml",
+    "ru": "Лимонад — 330 ml",
+    "fields": {
+      "slug": "planned-lemonade-1-1",
+      "position": 58,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "lemonade"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Cola & Lemon",
+    "ar": "كولا بالليمون",
+    "fr": "Cola et citron",
+    "ru": "Кола с лимоном",
+    "fields": {
+      "slug": "cola-lemon",
+      "position": 34,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Cola & Lemon — 330 ml",
+    "ar": "كولا بالليمون — 330 مل",
+    "fr": "Cola et citron — 330 ml",
+    "ru": "Кола с лимоном — 330 ml",
+    "fields": {
+      "slug": "planned-cola-lemon-1-1",
+      "position": 59,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "cola-lemon"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Shirley Temple",
+    "ar": "شيرلي تمبل",
+    "fr": "Shirley Temple",
+    "ru": "Ширли Темпл",
+    "fields": {
+      "slug": "shirley-temple",
+      "position": 35,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Shirley Temple — 330 ml",
+    "ar": "شيرلي تمبل — 330 مل",
+    "fr": "Shirley Temple — 330 ml",
+    "ru": "Ширли Темпл — 330 ml",
+    "fields": {
+      "slug": "planned-shirley-temple-1-1",
+      "position": 60,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "shirley-temple"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Virgin Paloma",
+    "ar": "بالوما بدون كحول",
+    "fr": "Paloma sans alcool",
+    "ru": "Безалкогольная палома",
+    "fields": {
+      "slug": "virgin-paloma",
+      "position": 36,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Virgin Paloma — 330 ml",
+    "ar": "بالوما بدون كحول — 330 مل",
+    "fr": "Paloma sans alcool — 330 ml",
+    "ru": "Безалкогольная палома — 330 ml",
+    "fields": {
+      "slug": "planned-virgin-paloma-1-1",
+      "position": 61,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "virgin-paloma"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Virgin Blue Lagoon",
+    "ar": "بلو لاغون بدون كحول",
+    "fr": "Blue Lagoon sans alcool",
+    "ru": "Безалкогольная голубая лагуна",
+    "fields": {
+      "slug": "virgin-blue-lagoon",
+      "position": 37,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Virgin Blue Lagoon — 330 ml",
+    "ar": "بلو لاغون بدون كحول — 330 مل",
+    "fr": "Blue Lagoon sans alcool — 330 ml",
+    "ru": "Безалкогольная голубая лагуна — 330 ml",
+    "fields": {
+      "slug": "planned-virgin-blue-lagoon-1-1",
+      "position": 62,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "virgin-blue-lagoon"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Cinderella",
+    "ar": "سندريلا",
+    "fr": "Cinderella",
+    "ru": "Золушка",
+    "fields": {
+      "slug": "cinderella",
+      "position": 38,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Cinderella — 330 ml",
+    "ar": "سندريلا — 330 مل",
+    "fr": "Cinderella — 330 ml",
+    "ru": "Золушка — 330 ml",
+    "fields": {
+      "slug": "planned-cinderella-1-1",
+      "position": 63,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "cinderella"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Roy Rogers",
+    "ar": "روي روجرز",
+    "fr": "Roy Rogers",
+    "ru": "Рой Роджерс",
+    "fields": {
+      "slug": "roy-rogers",
+      "position": 39,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Roy Rogers — 330 ml",
+    "ar": "روي روجرز — 330 مل",
+    "fr": "Roy Rogers — 330 ml",
+    "ru": "Рой Роджерс — 330 ml",
+    "fields": {
+      "slug": "planned-roy-rogers-1-1",
+      "position": 64,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "roy-rogers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Baby Bellini",
+    "ar": "بيبي بيليني",
+    "fr": "Baby Bellini",
+    "ru": "Бэби Беллини",
+    "fields": {
+      "slug": "baby-bellini",
+      "position": 40,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Baby Bellini — 330 ml",
+    "ar": "بيبي بيليني — 330 مل",
+    "fr": "Baby Bellini — 330 ml",
+    "ru": "Бэби Беллини — 330 ml",
+    "fields": {
+      "slug": "planned-baby-bellini-1-1",
+      "position": 65,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "baby-bellini"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Virgin Moscow Mule",
+    "ar": "موسكو ميول بدون كحول",
+    "fr": "Moscow Mule sans alcool",
+    "ru": "Безалкогольный московский мул",
+    "fields": {
+      "slug": "virgin-moscow-mule",
+      "position": 41,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "mocktails"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Virgin Moscow Mule — 330 ml",
+    "ar": "موسكو ميول بدون كحول — 330 مل",
+    "fr": "Moscow Mule sans alcool — 330 ml",
+    "ru": "Безалкогольный московский мул — 330 ml",
+    "fields": {
+      "slug": "planned-virgin-moscow-mule-1-1",
+      "position": 66,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 330,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "virgin-moscow-mule"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogGroups",
+    "en": "Sparkling Waters & Mixers",
+    "ar": "المياه الفوارة ومشروبات المزج",
+    "fr": "Eaux pétillantes et mixers",
+    "ru": "Газированные воды и миксеры",
+    "fields": {
+      "slug": "sparkling-waters-mixers",
+      "position": 6,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogSubgroups",
+    "en": "Unflavoured Sparkling Water",
+    "ar": "المياه الفوارة غير المنكهة",
+    "fr": "Eau pétillante nature",
+    "ru": "Газированная вода без ароматизаторов",
+    "fields": {
+      "slug": "unflavoured-sparkling",
+      "position": 4,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSubgroups",
+    "en": "Flavoured Sparkling Water",
+    "ar": "المياه الفوارة المنكهة",
+    "fr": "Eau pétillante aromatisée",
+    "ru": "Ароматизированная газированная вода",
+    "fields": {
+      "slug": "flavoured-sparkling",
+      "position": 5,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSubgroups",
+    "en": "Classic Mixers",
+    "ar": "مشروبات المزج الكلاسيكية",
+    "fr": "Mixers classiques",
+    "ru": "Классические миксеры",
+    "fields": {
+      "slug": "classic-mixers",
+      "position": 6,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Soda Water",
+    "ar": "مياه الصودا",
+    "fr": "Eau gazeuse",
+    "ru": "Содовая вода",
+    "fields": {
+      "slug": "soda-water",
+      "position": 42,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "unflavoured-sparkling"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Soda Water — 300 ml",
+    "ar": "مياه الصودا — 300 مل",
+    "fr": "Eau gazeuse — 300 ml",
+    "ru": "Содовая вода — 300 ml",
+    "fields": {
+      "slug": "planned-soda-water-1-1",
+      "position": 67,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soda-water"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Soda Water — 300 ml",
+    "ar": "مياه الصودا — 300 مل",
+    "fr": "Eau gazeuse — 300 ml",
+    "ru": "Содовая вода — 300 ml",
+    "fields": {
+      "slug": "planned-soda-water-2-1",
+      "position": 68,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "soda-water"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Lime & Lemon",
+    "ar": "الليمون الأخضر والليمون",
+    "fr": "Citron vert et citron",
+    "ru": "Лайм и лимон",
+    "fields": {
+      "slug": "lime-lemon",
+      "position": 43,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "flavoured-sparkling"
+        ]
+      },
+      "flavour": {
+        "en": "Lime & Lemon",
+        "ar": "الليمون الأخضر والليمون",
+        "fr": "Citron vert et citron",
+        "ru": "Лайм и лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lime & Lemon — 300 ml",
+    "ar": "الليمون الأخضر والليمون — 300 مل",
+    "fr": "Citron vert et citron — 300 ml",
+    "ru": "Лайм и лимон — 300 ml",
+    "fields": {
+      "slug": "planned-lime-lemon-1-1",
+      "position": 69,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "lime-lemon"
+        ]
+      },
+      "flavour": {
+        "en": "Lime & Lemon",
+        "ar": "الليمون الأخضر والليمون",
+        "fr": "Citron vert et citron",
+        "ru": "Лайм и лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Lime & Lemon — 300 ml",
+    "ar": "الليمون الأخضر والليمون — 300 مل",
+    "fr": "Citron vert et citron — 300 ml",
+    "ru": "Лайм и лимон — 300 ml",
+    "fields": {
+      "slug": "planned-lime-lemon-2-1",
+      "position": 70,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "lime-lemon"
+        ]
+      },
+      "flavour": {
+        "en": "Lime & Lemon",
+        "ar": "الليمون الأخضر والليمون",
+        "fr": "Citron vert et citron",
+        "ru": "Лайм и лимон"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Passion Fruit & Pineapple",
+    "ar": "الباشن فروت والأناناس",
+    "fr": "Fruit de la passion et ananas",
+    "ru": "Маракуйя и ананас",
+    "fields": {
+      "slug": "passion-pineapple",
+      "position": 44,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "flavoured-sparkling"
+        ]
+      },
+      "flavour": {
+        "en": "Passion Fruit & Pineapple",
+        "ar": "الباشن فروت والأناناس",
+        "fr": "Fruit de la passion et ananas",
+        "ru": "Маракуйя и ананас"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Passion Fruit & Pineapple — 300 ml",
+    "ar": "الباشن فروت والأناناس — 300 مل",
+    "fr": "Fruit de la passion et ananas — 300 ml",
+    "ru": "Маракуйя и ананас — 300 ml",
+    "fields": {
+      "slug": "planned-passion-pineapple-1-1",
+      "position": 71,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "passion-pineapple"
+        ]
+      },
+      "flavour": {
+        "en": "Passion Fruit & Pineapple",
+        "ar": "الباشن فروت والأناناس",
+        "fr": "Fruit de la passion et ananas",
+        "ru": "Маракуйя и ананас"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Passion Fruit & Pineapple — 300 ml",
+    "ar": "الباشن فروت والأناناس — 300 مل",
+    "fr": "Fruit de la passion et ananas — 300 ml",
+    "ru": "Маракуйя и ананас — 300 ml",
+    "fields": {
+      "slug": "planned-passion-pineapple-2-1",
+      "position": 72,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "passion-pineapple"
+        ]
+      },
+      "flavour": {
+        "en": "Passion Fruit & Pineapple",
+        "ar": "الباشن فروت والأناناس",
+        "fr": "Fruit de la passion et ananas",
+        "ru": "Маракуйя и ананас"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Raspberry & Blueberry",
+    "ar": "توت العليق والتوت الأزرق",
+    "fr": "Framboise et myrtille",
+    "ru": "Малина и черника",
+    "fields": {
+      "slug": "raspberry-blueberry",
+      "position": 45,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "flavoured-sparkling"
+        ]
+      },
+      "flavour": {
+        "en": "Raspberry & Blueberry",
+        "ar": "توت العليق والتوت الأزرق",
+        "fr": "Framboise et myrtille",
+        "ru": "Малина и черника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Raspberry & Blueberry — 300 ml",
+    "ar": "توت العليق والتوت الأزرق — 300 مل",
+    "fr": "Framboise et myrtille — 300 ml",
+    "ru": "Малина и черника — 300 ml",
+    "fields": {
+      "slug": "planned-raspberry-blueberry-1-1",
+      "position": 73,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "raspberry-blueberry"
+        ]
+      },
+      "flavour": {
+        "en": "Raspberry & Blueberry",
+        "ar": "توت العليق والتوت الأزرق",
+        "fr": "Framboise et myrtille",
+        "ru": "Малина и черника"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Raspberry & Blueberry — 300 ml",
+    "ar": "توت العليق والتوت الأزرق — 300 مل",
+    "fr": "Framboise et myrtille — 300 ml",
+    "ru": "Малина и черника — 300 ml",
+    "fields": {
+      "slug": "planned-raspberry-blueberry-2-1",
+      "position": 74,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "raspberry-blueberry"
+        ]
+      },
+      "flavour": {
+        "en": "Raspberry & Blueberry",
+        "ar": "توت العليق والتوت الأزرق",
+        "fr": "Framboise et myrtille",
+        "ru": "Малина и черника"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Blood Orange & Mango",
+    "ar": "البرتقال الأحمر والمانجو",
+    "fr": "Orange sanguine et mangue",
+    "ru": "Красный апельсин и манго",
+    "fields": {
+      "slug": "blood-orange-mango",
+      "position": 46,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "flavoured-sparkling"
+        ]
+      },
+      "flavour": {
+        "en": "Blood Orange & Mango",
+        "ar": "البرتقال الأحمر والمانجو",
+        "fr": "Orange sanguine et mangue",
+        "ru": "Красный апельсин и манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Blood Orange & Mango — 300 ml",
+    "ar": "البرتقال الأحمر والمانجو — 300 مل",
+    "fr": "Orange sanguine et mangue — 300 ml",
+    "ru": "Красный апельсин и манго — 300 ml",
+    "fields": {
+      "slug": "planned-blood-orange-mango-1-1",
+      "position": 75,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "blood-orange-mango"
+        ]
+      },
+      "flavour": {
+        "en": "Blood Orange & Mango",
+        "ar": "البرتقال الأحمر والمانجو",
+        "fr": "Orange sanguine et mangue",
+        "ru": "Красный апельсин и манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Blood Orange & Mango — 300 ml",
+    "ar": "البرتقال الأحمر والمانجو — 300 مل",
+    "fr": "Orange sanguine et mangue — 300 ml",
+    "ru": "Красный апельсин и манго — 300 ml",
+    "fields": {
+      "slug": "planned-blood-orange-mango-2-1",
+      "position": 76,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "blood-orange-mango"
+        ]
+      },
+      "flavour": {
+        "en": "Blood Orange & Mango",
+        "ar": "البرتقال الأحمر والمانجو",
+        "fr": "Orange sanguine et mangue",
+        "ru": "Красный апельсин и манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Orange & Mango",
+    "ar": "البرتقال والمانجو",
+    "fr": "Orange et mangue",
+    "ru": "Апельсин и манго",
+    "fields": {
+      "slug": "orange-mango",
+      "position": 47,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "flavoured-sparkling"
+        ]
+      },
+      "flavour": {
+        "en": "Orange & Mango",
+        "ar": "البرتقال والمانجو",
+        "fr": "Orange et mangue",
+        "ru": "Апельсин и манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Orange & Mango — 300 ml",
+    "ar": "البرتقال والمانجو — 300 مل",
+    "fr": "Orange et mangue — 300 ml",
+    "ru": "Апельсин и манго — 300 ml",
+    "fields": {
+      "slug": "planned-orange-mango-1-1",
+      "position": 77,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "orange-mango"
+        ]
+      },
+      "flavour": {
+        "en": "Orange & Mango",
+        "ar": "البرتقال والمانجو",
+        "fr": "Orange et mangue",
+        "ru": "Апельсин и манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Orange & Mango — 300 ml",
+    "ar": "البرتقال والمانجو — 300 مل",
+    "fr": "Orange et mangue — 300 ml",
+    "ru": "Апельсин и манго — 300 ml",
+    "fields": {
+      "slug": "planned-orange-mango-2-1",
+      "position": 78,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "orange-mango"
+        ]
+      },
+      "flavour": {
+        "en": "Orange & Mango",
+        "ar": "البرتقال والمانجو",
+        "fr": "Orange et mangue",
+        "ru": "Апельсин и манго"
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Indian Tonic Water",
+    "ar": "مياه التونيك الهندية",
+    "fr": "Tonic indien",
+    "ru": "Индийский тоник",
+    "fields": {
+      "slug": "indian-tonic",
+      "position": 48,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "classic-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Indian Tonic Water — 300 ml",
+    "ar": "مياه التونيك الهندية — 300 مل",
+    "fr": "Tonic indien — 300 ml",
+    "ru": "Индийский тоник — 300 ml",
+    "fields": {
+      "slug": "planned-indian-tonic-1-1",
+      "position": 79,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "indian-tonic"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Indian Tonic Water — 300 ml",
+    "ar": "مياه التونيك الهندية — 300 مل",
+    "fr": "Tonic indien — 300 ml",
+    "ru": "Индийский тоник — 300 ml",
+    "fields": {
+      "slug": "planned-indian-tonic-2-1",
+      "position": 80,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "indian-tonic"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Zero Sugar Tonic Water",
+    "ar": "مياه التونيك الخالية من السكر",
+    "fr": "Tonic sans sucre",
+    "ru": "Тоник без сахара",
+    "fields": {
+      "slug": "zero-sugar-tonic",
+      "position": 49,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "classic-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Zero Sugar Tonic Water — 300 ml",
+    "ar": "مياه التونيك الخالية من السكر — 300 مل",
+    "fr": "Tonic sans sucre — 300 ml",
+    "ru": "Тоник без сахара — 300 ml",
+    "fields": {
+      "slug": "planned-zero-sugar-tonic-1-1",
+      "position": 81,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "zero-sugar-tonic"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Zero Sugar Tonic Water — 300 ml",
+    "ar": "مياه التونيك الخالية من السكر — 300 مل",
+    "fr": "Tonic sans sucre — 300 ml",
+    "ru": "Тоник без сахара — 300 ml",
+    "fields": {
+      "slug": "planned-zero-sugar-tonic-2-1",
+      "position": 82,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "zero-sugar-tonic"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Bitter Lemon",
+    "ar": "الليمون المر",
+    "fr": "Bitter Lemon",
+    "ru": "Горький лимон",
+    "fields": {
+      "slug": "bitter-lemon",
+      "position": 50,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "classic-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Bitter Lemon — 300 ml",
+    "ar": "الليمون المر — 300 مل",
+    "fr": "Bitter Lemon — 300 ml",
+    "ru": "Горький лимон — 300 ml",
+    "fields": {
+      "slug": "planned-bitter-lemon-1-1",
+      "position": 83,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "bitter-lemon"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Bitter Lemon — 300 ml",
+    "ar": "الليمون المر — 300 مل",
+    "fr": "Bitter Lemon — 300 ml",
+    "ru": "Горький лимон — 300 ml",
+    "fields": {
+      "slug": "planned-bitter-lemon-2-1",
+      "position": 84,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "bitter-lemon"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Ginger Ale",
+    "ar": "مشروب الزنجبيل الغازي",
+    "fr": "Ginger ale",
+    "ru": "Имбирный эль",
+    "fields": {
+      "slug": "ginger-ale",
+      "position": 51,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "classic-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Ginger Ale — 300 ml",
+    "ar": "مشروب الزنجبيل الغازي — 300 مل",
+    "fr": "Ginger ale — 300 ml",
+    "ru": "Имбирный эль — 300 ml",
+    "fields": {
+      "slug": "planned-ginger-ale-1-1",
+      "position": 85,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "ginger-ale"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Ginger Ale — 300 ml",
+    "ar": "مشروب الزنجبيل الغازي — 300 مل",
+    "fr": "Ginger ale — 300 ml",
+    "ru": "Имбирный эль — 300 ml",
+    "fields": {
+      "slug": "planned-ginger-ale-2-1",
+      "position": 86,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "ginger-ale"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogProducts",
+    "en": "Elderflower Tonic Water",
+    "ar": "مياه التونيك بنكهة زهر البيلسان",
+    "fr": "Tonic à la fleur de sureau",
+    "ru": "Тоник с бузиной",
+    "fields": {
+      "slug": "elderflower-tonic",
+      "position": 52,
+      "display": "auto",
+      "enabled": true,
+      "_refs": {
+        "group": [
+          "CatalogGroups",
+          "sparkling-waters-mixers"
+        ],
+        "subgroup": [
+          "CatalogSubgroups",
+          "classic-mixers"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Elderflower Tonic Water — 300 ml",
+    "ar": "مياه التونيك بنكهة زهر البيلسان — 300 مل",
+    "fr": "Tonic à la fleur de sureau — 300 ml",
+    "ru": "Тоник с бузиной — 300 ml",
+    "fields": {
+      "slug": "planned-elderflower-tonic-1-1",
+      "position": 87,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Glass Bottle",
+        "ar": "زجاجة",
+        "fr": "Bouteille en verre",
+        "ru": "Стеклянная бутылка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "elderflower-tonic"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Elderflower Tonic Water — 300 ml",
+    "ar": "مياه التونيك بنكهة زهر البيلسان — 300 مل",
+    "fr": "Tonic à la fleur de sureau — 300 ml",
+    "ru": "Тоник с бузиной — 300 ml",
+    "fields": {
+      "slug": "planned-elderflower-tonic-2-1",
+      "position": 88,
+      "display": "auto",
+      "enabled": true,
+      "packaging": {
+        "en": "Can",
+        "ar": "علبة معدنية",
+        "fr": "Canette",
+        "ru": "Банка"
+      },
+      "volume": 300,
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "elderflower-tonic"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Vitamins",
+    "ar": "الفيتامينات",
+    "fr": "Vitamines",
+    "ru": "Витамины",
+    "fields": {
+      "slug": "vitamins",
+      "position": 1,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Minerals",
+    "ar": "المعادن",
+    "fr": "Minéraux",
+    "ru": "Минералы",
+    "fields": {
+      "slug": "minerals",
+      "position": 2,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Electrolytes",
+    "ar": "الإلكتروليتات",
+    "fr": "Électrolytes",
+    "ru": "Электролиты",
+    "fields": {
+      "slug": "electrolytes",
+      "position": 3,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Collagen origin",
+    "ar": "مصدر الكولاجين",
+    "fr": "Origine du collagène",
+    "ru": "Происхождение коллагена",
+    "fields": {
+      "slug": "collagen-origin",
+      "position": 4,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Protein origin",
+    "ar": "مصدر البروتين",
+    "fr": "Origine des protéines",
+    "ru": "Происхождение белка",
+    "fields": {
+      "slug": "protein-origin",
+      "position": 5,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Osmolality",
+    "ar": "الأسمولالية",
+    "fr": "Osmolalité",
+    "ru": "Осмоляльность",
+    "fields": {
+      "slug": "osmolality",
+      "position": 6,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Caffeine",
+    "ar": "الكافيين",
+    "fr": "Caféine",
+    "ru": "Кофеин",
+    "fields": {
+      "slug": "caffeine",
+      "position": 7,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Taurine",
+    "ar": "التورين",
+    "fr": "Taurine",
+    "ru": "Таурин",
+    "fields": {
+      "slug": "taurine",
+      "position": 8,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Alcohol content",
+    "ar": "محتوى الكحول",
+    "fr": "Teneur en alcool",
+    "ru": "Содержание алкоголя",
+    "fields": {
+      "slug": "alcohol",
+      "position": 9,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Quinine",
+    "ar": "الكينين",
+    "fr": "Quinine",
+    "ru": "Хинин",
+    "fields": {
+      "slug": "quinine",
+      "position": 10,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogFields",
+    "en": "Sweeteners",
+    "ar": "المحليات",
+    "fr": "Édulcorants",
+    "ru": "Подсластители",
+    "fields": {
+      "slug": "sweeteners",
+      "position": 11,
+      "display": "auto",
+      "enabled": true
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Isotonic Drinks — Classic",
+    "ar": "المشروبات متساوية التوتر — كلاسيكي",
+    "fr": "Boissons isotoniques — Classique",
+    "ru": "Изотонические напитки — Классический",
+    "fields": {
+      "slug": "planned-isotonic-drinks-classic",
+      "position": 89,
+      "enabled": true,
+      "display": "auto",
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "isotonic-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Isotonic Drinks — Reduced Sugar",
+    "ar": "المشروبات متساوية التوتر — مخفّض السكر",
+    "fr": "Boissons isotoniques — À teneur réduite en sucre",
+    "ru": "Изотонические напитки — С пониженным содержанием сахара",
+    "fields": {
+      "slug": "planned-isotonic-drinks-reduced-sugar",
+      "position": 90,
+      "enabled": true,
+      "display": "auto",
+      "variant": {
+        "en": "Reduced Sugar",
+        "ar": "مخفّض السكر",
+        "fr": "À teneur réduite en sucre",
+        "ru": "С пониженным содержанием сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "isotonic-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Isotonic Drinks — Zero Sugar",
+    "ar": "المشروبات متساوية التوتر — خالٍ من السكر",
+    "fr": "Boissons isotoniques — Sans sucre",
+    "ru": "Изотонические напитки — Без сахара",
+    "fields": {
+      "slug": "planned-isotonic-drinks-zero-sugar",
+      "position": 91,
+      "enabled": true,
+      "display": "auto",
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "isotonic-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Electrolyte Drinks — Classic",
+    "ar": "مشروبات الإلكتروليتات — كلاسيكي",
+    "fr": "Boissons électrolytiques — Classique",
+    "ru": "Электролитные напитки — Классический",
+    "fields": {
+      "slug": "planned-electrolyte-drinks-classic",
+      "position": 92,
+      "enabled": true,
+      "display": "auto",
+      "variant": {
+        "en": "Classic",
+        "ar": "كلاسيكي",
+        "fr": "Classique",
+        "ru": "Классический"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "electrolyte-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Electrolyte Drinks — Reduced Sugar",
+    "ar": "مشروبات الإلكتروليتات — مخفّض السكر",
+    "fr": "Boissons électrolytiques — À teneur réduite en sucre",
+    "ru": "Электролитные напитки — С пониженным содержанием сахара",
+    "fields": {
+      "slug": "planned-electrolyte-drinks-reduced-sugar",
+      "position": 93,
+      "enabled": true,
+      "display": "auto",
+      "variant": {
+        "en": "Reduced Sugar",
+        "ar": "مخفّض السكر",
+        "fr": "À teneur réduite en sucre",
+        "ru": "С пониженным содержанием сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "electrolyte-drinks"
+        ]
+      }
+    }
+  },
+  {
+    "module": "CatalogSKUs",
+    "en": "Electrolyte Drinks — Zero Sugar",
+    "ar": "مشروبات الإلكتروليتات — خالٍ من السكر",
+    "fr": "Boissons électrolytiques — Sans sucre",
+    "ru": "Электролитные напитки — Без сахара",
+    "fields": {
+      "slug": "planned-electrolyte-drinks-zero-sugar",
+      "position": 94,
+      "enabled": true,
+      "display": "auto",
+      "variant": {
+        "en": "Zero Sugar",
+        "ar": "خالٍ من السكر",
+        "fr": "Sans sucre",
+        "ru": "Без сахара"
+      },
+      "_refs": {
+        "product": [
+          "CatalogProducts",
+          "electrolyte-drinks"
+        ]
+      }
+    }
+  }
+]
