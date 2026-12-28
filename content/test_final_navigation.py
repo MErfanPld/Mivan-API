@@ -29,3 +29,15 @@ class FinalNavImportTests(TestCase):
         _,_,s2=self.fixture();update_entry(s2.pk,{'en':'pending unsaved editor work','version':s2.version})
         with self.assertRaises(CommandError): call_command('apply_mivan_final_navigation',apply=True)
         self.assertEqual(Entry.objects.filter(module='Menus').count(),0)
+    def test_owner_five_link_order(self):
+        self.fixture()
+        call_command('apply_mivan_final_navigation',apply=True)
+        main=Entry.objects.get(en=MENUS[0][0]); old=main.version
+        call_command('apply_mivan_menu_order');main.refresh_from_db();self.assertEqual(main.version,old)
+        call_command('apply_mivan_menu_order',apply=True);main.refresh_from_db()
+        self.assertEqual([x['path'] for x in main.fields['links']],['','products','news','story','contact'])
+        self.assertEqual(main.fields['links'][2]['label']['en'],'Articles')
+        about=Entry.objects.get(en=MENUS[1][0])
+        self.assertEqual([x['path'] for x in about.fields['links']],['story','company-profile','business-partnerships','careers','manufacturing-technology','quality-certifications'])
+        version=main.version
+        call_command('apply_mivan_menu_order',apply=True);main.refresh_from_db();self.assertEqual(main.version,version)
