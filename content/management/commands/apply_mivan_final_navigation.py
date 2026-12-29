@@ -15,7 +15,7 @@ def label(en,ar,fr,ru): return dict(zip(LOCALES,(en,ar,fr,ru)))
 def link(path,pos,en,ar,fr,ru): return {"path":path,"position":pos,"enabled":True,"label":label(en,ar,fr,ru)}
 MENUS=(
 ("MIVAN Final Main Navigation","header",[
-link("",1,"Home","الرئيسية","Accueil","Главная"),link("story",2,"About Us","من نحن","À propos","О компании"),link("products",3,"Products","المنتجات","Produits","Продукция"),link("manufacturing-technology",4,"Manufacturing","التصنيع","Fabrication","Производство"),link("news",5,"News & Insights","الأخبار والرؤى","Actualités et perspectives","Новости и аналитика")]),
+link("story",1,"About Us","من نحن","À propos","О компании"),link("products",2,"Products","المنتجات","Produits","Продукция"),link("manufacturing-technology",3,"Manufacturing","التصنيع","Fabrication","Производство"),link("news",4,"News & Insights","الأخبار والرؤى","Actualités et perspectives","Новости и аналитика")]),
 ("MIVAN Final About Us Navigation","header",[
 link("story",1,"Our Story","قصتنا","Notre histoire","Наша история"),link("company-profile",2,"Company Profile","نبذة عن الشركة","Présentation de l’entreprise","О компании"),link("business-partnerships",3,"Business Partnerships","الشراكات التجارية","Partenariats commerciaux","Деловые партнёрства"),link("careers",4,"Careers","الفرص الوظيفية","Carrières","Карьера"),link("contact",5,"Contact Us","تواصل معنا","Contactez-nous","Контакты")]),
 ("MIVAN Final Manufacturing Navigation","header",[

@@ -41,6 +41,8 @@ class ClientNavigationTests(TestCase):
             self.assertEqual(row.fields["links"], links)
             self.assertEqual(row.fields["location"], location)
             self.assertEqual(PublishedEntry.objects.get(entry=row, is_live=True).fields["links"], links)
+        self.assertEqual([x["path"] for x in Entry.objects.get(module="Menus", en=MENUS[0][0]).fields["links"]], ["story","products","manufacturing-technology","news"])
+        self.assertTrue(PublishedEntry.objects.filter(module="Pages", path="", is_live=True).exists())
         self.assertEqual(self.snapshot(), before)
         self.assertEqual(list(PublishedEntry.objects.exclude(module="Menus").order_by("pk").values()), live_before)
         self.settings.refresh_from_db()
