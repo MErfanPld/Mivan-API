@@ -97,3 +97,33 @@ class EditorialTest(TestCase):
         cfg["active"]=False
         self.assertEqual(self.client.put("/api/v1/admin/editorial/settings/",cfg,format="json").status_code,200)
         self.assertEqual(APIClient().get("/api/v1/editorial/news/").data["articles"],[])
+
+    def test_tags_and_distinct_publication_dates(self):
+        data=article("tagged-story");data["fields"]["image"]=self.cover;e=create_entry(data)
+        meta=metadata();meta["tags"]=[{"en":"Oman","ar":"عمان","fr":"Oman","ru":"Оман"}]
+        path=self.path(e.pk)
+        duplicated={**meta,"tags":meta["tags"]+meta["tags"]}
+        self.assertEqual(self.client.put(path,duplicated,format="json").status_code,400)
+        self.assertEqual(self.client.put(path,{**meta,"tags":[{"en":"Oman"}]},format="json").status_code,400)
+        self.assertEqual(self.client.put(path,meta,format="json").status_code,200)
+        self.assertEqual(self.client.post(path+"approve/",{"version":e.version},format="json").status_code,200)
+        self.assertEqual(self.client.post(path+"schedule/",{"version":e.version,"scheduledAt":timezone.now().isoformat()},format="json").status_code,200)
+        cfg=self.client.get("/api/v1/admin/editorial/settings/").data
+        self.assertEqual(self.client.put("/api/v1/admin/editorial/settings/",{**cfg,"active":True},format="json").status_code,200)
+        first=APIClient().get("/api/v1/editorial/news/").data["articles"][0]["editorial"]
+        self.assertEqual(first["tags"],meta["tags"])
+        self.assertEqual(first["publishedAt"],first["updatedAt"])
+        e.refresh_from_db()
+        revised={**meta,"tags":[{"en":"Innovation","ar":"الابتكار"}],"modules":{"tags":False,"cover":False}}
+        self.assertEqual(self.client.put(path,revised,format="json").status_code,200)
+        public=APIClient().get("/api/v1/editorial/news/").data["articles"][0]["editorial"]
+        self.assertEqual(public["tags"],first["tags"])
+        self.assertEqual(public["updatedAt"],first["updatedAt"])
+        self.assertEqual(self.client.post(path+"approve/",{"version":e.version},format="json").status_code,200)
+        self.assertEqual(self.client.post(path+"schedule/",{"version":e.version,"scheduledAt":timezone.now().isoformat()},format="json").status_code,200)
+        revised_public=APIClient().get("/api/v1/editorial/news/").data["articles"][0]["editorial"]
+        self.assertEqual(revised_public["publishedAt"],first["publishedAt"])
+        self.assertGreater(revised_public["updatedAt"],first["updatedAt"])
+        self.assertEqual(revised_public["tags"][0]["en"],"Innovation")
+        self.assertFalse(revised_public["modules"]["tags"])
+        self.assertFalse(revised_public["modules"]["cover"])

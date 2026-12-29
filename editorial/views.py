@@ -11,7 +11,7 @@ from content.models import Entry,PublishedEntry
 from content.services import project,create_entry,update_entry
 from content.views import AdminView,require,PublicContentThrottle
 from .models import ArticleEditorial,EditorialAudit
-from .services import (settings_record,audit,validate_links,validate_categories,boolean,validate_metadata,metadata_response,safe_public_metadata,lock_row,approval_requirements,valid_version,publish_due,fail)
+from .services import (settings_record,audit,validate_links,validate_categories,boolean,validate_metadata,metadata_response,safe_public_metadata,lock_row,approval_requirements,valid_version,publish_due,fail,MODULES)
 
 class Public(APIView):
     permission_classes=[AllowAny]
@@ -34,7 +34,7 @@ class News(Public):
             for row in rows:
                 snap=live.get(row.entry_id)
                 if snap and snap.version==row.published_version and row.published_metadata.get("category") in allowed:
-                    articles.append({**project(snap),"editorial":safe_public_metadata(row)})
+                    articles.append({**project(snap),"editorial":safe_public_metadata(row,snap)})
         return Response({"active":cfg.active and bool(articles),"categories":categories if cfg.active else [],"articles":articles})
 class Social(Public):
     def get(self,request):
@@ -83,7 +83,7 @@ class ArticleAdmin(AdminView):
         if denied:return denied
         if not Entry.objects.filter(pk=pk,module="Articles").exists():raise NotFound("Article not found.")
         row=ArticleEditorial.objects.filter(entry_id=pk).first()
-        return Response(metadata_response(row) if row else {"category":"","summary":{l:"" for l in ("en","ar","fr","ru")},"seoTitle":{l:"" for l in ("en","ar","fr","ru")},"seoDescription":{l:"" for l in ("en","ar","fr","ru")},"relatedArticles":[],"relatedProducts":[],"media":[],"sources":[],"modules":{k:True for k in ("summary","media","sources","relatedArticles","relatedProducts","share")},"revision":0,"approvedVersion":None,"scheduledAt":None,"publishedAt":None,"updatedAt":None})
+        return Response(metadata_response(row) if row else {"category":"","summary":{l:"" for l in ("en","ar","fr","ru")},"seoTitle":{l:"" for l in ("en","ar","fr","ru")},"seoDescription":{l:"" for l in ("en","ar","fr","ru")},"relatedArticles":[],"relatedProducts":[],"media":[],"sources":[],"tags":[],"modules":{k:True for k in MODULES},"revision":0,"approvedVersion":None,"scheduledAt":None,"publishedAt":None,"updatedAt":None})
     @transaction.atomic
     def put(self,request,pk):
         denied=require(request,"content.write")

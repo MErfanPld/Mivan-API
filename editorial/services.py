@@ -17,7 +17,7 @@ CATEGORIES=[
 ("events-exhibitions","Events & Exhibitions","الفعاليات والمعارض","Événements et salons","Мероприятия и выставки"),
 ]
 PLATFORMS={"instagram":("instagram.com",),"tiktok":("tiktok.com",),"snapchat":("snapchat.com",),"facebook":("facebook.com",),"x":("x.com","twitter.com")}
-MODULES=("summary","media","sources","relatedArticles","relatedProducts","share")
+MODULES=("category","dates","cover","summary","media","sources","relatedArticles","relatedProducts","share","tags")
 def defaults():
     return [{"slug":s,"labels":dict(zip(LANGS,labels)),"position":i+1,"active":True} for i,(s,*labels) in enumerate(CATEGORIES)]
 def default_links():
@@ -80,8 +80,20 @@ def refs(values,module,field,own=None):
     except (ValueError,TypeError,AttributeError):fail(field,"Invalid UUID.")
     if len(set(ids))!=len(ids) or own in ids or Entry.objects.filter(pk__in=ids,module__in=("Products","CatalogProducts") if module=="Products" else (module,)).count()!=len(ids):fail(field,"Invalid references.")
     return [str(x) for x in ids]
+def validate_tags(v):
+    if not isinstance(v,list) or len(v)>20:
+        fail("tags","Use at most 20 tags.")
+    out=[]; seen_en=set(); seen_ar=set()
+    for item in v:
+        tag=locales(item,"tags",80,True)
+        en,ar=tag["en"].casefold(),tag["ar"].casefold()
+        if en in seen_en or ar in seen_ar:
+            fail("tags","Duplicate tag.")
+        seen_en.add(en);seen_ar.add(ar);out.append(tag)
+    return out
+
 def validate_metadata(data,own):
-    keys={"category","summary","relatedArticles","relatedProducts","media","sources","modules","seoTitle","seoDescription"}
+    keys={"category","summary","relatedArticles","relatedProducts","media","sources","modules","seoTitle","seoDescription","tags"}
     if not isinstance(data,dict) or set(data)-keys:fail("editorial","Unexpected properties.")
     cat=slug(data.get("category",""))
     if cat not in {x["slug"] for x in settings_record().categories}:fail("category","Unknown category.")
@@ -93,7 +105,7 @@ def validate_metadata(data,own):
     for src in sources:
         if not isinstance(src,dict) or set(src)!={"label","url"}:fail("sources","Invalid source.")
         checked.append({"label":text(src["label"],"label",300,False),"url":https(src["url"],"url")})
-    return {"category":cat,"summary":locales(data.get("summary",{}),"summary",3000),
+    return {"category":cat,"tags":validate_tags(data.get("tags",[])),"summary":locales(data.get("summary",{}),"summary",3000),
         "relatedArticles":refs(data.get("relatedArticles",[]),"Articles","relatedArticles",own),
         "relatedProducts":refs(data.get("relatedProducts",[]),"Products","relatedProducts"),
         "media":refs(data.get("media",[]),"Media","media"),"sources":checked,
@@ -102,7 +114,7 @@ def validate_metadata(data,own):
         "seoDescription":locales(data.get("seoDescription",{}),"seoDescription",350)}
 def metadata_response(row):
     return {**row.metadata,"revision":row.revision,"approvedVersion":row.approved_version,"scheduledAt":row.scheduled_at,"publishedAt":row.published_at,"updatedAt":row.updated_at}
-def safe_public_metadata(row):
+def safe_public_metadata(row,snapshot):
     f=copy.deepcopy(row.published_metadata)
     for k,module in (("relatedArticles","Articles"),("relatedProducts","Products"),("media","Media")):
         live=set(str(r) for r in PublishedEntry.objects.filter(module=module,is_live=True,entry_id__in=f.get(k,[])).values_list("entry_id",flat=True))
@@ -110,7 +122,7 @@ def safe_public_metadata(row):
             from content.catalog import visible_catalog_ids
             live.update(visible_catalog_ids())
         f[k]=[r for r in f.get(k,[]) if r in live]
-    return {**f,"publishedAt":row.published_at,"updatedAt":row.published_at}
+    return {**f,"tags":f.get("tags",[]),"publishedAt":row.published_at,"updatedAt":snapshot.updated_at}
 def lock_row(pk,create=False):
     _mutation_lock()
     try: e=Entry.objects.select_for_update().get(pk=pk,module="Articles")
@@ -137,10 +149,13 @@ def publish_due(pk,actor="scheduler"):
             audit(actor,"schedule_cancelled_stale",pk);return False
         approval_requirements(e,row)
         fields=copy.deepcopy(e.fields)
-        fields["publicationDate"]=timezone.now().date().isoformat()
+        fields["publicationDate"]=(row.published_at or timezone.now()).date().isoformat()
         if "publishedAt" in fields:fields["publishedAt"]=fields["publicationDate"]
         if fields!=e.fields:e=update_entry(e.pk,{"version":e.version,"fields":fields})
         result=publish_entry(e.pk,e.version)
-        row.published_version=result.version;row.published_at=timezone.now();row.published_metadata=copy.deepcopy(row.metadata)
+        row.published_version=result.version
+        if row.published_at is None:
+            row.published_at=PublishedEntry.objects.get(entry=e,version=result.version).updated_at
+        row.published_metadata=copy.deepcopy(row.metadata)
         row.scheduled_at=None;row.approved_version=None;row.approved_revision=None;row.save()
         audit(actor,"published",pk,version=result.version);return True
