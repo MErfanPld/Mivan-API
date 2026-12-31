@@ -25,8 +25,12 @@ Use `DJANGO_DEBUG=1` for local development. For PostgreSQL + Redis, copy `.env.e
 - `/api/v1/admin/entries/`: localized editorial content and account projections; protected by role grants. Publish/unpublish endpoints use version checks.
 - `/api/v1/content/`: published-only, paginated public content; no private data.
 - `/api/v1/admin/uploads/`: validated media upload; draft media requires authorization.
+- `POST /api/v1/analytics/pageview/`: anonymous, CSRF-protected browser page views; day and total only, no visitor identifiers persisted.
+- `GET /api/v1/admin/analytics/pageviews/?days=7`: `content.read`-protected daily totals in Asia/Muscat, including measured zero days and tracking start date.
 - `/api/v1/inquiries/` and `/api/v1/admin/inquiries/`: public receipt-only intake and protected inbox.
 - `/api/v1/seo/manifest/`, `/api/v1/seo/sitemap.xml`, `/api/v1/seo/robots.txt`: published-only site metadata, bilingual canonical/hreflang and sitemap feed for the later Next.js integration. The API hostname itself disallows indexing.
+
+Pageview counts begin after the additive migration and frontend tracking deployment. They count page views, not unique visitors; historical traffic cannot be reconstructed from these counters. Browser blocking and abuse limits can undercount views.
 
 See [API contract](docs/API-CONTRACT.md), [content import](docs/CONTENT-IMPORT.md) and [deployment checklist](docs/DEPLOYMENT.md).
 

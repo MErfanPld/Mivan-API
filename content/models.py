@@ -101,3 +101,12 @@ class ContentGeneration(models.Model):
     """One transactional, shared invalidation counter for ETags and cached public lists."""
     id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
     version = models.PositiveBigIntegerField(default=1)
+
+
+class DailyPageViews(models.Model):
+    """Anonymous site-wide pageview counts. No visitor or per-hit records."""
+    day = models.DateField(primary_key=True)
+    views = models.PositiveBigIntegerField(default=0)
+
+    class Meta:
+        ordering = ["day"]

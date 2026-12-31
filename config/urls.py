@@ -5,6 +5,7 @@ from django.conf import settings
 from django.views.decorators.http import require_safe
 from .health import health
 from .seo import seo_manifest,seo_sitemap,frontend_robots,api_robots
+from content.analytics import Pageview,DailyViewsReport
 
 @require_safe
 def schema(request):
@@ -18,6 +19,8 @@ urlpatterns=[
     path("healthz/",health),
     path("robots.txt",api_robots),
     path("api/v1/schema/",schema),
+    path("api/v1/analytics/pageview/",Pageview.as_view(),name="analytics-pageview"),
+    path("api/v1/admin/analytics/pageviews/",DailyViewsReport.as_view(),name="admin-pageviews"),
     path("api/v1/seo/manifest/",seo_manifest),
     path("api/v1/seo/sitemap.xml",seo_sitemap),
     path("api/v1/seo/robots.txt",frontend_robots),

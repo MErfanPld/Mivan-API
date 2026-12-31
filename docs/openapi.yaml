@@ -2254,6 +2254,187 @@
           }
         }
       }
+    },
+    "/analytics/pageview/": {
+      "post": {
+        "summary": "Count one anonymous browser page view",
+        "description": "Same-origin CSRF-protected request. No visitor identifiers are retained. Obvious bots, prerenders and prefetches are ignored. Real views may be undercounted due to client blocking or throttling.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "language",
+                  "path"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "ar",
+                      "fr",
+                      "ru"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "description": "Approved public, locale-relative path without leading/trailing slash; empty for home."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Accepted or ignored automated request"
+          },
+          "400": {
+            "description": "Invalid path or locale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CSRF or origin denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/analytics/pageviews/": {
+      "get": {
+        "summary": "Site-wide daily page views",
+        "description": "Authenticated content.read only. Dates use Oman timezone. Days before since are padding, not observed historical traffic.",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90,
+              "default": 7
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Aggregated report, including zero-count days",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "days",
+                    "today",
+                    "timezone",
+                    "since"
+                  ],
+                  "properties": {
+                    "days": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "date",
+                          "views"
+                        ],
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "views": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "format": "int64"
+                          }
+                        }
+                      }
+                    },
+                    "today": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "format": "int64"
+                    },
+                    "timezone": {
+                      "type": "string",
+                      "example": "Asia/Muscat"
+                    },
+                    "since": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Date tracking began"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
