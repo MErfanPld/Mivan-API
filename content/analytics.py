@@ -23,7 +23,7 @@ from inquiries.throttle import AtomicWindowThrottle
 from .catalog import visible_catalog_ids
 from .models import DailyPageViews, PublishedEntry
 from .services import public_generation
-from .views import AdminView, require
+from .views import AdminView, require_module
 
 
 MIVAN_ZONE = ZoneInfo("Asia/Muscat")
@@ -167,7 +167,7 @@ class DailyViewsReport(AdminView):
     http_method_names = ["get", "head", "options"]
 
     def get(self, request):
-        denied = require(request, "content.read")
+        denied = require_module(request, "Analytics", "read")
         if denied:
             return denied
         params = request.query_params

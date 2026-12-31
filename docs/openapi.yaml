@@ -2739,7 +2739,30 @@
             "type": "array",
             "items": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "enum": [
+                "Super Admin",
+                "Site Manager",
+                "Employee"
+              ]
+            },
+            "maxItems": 1
+          },
+          "access": {
+            "type": "object",
+            "description": "Authoritative module-level permissions for the current effective role.",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "read",
+                  "create",
+                  "update",
+                  "delete",
+                  "publish"
+                ]
+              }
             }
           }
         },
@@ -2747,7 +2770,8 @@
           "id",
           "email",
           "permissions",
-          "roles"
+          "roles",
+          "access"
         ]
       },
       "Login": {

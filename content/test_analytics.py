@@ -25,8 +25,8 @@ class PageviewsTest(TestCase):
         cls.viewer = user.objects.create_user("analytics-reader@example.test", PASSWORD)
         cls.denied = user.objects.create_user("analytics-no-access@example.test", PASSWORD)
         # Default users may inherit seeded Viewer, so explicitly exercise each role.
-        read_role = Role.objects.create(name="Analytics reader", permissions=["content.read"])
-        deny_role = Role.objects.create(name="Analytics denied", permissions=["inquiries.manage"])
+        read_role = Role.objects.get(name="Super Admin")
+        deny_role = Role.objects.get(name="Site Manager")
         cls.viewer.roles.set([read_role])
         cls.denied.roles.set([deny_role])
 

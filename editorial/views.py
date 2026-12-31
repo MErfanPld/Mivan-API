@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied,NotFound
 from content.models import Entry,PublishedEntry
 from content.services import project,create_entry,update_entry
-from content.views import AdminView,require,PublicContentThrottle
+from content.views import AdminView,require_module,PublicContentThrottle
 from .models import ArticleEditorial,EditorialAudit
 from .services import (settings_record,audit,validate_links,validate_categories,boolean,validate_metadata,metadata_response,safe_public_metadata,lock_row,approval_requirements,valid_version,publish_due,fail,MODULES)
 
@@ -42,12 +42,12 @@ class Social(Public):
 
 class SocialAdmin(AdminView):
     def get(self,request):
-        denied=require(request,"accounts.manage")
+        denied=require_module(request,"Settings","read")
         if denied:return denied
         cfg=settings_record();return Response({"links":cfg.links,"version":cfg.version})
     @transaction.atomic
     def put(self,request):
-        denied=require(request,"accounts.manage")
+        denied=require_module(request,"Settings","update")
         if denied:return denied
         cfg=settings_record(True)
         if "version" in request.data:valid_version(request.data["version"],cfg.version)
@@ -57,12 +57,12 @@ class SocialAdmin(AdminView):
         return Response({"links":cfg.links,"version":cfg.version})
 class SettingsAdmin(AdminView):
     def get(self,request):
-        denied=require(request,"content.read")
+        denied=require_module(request,"Articles","read")
         if denied:return denied
         cfg=settings_record();return Response({"active":cfg.active,"categories":cfg.categories,"version":cfg.version})
     @transaction.atomic
     def put(self,request):
-        denied=require(request,"content.publish")
+        denied=require_module(request,"Articles","publish")
         if denied:return denied
         cfg=settings_record(True)
         if "version" in request.data:valid_version(request.data["version"],cfg.version)
@@ -79,14 +79,14 @@ class SettingsAdmin(AdminView):
         return Response({"active":cfg.active,"categories":cfg.categories,"version":cfg.version})
 class ArticleAdmin(AdminView):
     def get(self,request,pk):
-        denied=require(request,"content.read")
+        denied=require_module(request,"Articles","read")
         if denied:return denied
         if not Entry.objects.filter(pk=pk,module="Articles").exists():raise NotFound("Article not found.")
         row=ArticleEditorial.objects.filter(entry_id=pk).first()
         return Response(metadata_response(row) if row else {"category":"","summary":{l:"" for l in ("en","ar","fr","ru")},"seoTitle":{l:"" for l in ("en","ar","fr","ru")},"seoDescription":{l:"" for l in ("en","ar","fr","ru")},"relatedArticles":[],"relatedProducts":[],"media":[],"sources":[],"tags":[],"modules":{k:True for k in MODULES},"revision":0,"approvedVersion":None,"scheduledAt":None,"publishedAt":None,"updatedAt":None})
     @transaction.atomic
     def put(self,request,pk):
-        denied=require(request,"content.write")
+        denied=require_module(request,"Articles","update")
         if denied:return denied
         e,row=lock_row(pk,True)
         data=dict(request.data)
@@ -98,7 +98,7 @@ class ArticleAdmin(AdminView):
 class Approve(AdminView):
     @transaction.atomic
     def post(self,request,pk):
-        denied=require(request,"content.publish")
+        denied=require_module(request,"Articles","publish")
         if denied:return denied
         if set(request.data)!={"version"}:fail("version","Version required.")
         e,row=lock_row(pk);valid_version(request.data["version"],e.version)
@@ -109,7 +109,7 @@ class Approve(AdminView):
 class Schedule(AdminView):
     @transaction.atomic
     def post(self,request,pk):
-        denied=require(request,"content.publish")
+        denied=require_module(request,"Articles","publish")
         if denied:return denied
         if set(request.data)!={"version","scheduledAt"}:fail("scheduledAt","Version and scheduledAt required.")
         e,row=lock_row(pk);valid_version(request.data["version"],e.version)
@@ -122,7 +122,7 @@ class Schedule(AdminView):
         return Response(metadata_response(row))
 class Audit(AdminView):
     def get(self,request):
-        denied=require(request,"content.publish")
+        denied=require_module(request,"Analytics","read")
         if denied:return denied
         return Response(list(EditorialAudit.objects.values("time","actor","action","target","detail")[:100]))
 class MachineThrottle(PublicContentThrottle):

@@ -3,6 +3,7 @@ import uuid
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.validators import validate_email
+from django.contrib.auth.password_validation import validate_password
 from django.db import IntegrityError
 from django.db.models import F, Q
 from django.utils import timezone
@@ -11,7 +12,7 @@ from rest_framework.exceptions import APIException, NotFound, PermissionDenied, 
 from rest_framework.response import Response
 
 from .models import Account, Role, GRANTS, normalize_email, validate_grants
-from .permissions import granted_permissions, has_grant
+from .permissions import granted_permissions, has_grant, can_access, effective_role, ROLE_ORDER, ROLE_SUPER_ADMIN, ROLE_SITE_MANAGER, ROLE_EMPLOYEE
 from .services import SecurityConflict, security_transaction
 
 MODULES = {"Users", "Roles"}
@@ -26,8 +27,8 @@ def invalid(field, message):
     raise ValidationError({"detail": "Invalid fields.", "fields": {field: [message]}})
 
 
-def require_manager(user):
-    if not has_grant(user, "accounts.manage"):
+def require_manager(user, module="Users", action="read"):
+    if not can_access(user, module, action):
         raise PermissionDenied("Account administration permission is required.")
 
 
@@ -99,11 +100,11 @@ def _positive_number(params, key, default, maximum=None):
 
 
 def list_entries(request):
-    require_manager(request.user)
     params = request.query_params
     module = params.get("module")
     if module not in MODULES:
         invalid("module", "Choose Users or Roles.")
+    require_manager(request.user, module)
     page = _positive_number(params, "page", 1)
     size = _positive_number(params, "page_size", 8, 100)
     status = params.get("status")
@@ -119,6 +120,8 @@ def list_entries(request):
         invalid("search", "Search is limited to 254 characters.")
     if module == "Users":
         qs = Account.objects.prefetch_related("roles")
+        if effective_role(request.user) == ROLE_SITE_MANAGER:
+            qs = qs.exclude(is_staff=True).exclude(is_superuser=True).filter(roles__is_builtin=True, roles__name=ROLE_EMPLOYEE).exclude(roles__in=Role.objects.filter(is_builtin=True, name__in=ROLE_ORDER[:2])).distinct()
         if search:
             qs = qs.filter(Q(name_en__icontains=search) | Q(name_ar__icontains=search) | Q(name_fr__icontains=search) | Q(name_ru__icontains=search) | Q(email__icontains=search))
         from django.db.models.functions import Coalesce, NullIf
@@ -126,7 +129,9 @@ def list_entries(request):
         qs = qs.annotate(display_en=Coalesce(NullIf("name_en", Value("")), "email", output_field=CharField()))
         order_field = "display_en"
     else:
-        qs = Role.objects.all()
+        qs = Role.objects.filter(is_builtin=True, name__in=ROLE_ORDER)
+        if effective_role(request.user) == ROLE_SITE_MANAGER:
+            qs = qs.filter(name=ROLE_EMPLOYEE)
         if search:
             qs = qs.filter(Q(name__icontains=search) | Q(name_ar__icontains=search) | Q(name_fr__icontains=search) | Q(name_ru__icontains=search))
         order_field = "name"
@@ -200,13 +205,13 @@ def _roles(fields, current=None, creating=False):
         invalid("fields.roles", "Supply roles, not both roles and role.")
     if "roles" in fields:
         raw = fields["roles"]
-        if not isinstance(raw, list) or not raw or len(raw) > 30:
-            invalid("fields.roles", "Supply one or more role IDs.")
+        if not isinstance(raw, list) or len(raw) != 1:
+            invalid("fields.roles", "Supply exactly one built-in role ID.")
         identifiers = [_uuid(value) for value in raw]
         if None in identifiers or len(set(identifiers)) != len(identifiers):
             invalid("fields.roles", "Supply unique, valid role IDs.")
         roles = list(Role.objects.filter(pk__in=identifiers))
-        if len(roles) != len(identifiers):
+        if len(roles) != len(identifiers) or any(not r.is_builtin or r.name not in ROLE_ORDER for r in roles):
             invalid("fields.roles", "One or more role IDs are unknown.")
         return roles
     if "role" in fields:  # compatibility with the first Studio role selector.
@@ -215,7 +220,7 @@ def _roles(fields, current=None, creating=False):
             invalid("fields.role", "Supply a role name or ID.")
         identifier = _uuid(raw)
         role = Role.objects.filter(pk=identifier).first() if identifier else Role.objects.filter(name=raw.strip()).first()
-        if role is None:
+        if role is None or not role.is_builtin or role.name not in ROLE_ORDER:
             invalid("fields.role", "Unknown role.")
         return [role]
     if creating:
@@ -227,25 +232,51 @@ def _role_permission_union(roles):
     return {grant for role in roles for grant in role.permissions if grant in GRANTS}
 
 
-def _target_account_permission(actor, target):
-    if not actor.is_superuser and (target.is_superuser or target.is_staff):
-        raise PermissionDenied("Only the native superuser may change a staff or superuser account.")
-    target_grants = set(GRANTS) if target.is_superuser else _role_permission_union(list(target.roles.all()))
-    if not target_grants.issubset(granted_permissions(actor)):
-        raise PermissionDenied("You cannot change an account with permissions you do not hold.")
+def _target_account_permission(actor, target, *, reading=False):
+    role = effective_role(actor)
+    if role == ROLE_SITE_MANAGER:
+        # Managers can administer employee accounts, including inactive ones,
+        # but never staff, superusers, peers, or accounts with elevated membership.
+        names = set(target.roles.filter(is_builtin=True).values_list("name", flat=True))
+        if target.is_staff or target.is_superuser or ROLE_EMPLOYEE not in names or names.intersection(ROLE_ORDER[:2]):
+            raise PermissionDenied("Site Managers may administer Employee accounts only.")
+    elif role != ROLE_SUPER_ADMIN:
+        raise PermissionDenied("Account administration permission is required.")
+    elif not reading and not actor.is_superuser and (target.is_superuser or target.is_staff):
+        raise PermissionDenied("Only the native superuser may change staff or superuser accounts.")
+
+
+def _target_role_permission(actor, target):
+    if not target.is_builtin or target.name not in ROLE_ORDER:
+        raise PermissionDenied("This legacy role is not assignable.")
+    if effective_role(actor) == ROLE_SITE_MANAGER and target.name != ROLE_EMPLOYEE:
+        raise PermissionDenied("Site Managers may assign the Employee role only.")
+
+
+def _set_password(obj, fields):
+    if "password" not in fields:
+        return
+    password = fields["password"]
+    if not isinstance(password, str) or not password or len(password) > 1024:
+        invalid("fields.password", "Enter a nonempty password of at most 1024 characters.")
+    try:
+        validate_password(password, obj)
+    except DjangoValidationError as exc:
+        invalid("fields.password", "; ".join(exc.messages))
+    obj.set_password(password)
 
 
 def _save_user(actor, data, fields, obj=None):
     creating = obj is None
-    if set(fields) - {"email", "roles", "role", "active"}:
-        invalid("fields", "Only email, role IDs and active status are supported. Provision passwords using Django administration.")
+    if set(fields) - {"email", "roles", "role", "active", "password"}:
+        invalid("fields", "Only email, role ID, active status and password are supported.")
     if creating and "email" not in fields:
         invalid("fields.email", "Email is required.")
     email = _get_email(fields["email"]) if "email" in fields else obj.email
     roles = _roles(fields, obj, creating)
-    actor_grants = granted_permissions(actor)
-    if not _role_permission_union(roles).issubset(actor_grants):
-        raise PermissionDenied("You cannot assign permission codenames you do not hold.")
+    if creating or "roles" in fields or "role" in fields:
+        for role in roles:
+            _target_role_permission(actor, role)
     active = fields.get("active", True if creating else obj.is_active)
     if type(active) is not bool:
         invalid("fields.active", "Enter a boolean.")
@@ -263,11 +294,13 @@ def _save_user(actor, data, fields, obj=None):
     if creating:
         obj = Account(email=email, name_en=name_en, name_ar=name_ar, name_fr=name_fr,name_ru=name_ru,is_active=active)
         obj.set_unusable_password()
+        _set_password(obj, fields)
         obj.full_clean(exclude=["roles", "groups", "user_permissions"])
         obj.save()
     else:
         obj.email, obj.name_en, obj.name_ar, obj.name_fr, obj.name_ru, obj.is_active = email, name_en, name_ar, name_fr, name_ru, active
         obj.version += 1
+        _set_password(obj, fields)
         obj.full_clean(exclude=["roles", "groups", "user_permissions"])
         obj.save()
     obj.roles.set(roles)
@@ -325,15 +358,15 @@ def _write_error(exc):
 
 
 def create_entry(request):
-    require_manager(request.user)
     if (not isinstance(request.data, dict) or not isinstance(request.data.get("module"), str)
             or request.data["module"] not in MODULES):
         invalid("module", "Choose Users or Roles.")
     module = request.data["module"]
+    require_manager(request.user, module, "create")
     try:
         with security_transaction():
             actor = Account.objects.get(pk=request.user.pk)
-            require_manager(actor)
+            require_manager(actor, module, "create")
             data, fields = _parse(request, module)
             result = _save_user(actor, data, fields) if module == "Users" else _save_role(actor, data, fields)
         return Response(result, status=201)
@@ -342,15 +375,19 @@ def create_entry(request):
 
 
 def detail_entry(request, pk):
-    require_manager(request.user)
     if request.method == "GET":
         obj, module = _lookup(pk)
+        require_manager(request.user, module, "read")
+        if module == "Users":
+            _target_account_permission(request.user, obj, reading=True)
+        else:
+            _target_role_permission(request.user, obj)
         return Response(projection(obj, module))
     try:
         with security_transaction():
             actor = Account.objects.get(pk=request.user.pk)
-            require_manager(actor)
             obj, module = _lookup(pk)
+            require_manager(actor, module, {"PATCH": "update", "DELETE": "delete"}.get(request.method, "read"))
             if request.method == "PATCH":
                 data, fields = _parse(request, module, obj)
                 result = _save_user(actor, data, fields, obj) if module == "Users" else _save_role(actor, data, fields, obj)

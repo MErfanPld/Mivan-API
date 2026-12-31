@@ -19,9 +19,9 @@ GRANTS = (
     "catalog.restricted",
 )
 BUILTIN_ROLES = {
-    "Admin": ("مدير", list(GRANTS)),
-    "Editor": ("محرر", ["content.read", "content.write", "media.upload"]),
-    "Viewer": ("قارئ", ["content.read"]),
+    "Super Admin": ("المدير العام", list(GRANTS)),
+    "Site Manager": ("مدير الموقع", ["content.read", "content.write", "content.publish", "accounts.manage", "inquiries.manage", "media.upload"]),
+    "Employee": ("موظف", ["content.read", "content.write", "content.publish", "inquiries.manage"]),
 }
 
 
@@ -103,7 +103,7 @@ class AccountManager(BaseUserManager):
             user.full_clean(exclude=["roles", "groups", "user_permissions"])
             user.save(using=self._db)
             if roles is None:
-                role_name = "Admin" if user.is_superuser else "Viewer"
+                role_name = "Super Admin" if user.is_superuser else "Employee"
                 role = Role.objects.using(self._db).filter(name=role_name).first()
                 if role:
                     user.roles.add(role)

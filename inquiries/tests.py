@@ -18,7 +18,7 @@ class InquiryAPITests(TestCase):
     @classmethod
     def setUpTestData(cls):
         User = get_user_model()
-        manager_role = Role.objects.create(name="Inquiry specialist", name_ar="اختصاصي", permissions=["inquiries.manage"])
+        manager_role = Role.objects.get(name="Employee")
         cls.manager = User.objects.create_user(email="manager@example.test")
         cls.manager.roles.set([manager_role])
         cls.viewer = User.objects.create_user(email="viewer@example.test")

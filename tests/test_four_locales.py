@@ -22,7 +22,7 @@ class FourLocaleContractTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.admin=Account.objects.create_user("test-admin@example.test")
-        cls.admin.roles.set([Role.objects.get(name="Admin")])
+        cls.admin.roles.set([Role.objects.get(name="Super Admin")])
     def setUp(self):
         cache.clear()
         self.c=APIClient();self.c.force_authenticate(self.admin)
@@ -133,8 +133,8 @@ class FourLocaleContractTests(TestCase):
         self.assertEqual(self.public.get("/api/v1/admin/inquiries/?language=ru").status_code,401)
 
     def test_operational_account_names_optional_and_private(self):
-        role=self.entry("Roles",{"name":"Custom","permissions":["content.read"]},{"en":"Custom","ar":"خاص","fr":"Personnalisé","ru":"Отдельная роль"})
-        self.assertEqual(role["fr"],"Personnalisé")
+        role=self.c.get("/api/v1/admin/entries/",{"module":"Roles","search":"Employee"}).data["results"][0]
+        self.assertEqual(role["fr"],"Employé")
         user=self.entry("Users",{"email":"new-user@example.test","roles":[role["id"]],"active":True},{"en":"Sample person","ar":"شخص"})
         self.assertEqual((user["fr"],user["ru"]),("",""))
         r=self.c.patch(f"/api/v1/admin/entries/{user['id']}/",{"fr":"Personne","ru":"Пользователь"},format="json")

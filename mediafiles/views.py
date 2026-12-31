@@ -14,9 +14,9 @@ from rest_framework.permissions import BasePermission, AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
-from accounts.permissions import has_grant
+from accounts.permissions import can_access
 from accounts.authentication import SessionAuthentication401
-from content.models import PublishedEntry
+from content.models import Entry, PublishedEntry
 from content.services import create_entry, project
 from .models import SecureMedia
 from .storage import private_storage
@@ -26,7 +26,7 @@ from inquiries.throttle import AtomicWindowThrottle
 
 class Uploader(BasePermission):
     def has_permission(self, request, view):
-        return has_grant(request.user, "media.upload")
+        return can_access(request.user, "Media", "create")
 
 
 class UploadThrottle(AtomicWindowThrottle):
@@ -181,8 +181,12 @@ class DownloadView(NoStoreView):
         public = PublishedEntry.objects.filter(
             entry_id=obj.entry_id, module="Media", is_live=True, asset=asset,
         ).exists()
-        authorized = has_grant(request.user, "media.upload") or has_grant(request.user, "content.read")
-        if not public and not authorized and has_grant(request.user,"catalog.restricted"):
+        authorized = can_access(request.user, "Media", "read")
+        if authorized and not can_access(request.user,"RestrictedCatalog","read"):
+            from content.views import restricted_entries
+            if Entry.objects.filter(pk=obj.entry_id).filter(restricted_entries()).exists():
+                authorized=False
+        if not public and not authorized and can_access(request.user,"RestrictedCatalog","read"):
             from content.catalog import restricted_media_allowed
             authorized=restricted_media_allowed(obj.entry_id)
         if not public and not authorized:

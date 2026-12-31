@@ -8,19 +8,19 @@ from rest_framework.views import APIView
 
 from .authentication import ExplicitCSRFAuthentication, SessionAuthentication401
 from .models import normalize_email
-from .permissions import granted_permissions
+from .permissions import granted_permissions, effective_role, module_permissions
 from .throttling import LoginThrottle
 
 
 def session_payload(user):
-    roles = list(user.roles.values_list("name", flat=True).order_by("name"))
-    if user.is_superuser and "Admin" not in roles:
-        roles.insert(0, "Admin")
+    role = effective_role(user)
+    roles = [role] if role else []
     return {
         "id": str(user.pk),
         "email": user.email,
         "roles": roles,
         "permissions": sorted(granted_permissions(user)),
+        "access": {module: list(actions) for module, actions in module_permissions(user).items()},
     }
 
 

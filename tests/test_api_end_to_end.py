@@ -80,7 +80,7 @@ class APIEndToEnd(TestCase):
         self.login(viewer,self.viewer.email)
         self.assertEqual(viewer.get("/api/v1/admin/entries/").status_code,200)
         self.assertEqual(viewer.get("/api/v1/admin/entries/?module=Users").status_code,403)
-        self.assertEqual(viewer.get("/api/v1/admin/inquiries/").status_code,403)
+        self.assertEqual(viewer.get("/api/v1/admin/inquiries/").status_code,200)
         self.csrf(public)
         r=self.json_call(public,"post","/api/v1/inquiries/",{"name":"Sample Company","email":"sample@example.test","topic":"trade","language":"en","message":"This is a test-only request."})
         self.assertEqual(r.status_code,201,r.content)

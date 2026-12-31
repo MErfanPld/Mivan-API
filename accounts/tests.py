@@ -27,9 +27,9 @@ class AccountSecurityTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.admin = Account.objects.create_superuser("root@example.test", PASSWORD)
-        cls.editor_role = Role.objects.get(name="Editor")
-        cls.viewer_role = Role.objects.get(name="Viewer")
-        cls.admin_role = Role.objects.get(name="Admin")
+        cls.editor_role = Role.objects.get(name="Site Manager")
+        cls.viewer_role = Role.objects.get(name="Employee")
+        cls.admin_role = Role.objects.get(name="Super Admin")
         cls.editor = Account.objects.create_user("editor@example.test", PASSWORD, roles=[cls.editor_role])
         cls.viewer = Account.objects.create_user("viewer@example.test", PASSWORD, roles=[cls.viewer_role])
 
@@ -83,10 +83,10 @@ class AccountSecurityTests(TestCase):
     def test_seed_roles_explicit_grants(self):
         self.assertEqual(set(self.admin_role.permissions), set(GRANTS))
         self.assertTrue(has_grant(self.editor, "content.write"))
-        self.assertFalse(has_grant(self.editor, "content.publish"))
+        self.assertTrue(has_grant(self.editor, "content.publish"))
         self.assertTrue(has_grant(self.editor, "media.upload"))
         self.assertTrue(has_grant(self.viewer, "content.read"))
-        self.assertFalse(has_grant(self.viewer, "content.write"))
+        self.assertTrue(has_grant(self.viewer, "content.write"))
         self.assertFalse(has_grant(None, "accounts.manage"))
 
     def test_email_and_password_creation(self):
@@ -122,9 +122,9 @@ class AccountSecurityTests(TestCase):
             format="json", HTTP_X_CSRFTOKEN=old_token,
         )
         self.assertEqual(response.status_code, 200, response.data)
-        self.assertEqual(set(response.data), {"id", "email", "roles", "permissions"})
+        self.assertEqual(set(response.data), {"id", "email", "roles", "permissions", "access"})
         self.assertEqual(set(response.data["permissions"]), set(GRANTS))
-        self.assertIn("Admin", response.data["roles"])
+        self.assertIn("Super Admin", response.data["roles"])
         self.assertEqual(self.client.get(AUTH + "session/").json(), response.json())
         self.assertEqual(
             self.client.post(AUTH + "logout/", HTTP_X_CSRFTOKEN=old_token).status_code, 403,
@@ -149,7 +149,8 @@ class AccountSecurityTests(TestCase):
 
     def test_account_modules_not_accessible_to_editor(self):
         self.login(self.editor.email)
-        self.assertEqual(self.client.get(ENTRY + "?module=Users").status_code, 403)
+        self.assertEqual(self.client.get(ENTRY + "?module=Users").status_code, 200)
+        self.assertEqual(self.client.get(ENTRY + "?module=Users").json()["count"], 1)
         self.assertEqual(self.client.get(ENTRY + str(self.admin_role.pk) + "/").status_code, 403)
 
     def test_user_roundtrip_no_password_and_draft_filter(self):
@@ -175,9 +176,10 @@ class AccountSecurityTests(TestCase):
         response = self.unsafe(
             "post", ENTRY, self.user_input(email="new@example.test", roles=[str(self.viewer_role.pk)], password=PASSWORD),
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 201)
+        self.assertTrue(Account.objects.get(email="new@example.test").check_password(PASSWORD))
         self.assertNotIn(PASSWORD, str(response.data))
-        self.assertEqual(self.unsafe("post", ENTRY, self.role_input(permissions=["made.up"])).status_code, 400)
+        self.assertEqual(self.unsafe("post", ENTRY, self.role_input(permissions=["made.up"])).status_code, 403)
         self.assertEqual(
             self.unsafe("patch", ENTRY + str(self.viewer.pk) + "/", {"status": "published"}).status_code, 400
         )
@@ -189,8 +191,8 @@ class AccountSecurityTests(TestCase):
         self.assertEqual(self.unsafe("patch", own, {"fields": {"active": False}}).status_code, 403)
         self.assertEqual(self.unsafe("patch", own, {"fields": {"roles": [str(self.viewer_role.pk)]}}).status_code, 403)
         role = ENTRY + str(self.admin_role.pk) + "/"
-        self.assertEqual(self.unsafe("delete", role).status_code, 409)
-        self.assertEqual(self.unsafe("patch", role, {"fields": {"permissions": []}}).status_code, 409)
+        self.assertEqual(self.unsafe("delete", role).status_code, 403)
+        self.assertEqual(self.unsafe("patch", role, {"fields": {"permissions": []}}).status_code, 403)
 
     def test_grant_manager_cannot_assign_unheld_or_modify_own_role(self):
         delegated = Role.objects.create(name="Delegated", name_ar="مفوض", permissions=["content.read", "accounts.manage"])
@@ -225,12 +227,12 @@ class AccountSecurityTests(TestCase):
         other_token = other.get(AUTH + "csrf/").json()["token"]
         self.assertEqual(other.post(AUTH + "login/", {"email": self.admin.email, "password": PASSWORD}, format="json", HTTP_X_CSRFTOKEN=other_token).status_code, 200)
         url = ENTRY + str(role.pk) + "/"
-        self.assertEqual(self.unsafe("delete", url, client=other).status_code, 409)
+        self.assertEqual(self.unsafe("delete", url, client=other).status_code, 403)
         response = self.unsafe("patch", url, {"fields": {"permissions": ["content.read", "content.write"]}}, client=other)
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(self.client.get(AUTH + "session/").status_code, 401)
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(self.client.get(AUTH + "session/").status_code, 200)
         viewer.refresh_from_db()
-        self.assertTrue(has_grant(viewer, "content.write"))
+        self.assertFalse(has_grant(viewer, "content.write"))
 
     def test_native_admin_password_setup_and_permissions(self):
         # Ordinary Studio Admin is not a native Django superuser/staff member.

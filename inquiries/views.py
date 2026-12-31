@@ -8,7 +8,7 @@ from rest_framework.permissions import AllowAny, BasePermission
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
 from rest_framework.views import APIView
-from accounts.permissions import has_grant
+from accounts.permissions import can_access
 from accounts.authentication import ExplicitCSRFAuthentication, SessionAuthentication401
 from .models import Inquiry, InquiryNotice
 from .serializers import PublicInquirySerializer, AdminInquirySerializer
@@ -19,7 +19,7 @@ from .throttle import InquiryThrottle
 
 class InquiryManager(BasePermission):
     def has_permission(self, request, view):
-        return has_grant(request.user, "inquiries.manage")
+        return can_access(request.user, "Inquiries", {"POST":"create","PATCH":"update","DELETE":"delete"}.get(request.method,"read"))
 
 
 class NoStoreView(APIView):

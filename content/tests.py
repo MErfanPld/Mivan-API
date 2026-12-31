@@ -133,20 +133,24 @@ class EntryApiTests(TestCase):
         cache.clear()
         self.c=APIClient()
         self.editor=Account.objects.create_user(email="editor-content@example.invalid")
-        self.editor.roles.set([Role.objects.get(name="Editor")])
+        self.editor.roles.set([Role.objects.get(name="Site Manager")])
         self.admin=Account.objects.create_user(email="admin-content@example.invalid")
-        self.admin.roles.set([Role.objects.get(name="Admin")])
+        self.admin.roles.set([Role.objects.get(name="Super Admin")])
 
     def test_auth_permissions_and_projection(self):
         base="/api/v1/admin/entries/"
         self.assertEqual(self.c.get(base).status_code,401)
         self.c.force_authenticate(self.editor)
         res=self.c.post(base,data("Pages",{"path":"api-test"}),format="json")
+        self.assertEqual(res.status_code,403,res.data)
+        self.c.force_authenticate(self.admin)
+        res=self.c.post(base,data("Pages",{"path":"api-test"}),format="json")
         self.assertEqual(res.status_code,201,res.data)
+        self.c.force_authenticate(self.editor)
         p=res.json();self.assertEqual(p["status"],"draft")
         endpoint=base+p["id"]+"/"
         self.assertEqual(self.c.post(endpoint+"publish/",{"version":1},format="json").status_code,403)
-        self.assertEqual(self.c.post(base,data("Settings",{}),format="json").status_code,403)
+        self.assertEqual(self.c.post(base,data("Settings",{}),format="json").status_code,201)
         self.assertEqual(self.c.post(base,data("Media",{}),format="json").status_code,400)
         self.c.force_authenticate(self.admin)
         self.assertEqual(self.c.patch(endpoint,{"status":"published"},format="json").status_code,400)
@@ -165,7 +169,8 @@ class EntryApiTests(TestCase):
         self.assertEqual(self.c.get("/api/v1/content/?module=Sections").json()["count"],0)
         page=publish_entry(page.pk,page.version)
         self.assertEqual(self.c.get("/api/v1/content/?module=Sections").json()["count"],1)
-        self.c.force_authenticate(self.editor)
+        employee=Account.objects.create_user(email="employee-content@example.invalid")
+        self.c.force_authenticate(employee)
         base="/api/v1/admin/entries/"
         self.assertEqual(self.c.get(base+"?module=Settings").status_code,403)
         self.assertEqual(self.c.get(base+str(s.pk)+"/").status_code,403)

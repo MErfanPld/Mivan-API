@@ -10,7 +10,7 @@ from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
 from inquiries.throttle import AtomicWindowThrottle
 from rest_framework.exceptions import PermissionDenied,NotFound
-from accounts.permissions import has_grant
+from accounts.permissions import has_grant, can_access, module_permissions
 from .models import Entry, PublishedEntry, PUBLIC_MODULES
 from .services import create_entry,update_entry,delete_entry,publish_entry,unpublish_entry,project,public_generation
 from .validation import Invalid,path_value,slug
@@ -26,6 +26,14 @@ def require(request,grant):
     if not has_grant(request.user,grant):
         raise PermissionDenied("Permission denied.")
     return None
+
+def require_module(request,module,action="read"):
+    denied=protect_admin(request)
+    if denied:return denied
+    if not can_access(request.user,module,action):
+        raise PermissionDenied("You do not have permission to perform this action in this section.")
+    return None
+
 
 def protect_admin(request):
     if not request.user or not request.user.is_authenticated:
@@ -78,7 +86,32 @@ def query(request,*,public):
     return q
 
 
-def result_list(q,*,public,include_settings=True):
+def restricted_entries():
+    """Protect private document drafts and media even from normal catalog editors."""
+    docs=Entry.objects.filter(module="CatalogDocuments",fields__access="restricted")
+    snapshots=PublishedEntry.objects.filter(module="CatalogDocuments",is_live=True,fields__access="restricted")
+    media_ids={value for value in docs.values_list("fields__document",flat=True) if value}
+    media_ids.update(value for value in snapshots.values_list("fields__document",flat=True) if value)
+    valid_ids=[]
+    for value in media_ids:
+        try:valid_ids.append(uuid.UUID(str(value)))
+        except (ValueError, TypeError):pass
+    return Q(pk__in=docs.values("pk"))|Q(pk__in=snapshots.values("entry_id"))|Q(pk__in=valid_ids)
+
+
+def require_entry(request,entry,action):
+    require_module(request,entry.module,action)
+    if not can_access(request.user,"RestrictedCatalog","read") and Entry.objects.filter(restricted_entries(),pk=entry.pk).exists():
+        raise PermissionDenied("This restricted record is available to Super Admin only.")
+
+
+def require_document_payload(request,module,data):
+    fields=data.get("fields",{}) if isinstance(data,dict) else {}
+    if module=="CatalogDocuments" and isinstance(fields,dict) and fields.get("access")=="restricted" and not can_access(request.user,"RestrictedCatalog","read"):
+        raise PermissionDenied("Only Super Admin may administer restricted commercial documents.")
+
+
+def result_list(q,*,public,include_settings=True,allowed_modules=None,include_restricted=True):
     qs=PublishedEntry.objects.filter(is_live=True) if public else Entry.objects.all()
     visible=None
     if public:
@@ -91,6 +124,8 @@ def result_list(q,*,public,include_settings=True):
     else:
         if q.get("status") is None:qs=qs.exclude(status="archived")
         if not include_settings:qs=qs.exclude(module="Settings")
+        if allowed_modules is not None:qs=qs.filter(module__in=allowed_modules)
+        if not include_restricted:qs=qs.exclude(restricted_entries())
     for k in ("module","path","slug","status"):
         if k in q:qs=qs.filter(**{k:q[k]})
     if public and "path" in q:
@@ -178,12 +213,10 @@ class AdminEntries(AdminView):
         q=query(request,public=False)
         if q.get("module") in ACCOUNT_MODULES:
             return account_api().list_entries(request)
-        denied=require(request,"content.read")
-        if denied:return denied
-        if q.get("module")=="Settings":
-            denied=require(request,"accounts.manage")
-            if denied:return denied
-        return Response(result_list(q,public=False,include_settings=has_grant(request.user,"accounts.manage")))
+        if q.get("module"):
+            require_module(request,q["module"],"read")
+        modules=[module for module,actions in module_permissions(request.user).items() if "read" in actions and module in PUBLIC_MODULES]
+        return Response(result_list(q,public=False,allowed_modules=modules,include_restricted=can_access(request.user,"RestrictedCatalog","read")))
 
     def post(self,request):
         denied=protect_admin(request)
@@ -192,11 +225,10 @@ class AdminEntries(AdminView):
         module=data.get("module") if isinstance(data,dict) else None
         if isinstance(module,str) and module in ACCOUNT_MODULES:
             return account_api().create_entry(request)
-        denied=require(request,"content.write")
-        if denied:return denied
-        if module=="Settings":
-            denied=require(request,"accounts.manage")
-            if denied:return denied
+        if not isinstance(module,str) or module not in PUBLIC_MODULES:
+            raise Invalid("module","Unsupported module.")
+        require_module(request,module,"create")
+        require_document_payload(request,module,data)
         entry=create_entry(data,actor=request.user)
         return Response(project(entry),status=201)
 
@@ -211,12 +243,8 @@ class AdminEntryDetail(AdminView):
         if denied:return denied
         if account_api().account_entry_exists(pk):
             return account_api().detail_entry(request,pk)
-        denied=require(request,"content.read")
-        if denied:return denied
         entry=self.entry(pk)
-        if entry.module=="Settings":
-            denied=require(request,"accounts.manage")
-            if denied:return denied
+        require_entry(request,entry,"read")
         return Response(project(entry))
 
     def patch(self,request,pk):
@@ -224,11 +252,9 @@ class AdminEntryDetail(AdminView):
         if denied:return denied
         if account_api().account_entry_exists(pk):
             return account_api().detail_entry(request,pk)
-        denied=require(request,"content.write")
-        if denied:return denied
-        if self.entry(pk).module=="Settings":
-            denied=require(request,"accounts.manage")
-            if denied:return denied
+        entry=self.entry(pk)
+        require_entry(request,entry,"update")
+        require_document_payload(request,entry.module,request.data)
         return Response(project(update_entry(pk,request.data,actor=request.user)))
 
     def delete(self,request,pk):
@@ -236,11 +262,8 @@ class AdminEntryDetail(AdminView):
         if denied:return denied
         if account_api().account_entry_exists(pk):
             return account_api().detail_entry(request,pk)
-        denied=require(request,"content.write")
-        if denied:return denied
-        if self.entry(pk).module=="Settings":
-            denied=require(request,"accounts.manage")
-            if denied:return denied
+        entry=self.entry(pk)
+        require_entry(request,entry,"delete")
         delete_entry(pk,actor=request.user)
         return Response(status=204)
 
@@ -248,15 +271,13 @@ class AdminEntryDetail(AdminView):
 class AdminEntryTransition(AdminView):
     action=None
     def post(self,request,pk):
-        denied=require(request,"content.publish")
+        denied=protect_admin(request)
         if denied:return denied
         if account_api().account_entry_exists(pk):
             raise Invalid("id","Accounts and roles do not use content publication.")
         try:entry=Entry.objects.get(pk=pk)
         except Entry.DoesNotExist:raise NotFound("Entry not found.") from None
-        if entry.module=="Settings":
-            denied=require(request,"accounts.manage")
-            if denied:return denied
+        require_entry(request,entry,"publish")
         if not isinstance(request.data,dict) or set(request.data)!={"version"}:
             raise Invalid("version","Exactly the current version is required.")
         operation=publish_entry if self.action=="publish" else unpublish_entry
@@ -272,7 +293,7 @@ class AdminUnpublish(AdminEntryTransition):
 class RestrictedCatalogDocuments(AdminView):
     """Qualified partner access is explicit and limited to approved private documents."""
     def get(self,request):
-        denied=require(request,"catalog.restricted")
+        denied=require_module(request,"RestrictedCatalog","read")
         if denied:return denied
         from .catalog import restricted_catalog_documents
         rows=list(restricted_catalog_documents().order_by("entry_id"))
